@@ -1,0 +1,155 @@
+{
+  "study_id": "frederiksen2024_jop",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_rating",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "non_uniform_probs",
+  "randomization_notes": "Five-country paired rating conjoint (CZ, MX, SK, UK, US; 10 tasks x 2 profiles = up to 20 obs/respondent; 1-5 support scale). Candidate gender weighted realistically toward males (~84%); partisanship and policy distance are respondent-conditioned match variables.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 113880,
+    "full_profile_ties": 157,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_cand_age_decade": {
+      "label": "Candidate age decade",
+      "baseline": "Age_3s",
+      "levels": [
+        "Age_4s",
+        "Age_5s",
+        "Age_6s",
+        "Age_7s"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Age_5s": 0.3773,
+        "Age_6s": 0.3259,
+        "Age_4s": 0.1831,
+        "Age_7s": 0.1071,
+        "Age_3s": 0.0066
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 19.3 pp from uniform (1/5=0.200); observed shares: Age_5s:0.377, Age_6s:0.326, Age_4s:0.183, Age_7s:0.107."
+    },
+    "attr_cand_background": {
+      "label": "Candidate background",
+      "baseline": "Bg_1",
+      "levels": [
+        "Bg_2",
+        "Bg_3",
+        "Bg_4",
+        "Bg_5",
+        "Bg_6",
+        "Bg_7",
+        "Bg_8",
+        "Bg_9"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Bg_2": 0.1925,
+        "Bg_4": 0.1857,
+        "Bg_3": 0.1508,
+        "Bg_1": 0.1151,
+        "Bg_7": 0.1068,
+        "Bg_5": 0.1053,
+        "Bg_6": 0.0774,
+        "Bg_9": 0.0498,
+        "Bg_8": 0.0166
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 9.4 pp from uniform (1/9=0.111); observed shares: Bg_2:0.193, Bg_4:0.186, Bg_3:0.151, Bg_1:0.115."
+    },
+    "attr_cand_competence": {
+      "label": "Candidate competence",
+      "baseline": "Comp_1",
+      "levels": [
+        "Comp_2",
+        "Comp_3",
+        "Comp_4",
+        "Comp_5"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Comp_3": 0.3317,
+        "Comp_2": 0.2231,
+        "Comp_4": 0.2227,
+        "Comp_1": 0.1117,
+        "Comp_5": 0.1107
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 13.2 pp from uniform (1/5=0.200); observed shares: Comp_3:0.332, Comp_2:0.223, Comp_4:0.223, Comp_1:0.112."
+    },
+    "attr_cand_gender": {
+      "label": "Candidate gender",
+      "baseline": "Female",
+      "levels": [
+        "Male"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Male": 0.8445,
+        "Female": 0.1555
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 34.4 pp from uniform (1/2=0.500); observed shares: Male:0.844, Female:0.156."
+    },
+    "attr_partisanship": {
+      "label": "Partisanship match (1-5)",
+      "baseline": "Strong_Outparty",
+      "levels": [
+        "Neutral_Party",
+        "Strong_Inparty",
+        "Weak_Inparty",
+        "Weak_Outparty"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Strong_Outparty": 0.2661,
+        "Neutral_Party": 0.2309,
+        "Weak_Inparty": 0.2082,
+        "Weak_Outparty": 0.1491,
+        "Strong_Inparty": 0.1458
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 6.6 pp from uniform (1/5=0.200); observed shares: Strong_Outparty:0.266, Neutral_Party:0.231, Weak_Inparty:0.208, Weak_Outparty:0.149."
+    },
+    "attr_policy_distance": {
+      "label": "Policy distance (1-7)",
+      "baseline": "Dist_1",
+      "levels": [
+        "Dist_2",
+        "Dist_3",
+        "Dist_4",
+        "Dist_5",
+        "Dist_6",
+        "Dist_7"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Dist_4": 0.2629,
+        "Dist_3": 0.1991,
+        "Dist_1": 0.1631,
+        "Dist_2": 0.1437,
+        "Dist_5": 0.1049,
+        "Dist_6": 0.0636,
+        "Dist_7": 0.0625
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 12.0 pp from uniform (1/7=0.143); observed shares: Dist_4:0.263, Dist_3:0.199, Dist_1:0.163, Dist_2:0.144."
+    },
+    "attr_undemocratic": {
+      "label": "Undemocratic behavior",
+      "baseline": "Democratic",
+      "levels": [
+        "Undemocratic"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Democratic": 0.5019,
+        "Undemocratic": 0.4981
+      },
+      "restrictions": "none"
+    }
+  }
+}

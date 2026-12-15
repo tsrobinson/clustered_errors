@@ -1,0 +1,201 @@
+study_id,respondent,task,profile,round,outcome,weight,attr_education,attr_feedback,attr_gender,attr_generation,attr_military,attr_party,attr_profession,attr_race,attr_religion,mod_age,mod_pid3,mod_twitter_use
+vecchiato2025_jeps,resp_00001,1,1,1,0.0,0.926159605373161,Ivy League,High,Female,Millennial,Not Served,Democrat,Entrepreneur,White,Mormon,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,1,2,2,1.0,0.926159605373161,High School,Low,Male,Boomer,Served,Democrat,Farmer,White,Catholic,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,2,1,3,1.0,0.926159605373161,High School,Low,Male,Millennial,Served,Republican,Used Car Dealer,Black,No Religion,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,2,2,4,0.0,0.926159605373161,College,Low,Male,Millennial,Not Served,Democrat,Doctor,White,Jewish,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,3,1,5,0.0,0.926159605373161,High School,High,Male,Boomer,Served,Republican,Farmer,Black,No Religion,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,3,2,6,1.0,0.926159605373161,High School,Low,Female,Millennial,Not Served,Republican,Farmer,White,No Religion,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,4,1,7,1.0,0.926159605373161,College,High,Female,Boomer,Not Served,Republican,Doctor,White,Mormon,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,4,2,8,0.0,0.926159605373161,Ivy League,Low,Female,Boomer,Served,Democrat,Lawyer,Black,Mormon,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,5,1,9,1.0,0.926159605373161,High School,High,Female,Boomer,Served,Republican,Entrepreneur,White,Protestant,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,5,2,10,0.0,0.926159605373161,High School,High,Male,Boomer,Served,Democrat,Used Car Dealer,Black,Jewish,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,6,1,11,1.0,0.926159605373161,High School,High,Male,Boomer,Not Served,Democrat,Entrepreneur,White,Protestant,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,6,2,12,0.0,0.926159605373161,Ivy League,Low,Male,Boomer,Served,Democrat,Lawyer,White,No Religion,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,7,1,13,0.0,0.926159605373161,College,High,Male,Boomer,Served,Democrat,Teacher,Black,Mormon,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,7,2,14,1.0,0.926159605373161,High School,Low,Male,Millennial,Not Served,Democrat,Used Car Dealer,Black,Protestant,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,8,1,15,0.0,0.926159605373161,Ivy League,High,Male,Boomer,Not Served,Democrat,Doctor,White,Jewish,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,8,2,16,1.0,0.926159605373161,Ivy League,High,Male,Millennial,Served,Democrat,Teacher,Black,Protestant,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,9,1,17,0.0,0.926159605373161,High School,High,Male,Boomer,Served,Republican,Entrepreneur,White,No Religion,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,9,2,18,1.0,0.926159605373161,High School,Low,Female,Millennial,Not Served,Republican,Farmer,White,Catholic,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,10,1,19,0.0,0.926159605373161,High School,High,Female,Millennial,Not Served,Democrat,Used Car Dealer,Black,Mormon,27.0,Democrat,1
+vecchiato2025_jeps,resp_00001,10,2,20,1.0,0.926159605373161,Ivy League,High,Female,Millennial,Served,Republican,Teacher,White,Catholic,27.0,Democrat,1
+vecchiato2025_jeps,resp_00002,1,1,1,1.0,1.15990357063008,College,High,Female,Millennial,Served,Republican,Lawyer,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,1,2,2,0.0,1.15990357063008,High School,Low,Female,Millennial,Not Served,Democrat,Used Car Dealer,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,2,1,3,1.0,1.15990357063008,Ivy League,High,Male,Millennial,Not Served,Democrat,Doctor,White,No Religion,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,2,2,4,0.0,1.15990357063008,High School,Low,Male,Boomer,Served,Republican,Entrepreneur,Black,No Religion,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,3,1,5,0.0,1.15990357063008,High School,High,Male,Millennial,Served,Democrat,Entrepreneur,Black,Mormon,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,3,2,6,1.0,1.15990357063008,Ivy League,High,Female,Millennial,Served,Republican,Farmer,Black,Protestant,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,4,1,7,1.0,1.15990357063008,College,High,Female,Boomer,Not Served,Democrat,Lawyer,White,Protestant,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,4,2,8,0.0,1.15990357063008,High School,Low,Male,Boomer,Served,Democrat,Entrepreneur,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,5,1,9,0.0,1.15990357063008,Ivy League,Low,Male,Boomer,Not Served,Republican,Doctor,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,5,2,10,1.0,1.15990357063008,College,Low,Female,Millennial,Served,Democrat,Teacher,Black,Catholic,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,6,1,11,1.0,1.15990357063008,Ivy League,Low,Male,Boomer,Served,Republican,Lawyer,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,6,2,12,0.0,1.15990357063008,High School,High,Female,Millennial,Not Served,Democrat,Used Car Dealer,White,Mormon,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,7,1,13,0.0,1.15990357063008,High School,High,Male,Millennial,Served,Republican,Farmer,Black,Mormon,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,7,2,14,1.0,1.15990357063008,High School,Low,Male,Millennial,Served,Republican,Used Car Dealer,White,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,8,1,15,0.0,1.15990357063008,College,High,Female,Boomer,Not Served,Republican,Farmer,White,Protestant,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,8,2,16,1.0,1.15990357063008,High School,High,Female,Millennial,Served,Democrat,Entrepreneur,Black,No Religion,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,9,1,17,1.0,1.15990357063008,College,High,Male,Millennial,Not Served,Republican,Lawyer,White,Mormon,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,9,2,18,0.0,1.15990357063008,College,Low,Female,Boomer,Served,Republican,Farmer,Black,Jewish,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,10,1,19,1.0,1.15990357063008,College,Low,Female,Boomer,Not Served,Democrat,Entrepreneur,Black,Protestant,22.0,Independent,0
+vecchiato2025_jeps,resp_00002,10,2,20,0.0,1.15990357063008,High School,Low,Male,Millennial,Served,Republican,Used Car Dealer,White,Catholic,22.0,Independent,0
+vecchiato2025_jeps,resp_00003,1,1,1,1.0,0.829730428377966,College,High,Male,Boomer,Not Served,Democrat,Used Car Dealer,White,No Religion,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,1,2,2,0.0,0.829730428377966,High School,High,Female,Millennial,Not Served,Republican,Entrepreneur,Black,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,2,1,3,0.0,0.829730428377966,College,Low,Female,Millennial,Not Served,Democrat,Teacher,White,Protestant,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,2,2,4,1.0,0.829730428377966,Ivy League,High,Male,Millennial,Served,Democrat,Teacher,Black,Protestant,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,3,1,5,0.0,0.829730428377966,College,High,Male,Millennial,Served,Democrat,Entrepreneur,White,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,3,2,6,1.0,0.829730428377966,College,High,Female,Millennial,Served,Republican,Teacher,Black,No Religion,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,4,1,7,0.0,0.829730428377966,High School,Low,Male,Millennial,Not Served,Democrat,Used Car Dealer,White,Jewish,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,4,2,8,1.0,0.829730428377966,College,Low,Male,Boomer,Not Served,Republican,Entrepreneur,Black,Jewish,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,5,1,9,0.0,0.829730428377966,College,Low,Female,Millennial,Not Served,Democrat,Entrepreneur,Black,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,5,2,10,1.0,0.829730428377966,College,High,Male,Boomer,Not Served,Democrat,Farmer,Black,Catholic,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,6,1,11,1.0,0.829730428377966,Ivy League,Low,Male,Millennial,Served,Republican,Doctor,Black,Protestant,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,6,2,12,0.0,0.829730428377966,High School,Low,Male,Millennial,Not Served,Democrat,Entrepreneur,Black,No Religion,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,7,1,13,1.0,0.829730428377966,Ivy League,Low,Female,Boomer,Not Served,Democrat,Lawyer,Black,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,7,2,14,0.0,0.829730428377966,College,High,Male,Boomer,Not Served,Democrat,Lawyer,White,No Religion,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,8,1,15,0.0,0.829730428377966,College,Low,Male,Boomer,Not Served,Republican,Used Car Dealer,White,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,8,2,16,1.0,0.829730428377966,High School,High,Female,Boomer,Served,Republican,Used Car Dealer,White,Protestant,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,9,1,17,0.0,0.829730428377966,High School,Low,Male,Millennial,Served,Democrat,Entrepreneur,Black,Mormon,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,9,2,18,1.0,0.829730428377966,College,High,Male,Millennial,Not Served,Republican,Lawyer,Black,Jewish,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,10,1,19,0.0,0.829730428377966,College,Low,Female,Millennial,Not Served,Republican,Lawyer,Black,Catholic,72.0,Republican,1
+vecchiato2025_jeps,resp_00003,10,2,20,1.0,0.829730428377966,Ivy League,High,Female,Boomer,Not Served,Republican,Doctor,Black,No Religion,72.0,Republican,1
+vecchiato2025_jeps,resp_00004,1,1,1,1.0,1.01803531530517,Ivy League,Low,Male,Boomer,Served,Republican,Teacher,Black,Mormon,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,1,2,2,0.0,1.01803531530517,College,High,Male,Millennial,Not Served,Democrat,Farmer,White,Jewish,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,2,1,3,0.0,1.01803531530517,Ivy League,High,Male,Millennial,Served,Republican,Doctor,White,Mormon,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,2,2,4,1.0,1.01803531530517,Ivy League,Low,Male,Millennial,Served,Democrat,Doctor,White,Jewish,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,3,1,5,1.0,1.01803531530517,College,High,Female,Millennial,Not Served,Democrat,Entrepreneur,White,Catholic,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,3,2,6,0.0,1.01803531530517,Ivy League,High,Female,Millennial,Not Served,Republican,Teacher,White,Jewish,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,4,1,7,1.0,1.01803531530517,Ivy League,Low,Female,Millennial,Served,Democrat,Doctor,White,No Religion,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,4,2,8,0.0,1.01803531530517,Ivy League,Low,Female,Boomer,Served,Democrat,Lawyer,Black,No Religion,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,5,1,9,0.0,1.01803531530517,High School,High,Male,Boomer,Not Served,Democrat,Used Car Dealer,Black,Mormon,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,5,2,10,1.0,1.01803531530517,Ivy League,High,Male,Boomer,Not Served,Democrat,Lawyer,Black,Mormon,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,6,1,11,0.0,1.01803531530517,High School,Low,Female,Boomer,Not Served,Republican,Used Car Dealer,White,Protestant,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,6,2,12,1.0,1.01803531530517,College,High,Female,Boomer,Not Served,Democrat,Farmer,Black,No Religion,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,7,1,13,1.0,1.01803531530517,College,High,Female,Boomer,Not Served,Democrat,Used Car Dealer,Black,Protestant,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,7,2,14,0.0,1.01803531530517,Ivy League,High,Male,Boomer,Not Served,Democrat,Entrepreneur,Black,Protestant,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,8,1,15,0.0,1.01803531530517,High School,Low,Female,Boomer,Served,Republican,Used Car Dealer,White,Catholic,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,8,2,16,1.0,1.01803531530517,Ivy League,High,Male,Millennial,Not Served,Republican,Lawyer,White,No Religion,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,9,1,17,0.0,1.01803531530517,High School,Low,Male,Boomer,Served,Republican,Used Car Dealer,Black,No Religion,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,9,2,18,1.0,1.01803531530517,High School,Low,Male,Boomer,Not Served,Democrat,Farmer,Black,Protestant,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,10,1,19,0.0,1.01803531530517,High School,Low,Male,Boomer,Served,Democrat,Farmer,Black,Mormon,53.0,Democrat,0
+vecchiato2025_jeps,resp_00004,10,2,20,1.0,1.01803531530517,Ivy League,High,Male,Millennial,Served,Democrat,Used Car Dealer,White,Protestant,53.0,Democrat,0
+vecchiato2025_jeps,resp_00005,1,1,1,1.0,0.905816094182683,High School,Low,Male,Boomer,Served,Republican,Farmer,Black,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,1,2,2,0.0,0.905816094182683,High School,Low,Male,Millennial,Served,Democrat,Used Car Dealer,Black,No Religion,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,2,1,3,1.0,0.905816094182683,High School,High,Male,Boomer,Served,Republican,Farmer,White,No Religion,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,2,2,4,0.0,0.905816094182683,Ivy League,High,Female,Millennial,Not Served,Democrat,Teacher,Black,Protestant,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,3,1,5,1.0,0.905816094182683,Ivy League,High,Female,Boomer,Not Served,Democrat,Used Car Dealer,White,Jewish,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,3,2,6,0.0,0.905816094182683,High School,Low,Female,Boomer,Not Served,Democrat,Farmer,Black,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,4,1,7,1.0,0.905816094182683,Ivy League,Low,Male,Millennial,Not Served,Republican,Farmer,White,Protestant,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,4,2,8,0.0,0.905816094182683,College,High,Female,Boomer,Served,Democrat,Lawyer,Black,Protestant,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,5,1,9,1.0,0.905816094182683,Ivy League,High,Male,Boomer,Served,Republican,Doctor,White,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,5,2,10,0.0,0.905816094182683,High School,High,Male,Boomer,Served,Republican,Used Car Dealer,Black,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,6,1,11,0.0,0.905816094182683,College,High,Male,Boomer,Served,Republican,Doctor,Black,No Religion,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,6,2,12,1.0,0.905816094182683,Ivy League,High,Male,Boomer,Served,Republican,Teacher,Black,Protestant,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,7,1,13,0.0,0.905816094182683,College,High,Male,Millennial,Not Served,Democrat,Lawyer,Black,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,7,2,14,1.0,0.905816094182683,College,Low,Male,Millennial,Served,Republican,Used Car Dealer,White,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,8,1,15,0.0,0.905816094182683,College,High,Female,Boomer,Not Served,Democrat,Teacher,Black,Jewish,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,8,2,16,1.0,0.905816094182683,Ivy League,High,Female,Millennial,Served,Democrat,Lawyer,White,Mormon,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,9,1,17,1.0,0.905816094182683,Ivy League,High,Male,Boomer,Served,Republican,Lawyer,White,Catholic,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,9,2,18,0.0,0.905816094182683,High School,Low,Male,Boomer,Served,Democrat,Farmer,White,Mormon,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,10,1,19,1.0,0.905816094182683,Ivy League,Low,Female,Millennial,Served,Democrat,Used Car Dealer,Black,Jewish,63.0,Republican,1
+vecchiato2025_jeps,resp_00005,10,2,20,0.0,0.905816094182683,College,Low,Male,Boomer,Served,Democrat,Used Car Dealer,White,No Religion,63.0,Republican,1
+vecchiato2025_jeps,resp_00006,1,1,1,1.0,0.463010396704156,College,High,Male,Millennial,Served,Democrat,Farmer,Black,Catholic,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,1,2,2,0.0,0.463010396704156,Ivy League,Low,Male,Boomer,Not Served,Republican,Teacher,Black,Mormon,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,2,1,3,1.0,0.463010396704156,High School,Low,Female,Millennial,Served,Democrat,Entrepreneur,White,No Religion,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,2,2,4,0.0,0.463010396704156,High School,High,Male,Boomer,Served,Republican,Farmer,White,Mormon,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,3,1,5,0.0,0.463010396704156,Ivy League,High,Female,Boomer,Served,Republican,Teacher,White,Protestant,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,3,2,6,1.0,0.463010396704156,College,High,Male,Millennial,Not Served,Democrat,Lawyer,Black,No Religion,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,4,1,7,1.0,0.463010396704156,High School,Low,Female,Millennial,Served,Republican,Entrepreneur,Black,Jewish,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,4,2,8,0.0,0.463010396704156,High School,High,Female,Millennial,Served,Republican,Entrepreneur,Black,Mormon,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,5,1,9,0.0,0.463010396704156,College,High,Female,Millennial,Not Served,Republican,Doctor,Black,Catholic,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,5,2,10,1.0,0.463010396704156,Ivy League,High,Male,Millennial,Served,Democrat,Farmer,White,Catholic,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,6,1,11,1.0,0.463010396704156,Ivy League,High,Female,Millennial,Not Served,Democrat,Teacher,White,Jewish,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,6,2,12,0.0,0.463010396704156,High School,Low,Male,Boomer,Served,Republican,Used Car Dealer,White,Mormon,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,7,1,13,1.0,0.463010396704156,College,High,Male,Boomer,Served,Democrat,Farmer,White,Jewish,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,7,2,14,0.0,0.463010396704156,High School,High,Female,Boomer,Not Served,Democrat,Entrepreneur,White,Catholic,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,8,1,15,1.0,0.463010396704156,College,Low,Female,Boomer,Served,Democrat,Farmer,White,No Religion,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,8,2,16,0.0,0.463010396704156,High School,Low,Female,Millennial,Not Served,Republican,Entrepreneur,Black,Mormon,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,9,1,17,1.0,0.463010396704156,High School,Low,Female,Boomer,Served,Republican,Used Car Dealer,Black,No Religion,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,9,2,18,0.0,0.463010396704156,College,High,Female,Millennial,Not Served,Republican,Farmer,White,Protestant,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,10,1,19,1.0,0.463010396704156,High School,High,Female,Millennial,Served,Republican,Used Car Dealer,Black,Protestant,62.0,Democrat,0
+vecchiato2025_jeps,resp_00006,10,2,20,0.0,0.463010396704156,College,Low,Female,Boomer,Served,Republican,Teacher,White,Catholic,62.0,Democrat,0
+vecchiato2025_jeps,resp_00007,1,1,1,0.0,0.477716778639238,Ivy League,Low,Female,Boomer,Served,Republican,Lawyer,Black,Protestant,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,1,2,2,1.0,0.477716778639238,College,High,Male,Boomer,Not Served,Republican,Teacher,Black,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,2,1,3,0.0,0.477716778639238,College,Low,Male,Millennial,Not Served,Democrat,Used Car Dealer,Black,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,2,2,4,1.0,0.477716778639238,College,Low,Female,Millennial,Not Served,Democrat,Used Car Dealer,White,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,3,1,5,0.0,0.477716778639238,College,Low,Male,Millennial,Not Served,Republican,Doctor,Black,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,3,2,6,1.0,0.477716778639238,College,Low,Male,Millennial,Not Served,Democrat,Teacher,Black,Protestant,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,4,1,7,1.0,0.477716778639238,College,High,Male,Millennial,Not Served,Democrat,Farmer,Black,Jewish,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,4,2,8,0.0,0.477716778639238,College,Low,Female,Millennial,Served,Republican,Entrepreneur,Black,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,5,1,9,1.0,0.477716778639238,College,Low,Male,Boomer,Not Served,Republican,Farmer,Black,Jewish,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,5,2,10,0.0,0.477716778639238,Ivy League,High,Male,Millennial,Served,Republican,Used Car Dealer,Black,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,6,1,11,0.0,0.477716778639238,High School,High,Female,Boomer,Served,Republican,Farmer,Black,Mormon,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,6,2,12,1.0,0.477716778639238,College,Low,Male,Millennial,Not Served,Democrat,Teacher,Black,Mormon,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,7,1,13,0.0,0.477716778639238,High School,Low,Male,Millennial,Served,Republican,Farmer,White,Catholic,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,7,2,14,1.0,0.477716778639238,Ivy League,High,Female,Millennial,Served,Republican,Entrepreneur,White,Jewish,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,8,1,15,0.0,0.477716778639238,High School,Low,Female,Boomer,Served,Democrat,Entrepreneur,Black,Mormon,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,8,2,16,1.0,0.477716778639238,Ivy League,High,Female,Boomer,Served,Democrat,Entrepreneur,White,Jewish,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,9,1,17,0.0,0.477716778639238,High School,High,Female,Boomer,Served,Republican,Used Car Dealer,White,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,9,2,18,1.0,0.477716778639238,Ivy League,High,Female,Millennial,Not Served,Democrat,Farmer,White,Protestant,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,10,1,19,1.0,0.477716778639238,College,High,Male,Boomer,Served,Democrat,Lawyer,Black,Mormon,77.0,Democrat,0
+vecchiato2025_jeps,resp_00007,10,2,20,0.0,0.477716778639238,High School,Low,Female,Millennial,Served,Republican,Entrepreneur,White,No Religion,77.0,Democrat,0
+vecchiato2025_jeps,resp_00008,1,1,1,0.0,0.501928743645542,High School,Low,Female,Millennial,Not Served,Democrat,Entrepreneur,White,Catholic,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,1,2,2,1.0,0.501928743645542,High School,High,Male,Millennial,Not Served,Democrat,Farmer,White,Jewish,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,2,1,3,0.0,0.501928743645542,Ivy League,Low,Male,Boomer,Served,Democrat,Entrepreneur,White,Catholic,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,2,2,4,1.0,0.501928743645542,College,High,Male,Millennial,Served,Republican,Farmer,Black,Jewish,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,3,1,5,1.0,0.501928743645542,Ivy League,Low,Male,Millennial,Served,Democrat,Lawyer,Black,Mormon,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,3,2,6,0.0,0.501928743645542,Ivy League,High,Female,Millennial,Not Served,Republican,Lawyer,White,Mormon,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,4,1,7,0.0,0.501928743645542,High School,High,Female,Boomer,Not Served,Democrat,Farmer,White,Protestant,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,4,2,8,1.0,0.501928743645542,High School,Low,Male,Millennial,Served,Democrat,Used Car Dealer,Black,No Religion,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,5,1,9,1.0,0.501928743645542,High School,Low,Male,Millennial,Not Served,Democrat,Used Car Dealer,Black,Catholic,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,5,2,10,0.0,0.501928743645542,Ivy League,High,Female,Boomer,Served,Democrat,Farmer,White,Mormon,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,6,1,11,0.0,0.501928743645542,Ivy League,High,Male,Boomer,Served,Democrat,Used Car Dealer,White,Jewish,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,6,2,12,1.0,0.501928743645542,College,High,Male,Boomer,Served,Republican,Teacher,Black,No Religion,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,7,1,13,0.0,0.501928743645542,Ivy League,High,Male,Boomer,Served,Republican,Entrepreneur,Black,Catholic,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,7,2,14,1.0,0.501928743645542,College,High,Female,Millennial,Not Served,Democrat,Used Car Dealer,Black,Protestant,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,8,1,15,0.0,0.501928743645542,High School,Low,Male,Millennial,Not Served,Republican,Used Car Dealer,Black,No Religion,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,8,2,16,1.0,0.501928743645542,College,High,Female,Boomer,Served,Republican,Entrepreneur,Black,Protestant,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,9,1,17,0.0,0.501928743645542,High School,High,Male,Boomer,Served,Democrat,Farmer,Black,Mormon,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,9,2,18,1.0,0.501928743645542,Ivy League,Low,Male,Millennial,Not Served,Republican,Used Car Dealer,White,Protestant,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,10,1,19,1.0,0.501928743645542,College,Low,Male,Millennial,Not Served,Republican,Used Car Dealer,Black,Protestant,33.0,Independent,1
+vecchiato2025_jeps,resp_00008,10,2,20,0.0,0.501928743645542,Ivy League,High,Male,Millennial,Served,Democrat,Used Car Dealer,White,No Religion,33.0,Independent,1
+vecchiato2025_jeps,resp_00009,1,1,1,0.0,1.20231349218339,College,Low,Female,Millennial,Not Served,Democrat,Entrepreneur,Black,Jewish,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,1,2,2,1.0,1.20231349218339,High School,Low,Male,Millennial,Served,Democrat,Farmer,Black,Jewish,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,2,1,3,1.0,1.20231349218339,College,Low,Male,Millennial,Served,Democrat,Teacher,White,No Religion,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,2,2,4,0.0,1.20231349218339,High School,Low,Female,Boomer,Not Served,Democrat,Used Car Dealer,White,Mormon,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,3,1,5,1.0,1.20231349218339,High School,Low,Female,Boomer,Served,Republican,Used Car Dealer,White,Catholic,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,3,2,6,0.0,1.20231349218339,High School,Low,Male,Millennial,Not Served,Republican,Entrepreneur,White,Mormon,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,4,1,7,1.0,1.20231349218339,Ivy League,Low,Female,Boomer,Served,Democrat,Farmer,Black,Mormon,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,4,2,8,0.0,1.20231349218339,College,High,Male,Boomer,Served,Democrat,Doctor,Black,Protestant,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,5,1,9,0.0,1.20231349218339,Ivy League,High,Female,Boomer,Not Served,Democrat,Teacher,White,Catholic,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,5,2,10,1.0,1.20231349218339,College,Low,Female,Boomer,Served,Republican,Entrepreneur,Black,No Religion,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,6,1,11,0.0,1.20231349218339,Ivy League,Low,Female,Millennial,Not Served,Republican,Doctor,White,No Religion,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,6,2,12,1.0,1.20231349218339,High School,Low,Female,Millennial,Served,Democrat,Entrepreneur,Black,Catholic,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,7,1,13,1.0,1.20231349218339,College,Low,Female,Millennial,Not Served,Republican,Lawyer,Black,Protestant,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,7,2,14,0.0,1.20231349218339,High School,Low,Male,Millennial,Not Served,Democrat,Used Car Dealer,Black,Protestant,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,8,1,15,1.0,1.20231349218339,College,Low,Male,Boomer,Served,Republican,Lawyer,White,Protestant,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,8,2,16,0.0,1.20231349218339,High School,High,Male,Millennial,Not Served,Democrat,Farmer,Black,Mormon,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,9,1,17,1.0,1.20231349218339,High School,High,Male,Millennial,Served,Democrat,Entrepreneur,Black,Jewish,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,9,2,18,0.0,1.20231349218339,College,Low,Female,Boomer,Not Served,Republican,Entrepreneur,Black,Catholic,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,10,1,19,0.0,1.20231349218339,Ivy League,Low,Female,Boomer,Not Served,Democrat,Farmer,White,Mormon,41.0,Not sure,0
+vecchiato2025_jeps,resp_00009,10,2,20,1.0,1.20231349218339,Ivy League,Low,Male,Boomer,Served,Democrat,Farmer,Black,No Religion,41.0,Not sure,0
+vecchiato2025_jeps,resp_00010,1,1,1,1.0,0.760713128101997,High School,Low,Female,Millennial,Served,Democrat,Entrepreneur,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,1,2,2,0.0,0.760713128101997,High School,High,Male,Millennial,Not Served,Republican,Farmer,Black,Mormon,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,2,1,3,1.0,0.760713128101997,Ivy League,High,Male,Boomer,Not Served,Democrat,Teacher,White,Mormon,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,2,2,4,0.0,0.760713128101997,High School,Low,Female,Boomer,Served,Republican,Farmer,Black,Catholic,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,3,1,5,1.0,0.760713128101997,High School,High,Female,Millennial,Not Served,Democrat,Farmer,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,3,2,6,0.0,0.760713128101997,High School,High,Female,Millennial,Served,Republican,Used Car Dealer,Black,Jewish,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,4,1,7,1.0,0.760713128101997,Ivy League,High,Male,Boomer,Served,Republican,Lawyer,Black,Jewish,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,4,2,8,0.0,0.760713128101997,Ivy League,Low,Male,Boomer,Served,Republican,Doctor,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,5,1,9,1.0,0.760713128101997,High School,High,Female,Boomer,Served,Democrat,Entrepreneur,White,Jewish,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,5,2,10,0.0,0.760713128101997,Ivy League,Low,Female,Millennial,Not Served,Republican,Farmer,White,Catholic,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,6,1,11,1.0,0.760713128101997,Ivy League,Low,Male,Millennial,Served,Republican,Entrepreneur,Black,Mormon,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,6,2,12,0.0,0.760713128101997,Ivy League,Low,Female,Millennial,Not Served,Republican,Entrepreneur,White,No Religion,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,7,1,13,0.0,0.760713128101997,High School,High,Female,Millennial,Not Served,Republican,Farmer,Black,Mormon,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,7,2,14,1.0,0.760713128101997,College,Low,Male,Boomer,Served,Democrat,Used Car Dealer,Black,Mormon,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,8,1,15,1.0,0.760713128101997,Ivy League,High,Male,Millennial,Not Served,Democrat,Farmer,Black,Catholic,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,8,2,16,0.0,0.760713128101997,High School,Low,Male,Boomer,Not Served,Republican,Entrepreneur,Black,Jewish,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,9,1,17,1.0,0.760713128101997,Ivy League,Low,Male,Boomer,Served,Democrat,Entrepreneur,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,9,2,18,0.0,0.760713128101997,High School,High,Female,Boomer,Served,Republican,Used Car Dealer,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,10,1,19,1.0,0.760713128101997,College,Low,Female,Boomer,Not Served,Democrat,Teacher,White,Protestant,39.0,Democrat,1
+vecchiato2025_jeps,resp_00010,10,2,20,0.0,0.760713128101997,College,Low,Male,Boomer,Not Served,Democrat,Entrepreneur,Black,Mormon,39.0,Democrat,1

@@ -1,0 +1,96 @@
+{
+  "study_id": "toral2024_ajps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent uniform randomization across 6 manager attributes; script notes identical pairs could arise by lottery (11 full-profile ties in 3611 non-missing pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 3611,
+    "full_profile_ties": 11,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_education": {
+      "label": "Manager education",
+      "baseline": "Bachelors",
+      "levels": [
+        "Masters"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Bachelors": 0.5047,
+        "Masters": 0.4953
+      },
+      "restrictions": "none"
+    },
+    "attr_experience": {
+      "label": "Manager experience",
+      "baseline": "3 years",
+      "levels": [
+        "10 years"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "10 years": 0.5022,
+        "3 years": 0.4978
+      },
+      "restrictions": "none"
+    },
+    "attr_political_connections": {
+      "label": "Political connections",
+      "baseline": "No connections",
+      "levels": [
+        "Has connections"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "No connections": 0.5043,
+        "Has connections": 0.4957
+      },
+      "restrictions": "none"
+    },
+    "attr_relationship_to_professionals": {
+      "label": "Relationship to professionals",
+      "baseline": "Bad",
+      "levels": [
+        "Good"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Good": 0.5094,
+        "Bad": 0.4906
+      },
+      "restrictions": "none"
+    },
+    "attr_selection": {
+      "label": "Selection mode",
+      "baseline": "Civil service",
+      "levels": [
+        "Election",
+        "Political appointment"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Political appointment": 0.3412,
+        "Civil service": 0.3336,
+        "Election": 0.3253
+      },
+      "restrictions": "none"
+    },
+    "attr_unit_performance": {
+      "label": "Unit performance",
+      "baseline": "Targets not met",
+      "levels": [
+        "Targets met"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Targets not met": 0.5053,
+        "Targets met": 0.4947
+      },
+      "restrictions": "none"
+    }
+  }
+}

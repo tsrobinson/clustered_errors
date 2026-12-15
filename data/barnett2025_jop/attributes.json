@@ -1,0 +1,120 @@
+{
+  "study_id": "barnett2025_jop",
+  "design_family": "conjoint",
+  "design_subtype": "single_profile_conjoint_binary_and_rating",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Single-profile binary-choice and rating conjoint (profiles_per_task = 1, K = 1, T = 6 profiles per respondent; downstream estimators must route paired-profile cross-task logic strictly on profiles_per_task >= 2). All 7 attributes independently uniformly randomized; 55 of 5,562 rows have missing reelect outcome (N_obs = 5,507 across 927 respondents).",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_character": {
+      "label": "Character trait",
+      "baseline": "Ambitious",
+      "levels": [
+        "Assertive",
+        "Compassionate",
+        "Consensus"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Ambitious": 0.2549,
+        "Assertive": 0.2495,
+        "Consensus": 0.2482,
+        "Compassionate": 0.2473
+      },
+      "restrictions": "none"
+    },
+    "attr_education": {
+      "label": "Education",
+      "baseline": "Secondary",
+      "levels": [
+        "University",
+        "Masters"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Masters": 0.3379,
+        "University": 0.3358,
+        "Secondary": 0.3263
+      },
+      "restrictions": "none"
+    },
+    "attr_family": {
+      "label": "Family status",
+      "baseline": "Unmarried",
+      "levels": [
+        "Married Young",
+        "Married Grown"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Married Young": 0.3434,
+        "Unmarried": 0.3312,
+        "Married Grown": 0.3254
+      },
+      "restrictions": "none"
+    },
+    "attr_gender": {
+      "label": "Politician gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Male": 0.5001,
+        "Female": 0.4999
+      },
+      "restrictions": "none"
+    },
+    "attr_party": {
+      "label": "Political party",
+      "baseline": "No party mentioned",
+      "levels": [
+        "PJD",
+        "RNI",
+        "USFP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "RNI": 0.2539,
+        "PJD": 0.2528,
+        "USFP": 0.2486,
+        "No party mentioned": 0.2448
+      },
+      "restrictions": "none"
+    },
+    "attr_priorities": {
+      "label": "Policy priorities",
+      "baseline": "Local Health",
+      "levels": [
+        "Local Jobs",
+        "Natl Health",
+        "Natl Jobs"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Natl Jobs": 0.2557,
+        "Natl Health": 0.2517,
+        "Local Health": 0.2486,
+        "Local Jobs": 0.2441
+      },
+      "restrictions": "none"
+    },
+    "attr_productivity": {
+      "label": "Legislative productivity",
+      "baseline": "Less Productive",
+      "levels": [
+        "More Productive"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Less Productive": 0.5015,
+        "More Productive": 0.4985
+      },
+      "restrictions": "none"
+    }
+  }
+}

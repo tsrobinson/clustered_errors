@@ -1,0 +1,67 @@
+{
+  "study_id": "neuner2026_jeps",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Sample 1 (US Prolific, no partisan attribute displayed): 6 paired forced-choice tasks x 2 profiles with 3 independently randomized 4-level rhetoric attributes.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 4194,
+    "full_profile_ties": 58,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_anti_elitism": {
+      "label": "Anti-elitism rhetoric",
+      "baseline": "Control: No anti-elitism statement",
+      "levels": [
+        "Out-of-touch bureaucrats",
+        "Corrupt elite",
+        "Washington insiders"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Corrupt elite": 0.2525,
+        "Washington insiders": 0.2502,
+        "Control: No anti-elitism statement": 0.2499,
+        "Out-of-touch bureaucrats": 0.2474
+      },
+      "restrictions": "none"
+    },
+    "attr_filler": {
+      "label": "Policy filler statement",
+      "baseline": "Children are the future",
+      "levels": [
+        "Bread-and-butter issues",
+        "Overlooked industries",
+        "Semiconductor manufacturing"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Bread-and-butter issues": 0.2556,
+        "Children are the future": 0.2506,
+        "Overlooked industries": 0.2474,
+        "Semiconductor manufacturing": 0.2464
+      },
+      "restrictions": "none"
+    },
+    "attr_people_centrism": {
+      "label": "People-centrism rhetoric",
+      "baseline": "Control: No people-centrism statement",
+      "levels": [
+        "Honest, hardworking citizens",
+        "American people",
+        "The people"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "American people": 0.2637,
+        "The people": 0.2467,
+        "Control: No people-centrism statement": 0.2449,
+        "Honest, hardworking citizens": 0.2448
+      },
+      "restrictions": "none"
+    }
+  }
+}

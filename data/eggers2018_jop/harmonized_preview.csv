@@ -1,0 +1,201 @@
+study_id,respondent,task,profile,round,outcome,weight,attr_cha_age,attr_cha_gender,attr_cha_prevjob,attr_mp_age,attr_mp_gender,attr_mp_misconduct,attr_mp_prevjob,attr_seat_type,mod_resp_female,mod_socialgrade
+eggers2018_jop,resp_00001,1,1,1,0.0,1.0,Age_51,Male,a business manager,Age_64,Male,Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00001,2,1,2,0.0,1.0,Age_51,Male,a GP,Age_64,Female,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00001,3,1,3,0.0,1.0,Age_62,Male,a journalist,Age_45,Female,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00001,4,1,4,1.0,1.0,Age_62,Female,a teacher,Age_64,Female,No_Misconduct,a political advisor,LabCon,0,ABC1
+eggers2018_jop,resp_00001,5,1,5,0.0,1.0,Age_51,Female,a business manager,Age_45,Male,Misconduct,a journalist,LabCon,0,ABC1
+eggers2018_jop,resp_00002,1,1,1,0.0,1.0,Age_51,Male,a journalist,Age_45,Female,No_Misconduct,a political advisor,LabCon,0,ABC1
+eggers2018_jop,resp_00002,2,1,2,0.0,1.0,Age_62,Male,a business manager,Age_45,Female,Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00002,3,1,3,1.0,1.0,Age_38,Male,a political advisor,Age_45,Female,No_Misconduct,a GP,ConLib,0,ABC1
+eggers2018_jop,resp_00002,4,1,4,0.0,1.0,Age_51,Male,a business manager,Age_64,Male,Misconduct,a journalist,ConLab,0,ABC1
+eggers2018_jop,resp_00002,5,1,5,1.0,1.0,Age_51,Male,a journalist,Age_45,Male,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00003,1,1,1,0.0,1.0,Age_38,Male,a political advisor,Age_52,Male,Misconduct,a GP,LabLib,0,C2DE
+eggers2018_jop,resp_00003,2,1,2,0.0,1.0,Age_51,Male,a political advisor,Age_45,Female,Misconduct,a journalist,LabLib,0,C2DE
+eggers2018_jop,resp_00003,3,1,3,0.0,1.0,Age_51,Female,a journalist,Age_64,Male,No_Misconduct,a journalist,ConLib,0,C2DE
+eggers2018_jop,resp_00003,4,1,4,0.0,1.0,Age_51,Female,a business manager,Age_45,Female,Misconduct,a teacher,LabCon,0,C2DE
+eggers2018_jop,resp_00003,5,1,5,0.0,1.0,Age_51,Male,a GP,Age_52,Male,Misconduct,a political advisor,ConLab,0,C2DE
+eggers2018_jop,resp_00004,1,1,1,0.0,1.0,Age_38,Female,a business manager,Age_52,Female,No_Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00004,2,1,2,1.0,1.0,Age_38,Female,a political advisor,Age_45,Female,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00004,3,1,3,1.0,1.0,Age_38,Female,a journalist,Age_52,Female,No_Misconduct,a teacher,ConLab,0,ABC1
+eggers2018_jop,resp_00004,4,1,4,0.0,1.0,Age_62,Female,a political advisor,Age_64,Female,No_Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00004,5,1,5,1.0,1.0,Age_51,Female,a business manager,Age_64,Male,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00005,1,1,1,0.0,1.0,Age_51,Male,a teacher,Age_64,Female,No_Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00005,2,1,2,1.0,1.0,Age_51,Female,a journalist,Age_64,Female,No_Misconduct,a teacher,LabLib,0,ABC1
+eggers2018_jop,resp_00005,3,1,3,0.0,1.0,Age_51,Female,a business manager,Age_64,Male,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00005,4,1,4,1.0,1.0,Age_51,Male,a GP,Age_52,Female,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00005,5,1,5,0.0,1.0,Age_38,Male,a journalist,Age_45,Male,Misconduct,a GP,ConLab,0,ABC1
+eggers2018_jop,resp_00006,1,1,1,1.0,1.0,Age_38,Female,a business manager,Age_52,Male,No_Misconduct,a teacher,ConLib,1,ABC1
+eggers2018_jop,resp_00006,2,1,2,0.0,1.0,Age_38,Male,a journalist,Age_52,Female,Misconduct,a journalist,LabCon,1,ABC1
+eggers2018_jop,resp_00006,3,1,3,0.0,1.0,Age_62,Female,a teacher,Age_64,Female,No_Misconduct,a GP,LabCon,1,ABC1
+eggers2018_jop,resp_00006,4,1,4,0.0,1.0,Age_62,Female,a business manager,Age_45,Male,No_Misconduct,a political advisor,LabCon,1,ABC1
+eggers2018_jop,resp_00006,5,1,5,0.0,1.0,Age_62,Male,a teacher,Age_45,Female,No_Misconduct,a teacher,LabCon,1,ABC1
+eggers2018_jop,resp_00007,1,1,1,0.0,1.0,Age_38,Female,a journalist,Age_52,Female,No_Misconduct,a teacher,ConLab,1,C2DE
+eggers2018_jop,resp_00007,2,1,2,0.0,1.0,Age_62,Female,a GP,Age_52,Female,No_Misconduct,a GP,LabCon,1,C2DE
+eggers2018_jop,resp_00007,3,1,3,0.0,1.0,Age_62,Male,a GP,Age_64,Female,No_Misconduct,a business manager,ConLab,1,C2DE
+eggers2018_jop,resp_00007,4,1,4,0.0,1.0,Age_38,Male,a GP,Age_45,Female,No_Misconduct,a political advisor,ConLib,1,C2DE
+eggers2018_jop,resp_00007,5,1,5,0.0,1.0,Age_62,Male,a teacher,Age_52,Male,Misconduct,a GP,ConLib,1,C2DE
+eggers2018_jop,resp_00008,1,1,1,0.0,1.0,Age_62,Male,a business manager,Age_52,Female,Misconduct,a teacher,ConLib,0,ABC1
+eggers2018_jop,resp_00008,2,1,2,0.0,1.0,Age_51,Female,a GP,Age_52,Female,Misconduct,a GP,ConLab,0,ABC1
+eggers2018_jop,resp_00008,3,1,3,0.0,1.0,Age_51,Male,a journalist,Age_64,Female,No_Misconduct,a business manager,ConLib,0,ABC1
+eggers2018_jop,resp_00008,4,1,4,0.0,1.0,Age_62,Female,a journalist,Age_45,Male,Misconduct,a journalist,LabCon,0,ABC1
+eggers2018_jop,resp_00008,5,1,5,0.0,1.0,Age_38,Male,a GP,Age_64,Male,Misconduct,a GP,ConLib,0,ABC1
+eggers2018_jop,resp_00009,1,1,1,0.0,1.0,Age_51,Female,a business manager,Age_45,Female,Misconduct,a teacher,LabCon,1,ABC1
+eggers2018_jop,resp_00009,2,1,2,0.0,1.0,Age_38,Male,a political advisor,Age_52,Male,Misconduct,a journalist,ConLib,1,ABC1
+eggers2018_jop,resp_00009,3,1,3,0.0,1.0,Age_62,Female,a political advisor,Age_52,Male,Misconduct,a teacher,LabLib,1,ABC1
+eggers2018_jop,resp_00009,4,1,4,0.0,1.0,Age_62,Female,a GP,Age_64,Male,No_Misconduct,a teacher,ConLab,1,ABC1
+eggers2018_jop,resp_00009,5,1,5,0.0,1.0,Age_51,Male,a journalist,Age_52,Male,No_Misconduct,a GP,ConLab,1,ABC1
+eggers2018_jop,resp_00010,1,1,1,0.0,1.0,Age_38,Female,a teacher,Age_64,Female,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00010,2,1,2,0.0,1.0,Age_51,Female,a business manager,Age_64,Male,Misconduct,a teacher,ConLab,0,ABC1
+eggers2018_jop,resp_00010,3,1,3,0.0,1.0,Age_38,Female,a GP,Age_45,Female,Misconduct,a teacher,LabLib,0,ABC1
+eggers2018_jop,resp_00010,4,1,4,0.0,1.0,Age_51,Male,a teacher,Age_64,Male,Misconduct,a business manager,ConLab,0,ABC1
+eggers2018_jop,resp_00010,5,1,5,0.0,1.0,Age_51,Male,a GP,Age_45,Female,No_Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00011,1,1,1,1.0,1.0,Age_38,Female,a teacher,Age_45,Female,No_Misconduct,a journalist,LabLib,0,ABC1
+eggers2018_jop,resp_00011,2,1,2,0.0,1.0,Age_38,Female,a journalist,Age_45,Male,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00011,3,1,3,0.0,1.0,Age_51,Male,a teacher,Age_64,Female,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00011,4,1,4,1.0,1.0,Age_62,Female,a journalist,Age_52,Male,No_Misconduct,a journalist,LabLib,0,ABC1
+eggers2018_jop,resp_00011,5,1,5,0.0,1.0,Age_38,Male,a journalist,Age_52,Female,Misconduct,a business manager,ConLab,0,ABC1
+eggers2018_jop,resp_00012,1,1,1,1.0,1.0,Age_62,Male,a journalist,Age_52,Male,No_Misconduct,a teacher,LabCon,1,ABC1
+eggers2018_jop,resp_00012,2,1,2,0.0,1.0,Age_38,Male,a business manager,Age_45,Male,Misconduct,a GP,LabLib,1,ABC1
+eggers2018_jop,resp_00012,3,1,3,0.0,1.0,Age_51,Male,a journalist,Age_64,Male,Misconduct,a political advisor,ConLab,1,ABC1
+eggers2018_jop,resp_00012,4,1,4,0.0,1.0,Age_51,Male,a GP,Age_64,Female,Misconduct,a teacher,ConLib,1,ABC1
+eggers2018_jop,resp_00012,5,1,5,0.0,1.0,Age_51,Male,a political advisor,Age_52,Female,No_Misconduct,a business manager,ConLab,1,ABC1
+eggers2018_jop,resp_00013,1,1,1,0.0,1.0,Age_51,Female,a teacher,Age_64,Male,Misconduct,a political advisor,ConLab,0,C2DE
+eggers2018_jop,resp_00013,2,1,2,0.0,1.0,Age_51,Male,a journalist,Age_52,Female,Misconduct,a political advisor,ConLab,0,C2DE
+eggers2018_jop,resp_00013,3,1,3,0.0,1.0,Age_62,Female,a GP,Age_45,Female,Misconduct,a political advisor,ConLib,0,C2DE
+eggers2018_jop,resp_00013,4,1,4,0.0,1.0,Age_38,Male,a GP,Age_64,Male,No_Misconduct,a journalist,LabCon,0,C2DE
+eggers2018_jop,resp_00013,5,1,5,0.0,1.0,Age_38,Male,a business manager,Age_52,Female,Misconduct,a GP,LabLib,0,C2DE
+eggers2018_jop,resp_00014,1,1,1,0.0,1.0,Age_62,Male,a political advisor,Age_52,Female,Misconduct,a journalist,LabLib,1,ABC1
+eggers2018_jop,resp_00014,2,1,2,0.0,1.0,Age_62,Male,a journalist,Age_52,Female,Misconduct,a GP,ConLab,1,ABC1
+eggers2018_jop,resp_00014,3,1,3,0.0,1.0,Age_38,Male,a journalist,Age_52,Female,Misconduct,a journalist,LabLib,1,ABC1
+eggers2018_jop,resp_00014,4,1,4,0.0,1.0,Age_62,Male,a GP,Age_52,Male,Misconduct,a political advisor,ConLab,1,ABC1
+eggers2018_jop,resp_00014,5,1,5,0.0,1.0,Age_51,Male,a business manager,Age_64,Female,Misconduct,a political advisor,ConLib,1,ABC1
+eggers2018_jop,resp_00015,1,1,1,0.0,1.0,Age_62,Male,a GP,Age_64,Female,Misconduct,a GP,ConLib,1,ABC1
+eggers2018_jop,resp_00015,2,1,2,0.0,1.0,Age_38,Male,a GP,Age_45,Male,Misconduct,a business manager,ConLab,1,ABC1
+eggers2018_jop,resp_00015,3,1,3,0.0,1.0,Age_62,Male,a journalist,Age_52,Male,No_Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00015,4,1,4,1.0,1.0,Age_38,Female,a journalist,Age_64,Female,Misconduct,a journalist,LabCon,1,ABC1
+eggers2018_jop,resp_00015,5,1,5,0.0,1.0,Age_51,Male,a GP,Age_52,Female,Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00016,1,1,1,0.0,1.0,Age_38,Male,a journalist,Age_52,Male,No_Misconduct,a business manager,LabLib,1,ABC1
+eggers2018_jop,resp_00016,2,1,2,1.0,1.0,Age_51,Female,a political advisor,Age_52,Female,No_Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00016,3,1,3,1.0,1.0,Age_51,Male,a business manager,Age_52,Male,Misconduct,a GP,ConLib,1,ABC1
+eggers2018_jop,resp_00016,4,1,4,1.0,1.0,Age_62,Male,a GP,Age_64,Male,No_Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00016,5,1,5,0.0,1.0,Age_51,Female,a political advisor,Age_45,Female,Misconduct,a GP,ConLab,1,ABC1
+eggers2018_jop,resp_00017,1,1,1,0.0,1.0,Age_38,Male,a journalist,Age_45,Male,Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00017,2,1,2,0.0,1.0,Age_38,Male,a teacher,Age_64,Female,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00017,3,1,3,0.0,1.0,Age_51,Female,a teacher,Age_64,Female,Misconduct,a business manager,LabCon,0,ABC1
+eggers2018_jop,resp_00017,4,1,4,1.0,1.0,Age_62,Female,a journalist,Age_52,Male,Misconduct,a GP,ConLib,0,ABC1
+eggers2018_jop,resp_00017,5,1,5,0.0,1.0,Age_38,Male,a political advisor,Age_45,Male,Misconduct,a business manager,LabLib,0,ABC1
+eggers2018_jop,resp_00018,1,1,1,0.0,1.0,Age_62,Male,a GP,Age_52,Female,No_Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00018,2,1,2,0.0,1.0,Age_38,Female,a political advisor,Age_64,Female,No_Misconduct,a teacher,ConLib,0,ABC1
+eggers2018_jop,resp_00018,3,1,3,0.0,1.0,Age_62,Male,a political advisor,Age_52,Male,No_Misconduct,a business manager,LabLib,0,ABC1
+eggers2018_jop,resp_00018,4,1,4,0.0,1.0,Age_38,Female,a teacher,Age_64,Male,Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00018,5,1,5,0.0,1.0,Age_38,Male,a teacher,Age_64,Male,No_Misconduct,a teacher,LabLib,0,ABC1
+eggers2018_jop,resp_00019,1,1,1,0.0,1.0,Age_51,Female,a political advisor,Age_52,Female,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00019,2,1,2,0.0,1.0,Age_51,Female,a GP,Age_64,Male,Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00019,3,1,3,0.0,1.0,Age_62,Male,a teacher,Age_52,Male,Misconduct,a journalist,LabCon,0,ABC1
+eggers2018_jop,resp_00019,4,1,4,0.0,1.0,Age_51,Female,a GP,Age_45,Male,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00019,5,1,5,0.0,1.0,Age_62,Male,a GP,Age_52,Male,No_Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00020,1,1,1,1.0,1.0,Age_62,Female,a business manager,Age_64,Male,No_Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00020,2,1,2,0.0,1.0,Age_38,Female,a journalist,Age_45,Female,Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00020,3,1,3,0.0,1.0,Age_62,Male,a GP,Age_45,Male,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00020,4,1,4,1.0,1.0,Age_62,Male,a GP,Age_45,Male,No_Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00020,5,1,5,0.0,1.0,Age_38,Female,a GP,Age_52,Male,Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00021,1,1,1,1.0,1.0,Age_38,Female,a political advisor,Age_45,Male,Misconduct,a teacher,ConLab,1,ABC1
+eggers2018_jop,resp_00021,2,1,2,0.0,1.0,Age_38,Male,a GP,Age_64,Male,Misconduct,a business manager,LabCon,1,ABC1
+eggers2018_jop,resp_00021,3,1,3,1.0,1.0,Age_51,Male,a political advisor,Age_52,Male,Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00021,4,1,4,0.0,1.0,Age_38,Female,a GP,Age_64,Male,Misconduct,a journalist,LabCon,1,ABC1
+eggers2018_jop,resp_00021,5,1,5,1.0,1.0,Age_62,Male,a political advisor,Age_52,Male,No_Misconduct,a GP,ConLib,1,ABC1
+eggers2018_jop,resp_00022,1,1,1,0.0,1.0,Age_62,Male,a journalist,Age_64,Female,Misconduct,a journalist,LabCon,0,ABC1
+eggers2018_jop,resp_00022,2,1,2,0.0,1.0,Age_38,Female,a GP,Age_64,Male,Misconduct,a teacher,ConLib,0,ABC1
+eggers2018_jop,resp_00022,3,1,3,0.0,1.0,Age_51,Male,a GP,Age_64,Male,Misconduct,a political advisor,LabCon,0,ABC1
+eggers2018_jop,resp_00022,4,1,4,0.0,1.0,Age_51,Female,a journalist,Age_64,Male,No_Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00022,5,1,5,0.0,1.0,Age_51,Male,a political advisor,Age_45,Male,Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00023,1,1,1,0.0,1.0,Age_62,Female,a journalist,Age_45,Female,Misconduct,a teacher,ConLab,1,C2DE
+eggers2018_jop,resp_00023,2,1,2,0.0,1.0,Age_51,Male,a journalist,Age_52,Male,Misconduct,a journalist,LabLib,1,C2DE
+eggers2018_jop,resp_00023,3,1,3,0.0,1.0,Age_38,Female,a political advisor,Age_64,Male,No_Misconduct,a business manager,ConLab,1,C2DE
+eggers2018_jop,resp_00023,4,1,4,0.0,1.0,Age_62,Male,a teacher,Age_45,Female,Misconduct,a journalist,LabCon,1,C2DE
+eggers2018_jop,resp_00023,5,1,5,1.0,1.0,Age_38,Female,a teacher,Age_52,Female,No_Misconduct,a GP,LabCon,1,C2DE
+eggers2018_jop,resp_00024,1,1,1,0.0,1.0,Age_62,Male,a teacher,Age_64,Female,No_Misconduct,a journalist,LabCon,1,ABC1
+eggers2018_jop,resp_00024,2,1,2,0.0,1.0,Age_62,Female,a teacher,Age_45,Male,Misconduct,a teacher,LabCon,1,ABC1
+eggers2018_jop,resp_00024,3,1,3,1.0,1.0,Age_62,Male,a journalist,Age_52,Male,No_Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00024,4,1,4,0.0,1.0,Age_38,Male,a GP,Age_52,Female,Misconduct,a teacher,LabCon,1,ABC1
+eggers2018_jop,resp_00024,5,1,5,0.0,1.0,Age_51,Female,a journalist,Age_64,Female,Misconduct,a GP,LabCon,1,ABC1
+eggers2018_jop,resp_00025,1,1,1,0.0,1.0,Age_51,Female,a political advisor,Age_64,Male,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00025,2,1,2,0.0,1.0,Age_62,Female,a teacher,Age_45,Female,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00025,3,1,3,0.0,1.0,Age_51,Male,a business manager,Age_52,Female,No_Misconduct,a journalist,LabLib,0,ABC1
+eggers2018_jop,resp_00025,4,1,4,0.0,1.0,Age_38,Male,a business manager,Age_64,Male,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00025,5,1,5,1.0,1.0,Age_51,Female,a business manager,Age_52,Male,No_Misconduct,a business manager,ConLib,0,ABC1
+eggers2018_jop,resp_00026,1,1,1,0.0,1.0,Age_38,Male,a teacher,Age_52,Male,Misconduct,a political advisor,ConLab,1,ABC1
+eggers2018_jop,resp_00026,2,1,2,0.0,1.0,Age_62,Male,a journalist,Age_52,Male,No_Misconduct,a teacher,LabLib,1,ABC1
+eggers2018_jop,resp_00026,3,1,3,0.0,1.0,Age_62,Female,a journalist,Age_52,Male,Misconduct,a political advisor,LabLib,1,ABC1
+eggers2018_jop,resp_00026,4,1,4,0.0,1.0,Age_62,Female,a journalist,Age_64,Male,Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00026,5,1,5,1.0,1.0,Age_62,Male,a GP,Age_45,Female,No_Misconduct,a business manager,ConLab,1,ABC1
+eggers2018_jop,resp_00027,1,1,1,1.0,1.0,Age_51,Male,a political advisor,Age_64,Female,No_Misconduct,a GP,ConLab,1,ABC1
+eggers2018_jop,resp_00027,2,1,2,0.0,1.0,Age_38,Male,a GP,Age_45,Female,Misconduct,a political advisor,LabCon,1,ABC1
+eggers2018_jop,resp_00027,3,1,3,0.0,1.0,Age_62,Female,a teacher,Age_45,Male,Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00027,4,1,4,0.0,1.0,Age_38,Female,a GP,Age_52,Male,Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00027,5,1,5,0.0,1.0,Age_62,Female,a GP,Age_64,Female,No_Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00028,1,1,1,0.0,1.0,Age_51,Male,a political advisor,Age_64,Female,Misconduct,a journalist,ConLib,0,ABC1
+eggers2018_jop,resp_00028,2,1,2,0.0,1.0,Age_38,Male,a teacher,Age_52,Male,Misconduct,a political advisor,ConLab,0,ABC1
+eggers2018_jop,resp_00028,3,1,3,0.0,1.0,Age_62,Female,a teacher,Age_52,Female,Misconduct,a teacher,ConLab,0,ABC1
+eggers2018_jop,resp_00028,4,1,4,0.0,1.0,Age_51,Female,a teacher,Age_52,Male,No_Misconduct,a journalist,ConLib,0,ABC1
+eggers2018_jop,resp_00028,5,1,5,1.0,1.0,Age_51,Female,a business manager,Age_45,Male,No_Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00029,1,1,1,0.0,1.0,Age_51,Male,a political advisor,Age_52,Male,Misconduct,a teacher,ConLab,1,ABC1
+eggers2018_jop,resp_00029,2,1,2,0.0,1.0,Age_51,Male,a teacher,Age_45,Male,No_Misconduct,a political advisor,ConLab,1,ABC1
+eggers2018_jop,resp_00029,3,1,3,1.0,1.0,Age_51,Male,a political advisor,Age_52,Female,No_Misconduct,a political advisor,LabCon,1,ABC1
+eggers2018_jop,resp_00029,4,1,4,0.0,1.0,Age_38,Male,a teacher,Age_52,Male,Misconduct,a teacher,ConLab,1,ABC1
+eggers2018_jop,resp_00029,5,1,5,0.0,1.0,Age_62,Male,a teacher,Age_64,Male,Misconduct,a political advisor,ConLab,1,ABC1
+eggers2018_jop,resp_00030,1,1,1,1.0,1.0,Age_62,Male,a business manager,Age_45,Female,No_Misconduct,a business manager,ConLib,0,ABC1
+eggers2018_jop,resp_00030,2,1,2,0.0,1.0,Age_62,Male,a teacher,Age_45,Male,No_Misconduct,a teacher,LabLib,0,ABC1
+eggers2018_jop,resp_00030,3,1,3,0.0,1.0,Age_38,Female,a business manager,Age_45,Female,Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00030,4,1,4,0.0,1.0,Age_51,Male,a GP,Age_45,Female,Misconduct,a business manager,LabLib,0,ABC1
+eggers2018_jop,resp_00030,5,1,5,0.0,1.0,Age_51,Male,a teacher,Age_45,Male,No_Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00031,1,1,1,0.0,1.0,Age_62,Female,a journalist,Age_45,Female,No_Misconduct,a journalist,ConLib,0,ABC1
+eggers2018_jop,resp_00031,2,1,2,0.0,1.0,Age_51,Female,a teacher,Age_52,Male,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00031,3,1,3,0.0,1.0,Age_38,Male,a political advisor,Age_45,Male,No_Misconduct,a teacher,ConLib,0,ABC1
+eggers2018_jop,resp_00031,4,1,4,0.0,1.0,Age_62,Male,a GP,Age_52,Male,No_Misconduct,a business manager,ConLib,0,ABC1
+eggers2018_jop,resp_00031,5,1,5,0.0,1.0,Age_62,Male,a teacher,Age_52,Male,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00032,1,1,1,0.0,1.0,Age_38,Female,a teacher,Age_52,Male,Misconduct,a journalist,LabCon,0,C2DE
+eggers2018_jop,resp_00032,2,1,2,0.0,1.0,Age_38,Male,a business manager,Age_52,Female,No_Misconduct,a business manager,ConLab,0,C2DE
+eggers2018_jop,resp_00032,3,1,3,1.0,1.0,Age_38,Female,a GP,Age_52,Male,No_Misconduct,a journalist,ConLib,0,C2DE
+eggers2018_jop,resp_00032,4,1,4,1.0,1.0,Age_51,Male,a teacher,Age_64,Female,No_Misconduct,a GP,ConLab,0,C2DE
+eggers2018_jop,resp_00032,5,1,5,0.0,1.0,Age_62,Female,a teacher,Age_45,Female,No_Misconduct,a GP,LabCon,0,C2DE
+eggers2018_jop,resp_00033,1,1,1,1.0,1.0,Age_38,Female,a GP,Age_45,Male,Misconduct,a business manager,ConLab,0,ABC1
+eggers2018_jop,resp_00033,2,1,2,0.0,1.0,Age_62,Male,a political advisor,Age_64,Male,No_Misconduct,a business manager,LabCon,0,ABC1
+eggers2018_jop,resp_00033,3,1,3,0.0,1.0,Age_51,Female,a political advisor,Age_64,Male,No_Misconduct,a political advisor,LabLib,0,ABC1
+eggers2018_jop,resp_00033,4,1,4,0.0,1.0,Age_38,Female,a teacher,Age_64,Female,Misconduct,a political advisor,LabCon,0,ABC1
+eggers2018_jop,resp_00033,5,1,5,0.0,1.0,Age_38,Male,a teacher,Age_64,Male,Misconduct,a business manager,LabCon,0,ABC1
+eggers2018_jop,resp_00034,1,1,1,0.0,1.0,Age_38,Male,a political advisor,Age_64,Male,Misconduct,a journalist,LabCon,0,C2DE
+eggers2018_jop,resp_00034,2,1,2,1.0,1.0,Age_62,Male,a journalist,Age_52,Female,No_Misconduct,a business manager,LabCon,0,C2DE
+eggers2018_jop,resp_00034,3,1,3,0.0,1.0,Age_38,Male,a journalist,Age_64,Female,Misconduct,a political advisor,ConLab,0,C2DE
+eggers2018_jop,resp_00034,4,1,4,0.0,1.0,Age_51,Female,a GP,Age_45,Male,Misconduct,a teacher,LabCon,0,C2DE
+eggers2018_jop,resp_00034,5,1,5,0.0,1.0,Age_38,Female,a teacher,Age_45,Male,Misconduct,a journalist,LabLib,0,C2DE
+eggers2018_jop,resp_00035,1,1,1,0.0,1.0,Age_62,Male,a business manager,Age_64,Female,Misconduct,a political advisor,ConLab,1,C2DE
+eggers2018_jop,resp_00035,2,1,2,0.0,1.0,Age_62,Male,a GP,Age_45,Male,Misconduct,a business manager,LabLib,1,C2DE
+eggers2018_jop,resp_00035,3,1,3,0.0,1.0,Age_62,Male,a GP,Age_45,Female,Misconduct,a political advisor,ConLab,1,C2DE
+eggers2018_jop,resp_00035,4,1,4,0.0,1.0,Age_51,Male,a journalist,Age_45,Female,Misconduct,a GP,LabLib,1,C2DE
+eggers2018_jop,resp_00035,5,1,5,0.0,1.0,Age_38,Female,a GP,Age_45,Male,No_Misconduct,a GP,ConLab,1,C2DE
+eggers2018_jop,resp_00036,1,1,1,1.0,1.0,Age_51,Male,a journalist,Age_52,Male,No_Misconduct,a business manager,LabLib,0,ABC1
+eggers2018_jop,resp_00036,2,1,2,0.0,1.0,Age_51,Female,a journalist,Age_52,Female,No_Misconduct,a teacher,ConLab,0,ABC1
+eggers2018_jop,resp_00036,3,1,3,1.0,1.0,Age_62,Male,a teacher,Age_45,Male,Misconduct,a business manager,LabCon,0,ABC1
+eggers2018_jop,resp_00036,4,1,4,0.0,1.0,Age_51,Female,a business manager,Age_64,Male,No_Misconduct,a political advisor,ConLib,0,ABC1
+eggers2018_jop,resp_00036,5,1,5,1.0,1.0,Age_51,Male,a teacher,Age_52,Male,No_Misconduct,a political advisor,LabCon,0,ABC1
+eggers2018_jop,resp_00037,1,1,1,0.0,1.0,Age_51,Female,a GP,Age_52,Male,No_Misconduct,a business manager,LabCon,1,ABC1
+eggers2018_jop,resp_00037,2,1,2,1.0,1.0,Age_51,Male,a political advisor,Age_45,Female,No_Misconduct,a business manager,ConLib,1,ABC1
+eggers2018_jop,resp_00037,3,1,3,0.0,1.0,Age_51,Male,a GP,Age_52,Male,Misconduct,a journalist,ConLab,1,ABC1
+eggers2018_jop,resp_00037,4,1,4,0.0,1.0,Age_51,Female,a teacher,Age_45,Female,Misconduct,a GP,ConLab,1,ABC1
+eggers2018_jop,resp_00037,5,1,5,1.0,1.0,Age_38,Female,a GP,Age_64,Male,No_Misconduct,a GP,ConLib,1,ABC1
+eggers2018_jop,resp_00038,1,1,1,0.0,1.0,Age_62,Female,a political advisor,Age_52,Female,No_Misconduct,a teacher,ConLib,1,ABC1
+eggers2018_jop,resp_00038,2,1,2,0.0,1.0,Age_62,Male,a teacher,Age_64,Male,No_Misconduct,a GP,ConLib,1,ABC1
+eggers2018_jop,resp_00038,3,1,3,0.0,1.0,Age_62,Male,a GP,Age_64,Male,Misconduct,a teacher,ConLab,1,ABC1
+eggers2018_jop,resp_00038,4,1,4,1.0,1.0,Age_62,Male,a business manager,Age_52,Female,No_Misconduct,a teacher,LabLib,1,ABC1
+eggers2018_jop,resp_00038,5,1,5,1.0,1.0,Age_38,Female,a business manager,Age_52,Male,No_Misconduct,a journalist,LabLib,1,ABC1
+eggers2018_jop,resp_00039,1,1,1,0.0,1.0,Age_51,Female,a political advisor,Age_64,Male,Misconduct,a teacher,ConLab,0,ABC1
+eggers2018_jop,resp_00039,2,1,2,0.0,1.0,Age_62,Female,a teacher,Age_52,Male,Misconduct,a journalist,ConLib,0,ABC1
+eggers2018_jop,resp_00039,3,1,3,0.0,1.0,Age_38,Male,a GP,Age_52,Male,No_Misconduct,a teacher,LabLib,0,ABC1
+eggers2018_jop,resp_00039,4,1,4,0.0,1.0,Age_62,Female,a journalist,Age_64,Female,Misconduct,a business manager,LabLib,0,ABC1
+eggers2018_jop,resp_00039,5,1,5,0.0,1.0,Age_51,Female,a political advisor,Age_52,Male,Misconduct,a GP,LabLib,0,ABC1
+eggers2018_jop,resp_00040,1,1,1,0.0,1.0,Age_62,Male,a teacher,Age_52,Male,Misconduct,a teacher,LabCon,0,ABC1
+eggers2018_jop,resp_00040,2,1,2,0.0,1.0,Age_51,Female,a journalist,Age_45,Female,Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00040,3,1,3,0.0,1.0,Age_51,Male,a journalist,Age_64,Male,No_Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00040,4,1,4,1.0,1.0,Age_38,Female,a political advisor,Age_64,Female,No_Misconduct,a GP,LabCon,0,ABC1
+eggers2018_jop,resp_00040,5,1,5,0.0,1.0,Age_51,Male,a GP,Age_52,Female,Misconduct,a business manager,ConLab,0,ABC1

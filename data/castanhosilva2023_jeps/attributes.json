@@ -1,0 +1,252 @@
+{
+  "study_id": "castanhosilva2023_jeps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "non_uniform_probs",
+  "randomization_notes": "Paired forced-choice US candidate conjoint (5 tasks x 2 profiles = 10 obs/respondent). Four uniform 4-level policy positions (A1-A4) plus 2 randomly sampled campaign priorities out of 12 indicators (B1-B9, C1-C3; each ~16.7% presence).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 7393,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_a1_immigration": {
+      "label": "A1_immigration",
+      "baseline": "Is for greatly decreasing the number of legal immigrants",
+      "levels": [
+        "Is for greatly increasing the number of legal immigrants",
+        "Is for somewhat decreasing the number of legal immigrants",
+        "Is for somewhat increasing the number of legal immigrants"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Is for greatly increasing the number of legal immigrants": 0.2525,
+        "Is for somewhat decreasing the number of legal immigrants": 0.2507,
+        "Is for greatly decreasing the number of legal immigrants": 0.2487,
+        "Is for somewhat increasing the number of legal immigrants": 0.248
+      },
+      "restrictions": "none"
+    },
+    "attr_a2_military": {
+      "label": "A2_military",
+      "baseline": "Is for much less military intervention",
+      "levels": [
+        "Is for much more military intervention",
+        "Is for somewhat less military intervention",
+        "Is for somewhat more military intervention"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Is for somewhat more military intervention": 0.2523,
+        "Is for much more military intervention": 0.251,
+        "Is for somewhat less military intervention": 0.2508,
+        "Is for much less military intervention": 0.2459
+      },
+      "restrictions": "none"
+    },
+    "attr_a3_redistribution": {
+      "label": "A3_redistribution",
+      "baseline": "Is for much higher taxes on the rich",
+      "levels": [
+        "Is for much lower taxes on the rich",
+        "Is for somewhat higher taxes on the rich",
+        "Is for somewhat lower taxes on the rich"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Is for somewhat higher taxes on the rich": 0.2547,
+        "Is for much higher taxes on the rich": 0.2496,
+        "Is for much lower taxes on the rich": 0.2487,
+        "Is for somewhat lower taxes on the rich": 0.2469
+      },
+      "restrictions": "none"
+    },
+    "attr_a4_globalization": {
+      "label": "A4_globalization",
+      "baseline": "Is for much less free trade and globalization",
+      "levels": [
+        "Is for much more free trade and globalization",
+        "Is for somewhat less free trade and globalization",
+        "Is for somewhat more free trade and globalization"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Is for somewhat more free trade and globalization": 0.2536,
+        "Is for much more free trade and globalization": 0.2511,
+        "Is for somewhat less free trade and globalization": 0.2493,
+        "Is for much less free trade and globalization": 0.246
+      },
+      "restrictions": "none"
+    },
+    "attr_b1_corruption": {
+      "label": "B1_corruption",
+      "baseline": "No priority1",
+      "levels": [
+        "Priority1"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority1": 0.8365,
+        "Priority1": 0.1635
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.7 pp from uniform (1/2=0.500); observed shares: No priority1:0.837, Priority1:0.163."
+    },
+    "attr_b2_parties": {
+      "label": "B2_parties",
+      "baseline": "No priority2",
+      "levels": [
+        "Priority2"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority2": 0.8403,
+        "Priority2": 0.1597
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 34.0 pp from uniform (1/2=0.500); observed shares: No priority2:0.840, Priority2:0.160."
+    },
+    "attr_b3_elite": {
+      "label": "B3_elite",
+      "baseline": "No priority3",
+      "levels": [
+        "Priority3"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority3": 0.8344,
+        "Priority3": 0.1656
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.4 pp from uniform (1/2=0.500); observed shares: No priority3:0.834, Priority3:0.166."
+    },
+    "attr_b4_democracy": {
+      "label": "B4_democracy",
+      "baseline": "No priority4",
+      "levels": [
+        "Priority4"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority4": 0.8342,
+        "Priority4": 0.1658
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.4 pp from uniform (1/2=0.500); observed shares: No priority4:0.834, Priority4:0.166."
+    },
+    "attr_b5_citizens": {
+      "label": "B5_citizens",
+      "baseline": "No priority5",
+      "levels": [
+        "Priority5"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority5": 0.8317,
+        "Priority5": 0.1683
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.2 pp from uniform (1/2=0.500); observed shares: No priority5:0.832, Priority5:0.168."
+    },
+    "attr_b6_environment": {
+      "label": "B6_environment",
+      "baseline": "No priority6",
+      "levels": [
+        "Priority6"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority6": 0.83,
+        "Priority6": 0.17
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.0 pp from uniform (1/2=0.500); observed shares: No priority6:0.830, Priority6:0.170."
+    },
+    "attr_b7_growth": {
+      "label": "B7_growth",
+      "baseline": "No priority7",
+      "levels": [
+        "Priority7"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority7": 0.8361,
+        "Priority7": 0.1639
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.6 pp from uniform (1/2=0.500); observed shares: No priority7:0.836, Priority7:0.164."
+    },
+    "attr_b8_justice": {
+      "label": "B8_justice",
+      "baseline": "No priority8",
+      "levels": [
+        "Priority8"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority8": 0.8321,
+        "Priority8": 0.1679
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.2 pp from uniform (1/2=0.500); observed shares: No priority8:0.832, Priority8:0.168."
+    },
+    "attr_b9_islamization": {
+      "label": "B9_islamization",
+      "baseline": "No priority9",
+      "levels": [
+        "Priority9"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority9": 0.8361,
+        "Priority9": 0.1639
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.6 pp from uniform (1/2=0.500); observed shares: No priority9:0.836, Priority9:0.164."
+    },
+    "attr_c1_crime": {
+      "label": "C1_crime",
+      "baseline": "No priority10",
+      "levels": [
+        "Priority10"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority10": 0.8279,
+        "Priority10": 0.1721
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 32.8 pp from uniform (1/2=0.500); observed shares: No priority10:0.828, Priority10:0.172."
+    },
+    "attr_c2_liberties": {
+      "label": "C2_liberties",
+      "baseline": "No priority11",
+      "levels": [
+        "Priority11"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority11": 0.8272,
+        "Priority11": 0.1728
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 32.7 pp from uniform (1/2=0.500); observed shares: No priority11:0.827, Priority11:0.173."
+    },
+    "attr_c3_globalization": {
+      "label": "C3_globalization",
+      "baseline": "No priority12",
+      "levels": [
+        "Priority12"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "No priority12": 0.8336,
+        "Priority12": 0.1664
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 33.4 pp from uniform (1/2=0.500); observed shares: No priority12:0.834, Priority12:0.166."
+    }
+  }
+}

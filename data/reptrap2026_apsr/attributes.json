@@ -1,0 +1,41 @@
+{
+  "study_id": "reptrap2026_apsr",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "multi_round_factorial",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "none",
+  "randomization_notes": "2x3 factorial repeated vignette (candidate religion x constituency service target), independently randomized across 2 vignette rounds per respondent.",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_cand_religion": {
+      "label": "Incumbent religion in vignette",
+      "baseline": "Hindu",
+      "levels": [
+        "Muslim"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Muslim": 0.513,
+        "Hindu": 0.487
+      },
+      "restrictions": "none"
+    },
+    "attr_cand_work": {
+      "label": "Incumbent constituency service",
+      "baseline": "HelpAll",
+      "levels": [
+        "HelpCaste",
+        "HelpReligion"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "HelpCaste": 0.3352,
+        "HelpAll": 0.3349,
+        "HelpReligion": 0.3299
+      },
+      "restrictions": "none"
+    }
+  }
+}

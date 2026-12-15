@@ -1,0 +1,75 @@
+{
+  "study_id": "thomas2024_ajps",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "non_uniform_party_arm",
+  "randomization_notes": "Paired forced-choice candidate conjoint in Bihar, India (4 tasks x 2 profiles = 8 rounds per respondent; N=1,998 respondents with non-missing choices/attributes). Candidate party is assigned 50% NoParty, 25% BJP, 25% RJD.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 7984,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_caste_relig": {
+      "label": "Candidate caste / religion",
+      "baseline": "SC",
+      "levels": [
+        "OBC",
+        "Forward",
+        "Muslim"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "SC": 0.2533,
+        "OBC": 0.253,
+        "Forward": 0.2476,
+        "Muslim": 0.2461
+      },
+      "restrictions": "none"
+    },
+    "attr_gender": {
+      "label": "Candidate gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Female": 0.5034,
+        "Male": 0.4966
+      },
+      "restrictions": "none"
+    },
+    "attr_party": {
+      "label": "Candidate party label",
+      "baseline": "NoParty",
+      "levels": [
+        "RJD",
+        "BJP"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "NoParty": 0.4996,
+        "BJP": 0.2502,
+        "RJD": 0.2502
+      },
+      "restrictions": "50% non-partisan ('NoParty'), 25% RJD, 25% BJP by experimental design",
+      "assignment_probability_note": "Empirical marginal deviates by 16.6 pp from uniform (1/3=0.333); observed shares: NoParty:0.500, BJP:0.250, RJD:0.250."
+    },
+    "attr_platform": {
+      "label": "Candidate policy platform",
+      "baseline": "Development",
+      "levels": [
+        "Protect"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Development": 0.5044,
+        "Protect": 0.4956
+      },
+      "restrictions": "none"
+    }
+  }
+}

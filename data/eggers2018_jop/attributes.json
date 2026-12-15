@@ -1,0 +1,137 @@
+{
+  "study_id": "eggers2018_jop",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "factorial_vignette_rm",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Repeated-measures candidate-comparison vignette experiment (5 tasks per respondent, K=1 comparison-level row per task, DV = vote for incumbent MP; 8 independently randomized incumbent & challenger attributes).",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_cha_age": {
+      "label": "Challenger age",
+      "baseline": "Age_38",
+      "levels": [
+        "Age_51",
+        "Age_62"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Age_51": 0.3371,
+        "Age_38": 0.3362,
+        "Age_62": 0.3267
+      },
+      "restrictions": "none"
+    },
+    "attr_cha_gender": {
+      "label": "Challenger gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Male": 0.5027,
+        "Female": 0.4973
+      },
+      "restrictions": "none"
+    },
+    "attr_cha_prevjob": {
+      "label": "Challenger prior occupation",
+      "baseline": "a GP",
+      "levels": [
+        "a business manager",
+        "a journalist",
+        "a political advisor",
+        "a teacher"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "a political advisor": 0.2064,
+        "a business manager": 0.1993,
+        "a GP": 0.1987,
+        "a teacher": 0.1979,
+        "a journalist": 0.1978
+      },
+      "restrictions": "none"
+    },
+    "attr_mp_age": {
+      "label": "Incumbent MP age",
+      "baseline": "Age_45",
+      "levels": [
+        "Age_52",
+        "Age_64"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Age_52": 0.3338,
+        "Age_45": 0.3336,
+        "Age_64": 0.3325
+      },
+      "restrictions": "none"
+    },
+    "attr_mp_gender": {
+      "label": "Incumbent MP gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Male": 0.5003,
+        "Female": 0.4997
+      },
+      "restrictions": "none"
+    },
+    "attr_mp_misconduct": {
+      "label": "Incumbent MP misconduct",
+      "baseline": "No_Misconduct",
+      "levels": [
+        "Misconduct"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "No_Misconduct": 0.5022,
+        "Misconduct": 0.4978
+      },
+      "restrictions": "none"
+    },
+    "attr_mp_prevjob": {
+      "label": "Incumbent MP prior occupation",
+      "baseline": "a GP",
+      "levels": [
+        "a business manager",
+        "a journalist",
+        "a political advisor",
+        "a teacher"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "a teacher": 0.2042,
+        "a political advisor": 0.2019,
+        "a journalist": 0.1996,
+        "a business manager": 0.1975,
+        "a GP": 0.1968
+      },
+      "restrictions": "none"
+    },
+    "attr_seat_type": {
+      "label": "Constituency party competition",
+      "baseline": "ConLab",
+      "levels": [
+        "ConLib",
+        "LabCon",
+        "LabLib"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "LabLib": 0.2544,
+        "LabCon": 0.2508,
+        "ConLab": 0.2504,
+        "ConLib": 0.2444
+      },
+      "restrictions": "none"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "study_id": "mayne2026_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Paired forced-choice electoral reform conjoint (Study 1: 3 tasks x 2 profiles = 6 rounds per respondent across 5 independently uniformly randomized institutional attributes).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 6421,
+    "full_profile_ties": 47,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_ballot_struc": {
+      "label": "Ballot structure",
+      "baseline": "Single Choice",
+      "levels": [
+        "Rank Candidates"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Single Choice": 0.5004,
+        "Rank Candidates": 0.4996
+      },
+      "restrictions": "none"
+    },
+    "attr_district_mag": {
+      "label": "District magnitude",
+      "baseline": "One",
+      "levels": [
+        "Three",
+        "Five"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Three": 0.3362,
+        "Five": 0.3334,
+        "One": 0.3305
+      },
+      "restrictions": "none"
+    },
+    "attr_ideo_rep": {
+      "label": "Ideological representation",
+      "baseline": "Unimodal",
+      "levels": [
+        "Flat",
+        "Bipolar"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Unimodal": 0.3348,
+        "Bipolar": 0.3343,
+        "Flat": 0.3309
+      },
+      "restrictions": "none"
+    },
+    "attr_num_parties": {
+      "label": "Number of parties in House",
+      "baseline": "Two",
+      "levels": [
+        "Three",
+        "Five"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Three": 0.3362,
+        "Two": 0.3328,
+        "Five": 0.331
+      },
+      "restrictions": "none"
+    },
+    "attr_party_support": {
+      "label": "Partisan support for reform",
+      "baseline": "Both Parties",
+      "levels": [
+        "Democrats Only",
+        "Republicans Only"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Republicans Only": 0.3343,
+        "Democrats Only": 0.3334,
+        "Both Parties": 0.3323
+      },
+      "restrictions": "none"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "study_id": "heinzel2026_jop",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent uniform randomization across 6 binary UN/IO grant attributes across 7 choice tasks (35 full-profile ties in 1960 pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 1960,
+    "full_profile_ties": 35,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_country": {
+      "label": "Earmarked to country",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Yes": 0.5,
+        "No": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_length": {
+      "label": "Grant length",
+      "baseline": "1 year",
+      "levels": [
+        "3 years"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "3 years": 0.5005,
+        "1 year": 0.4995
+      },
+      "restrictions": "none"
+    },
+    "attr_own_area": {
+      "label": "Earmarked to own work area",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Yes": 0.5074,
+        "No": 0.4926
+      },
+      "restrictions": "none"
+    },
+    "attr_project": {
+      "label": "Earmarked to project",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Yes": 0.501,
+        "No": 0.499
+      },
+      "restrictions": "none"
+    },
+    "attr_sector": {
+      "label": "Earmarked to sector",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "No": 0.5013,
+        "Yes": 0.4987
+      },
+      "restrictions": "none"
+    },
+    "attr_source": {
+      "label": "Donor source",
+      "baseline": "Member state",
+      "levels": [
+        "Private foundation"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Member state": 0.5026,
+        "Private foundation": 0.4974
+      },
+      "restrictions": "none"
+    }
+  }
+}

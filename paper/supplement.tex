@@ -1,0 +1,478 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\IfFileExists{provenance.sty}{\usepackage[final]{provenance}}{\usepackage[final]{paper/provenance}}
+
+\pvdef{lean}{paper/provenance_metrics.json}{lean.}
+\pvdef{sim}{paper/provenance_metrics.json}{sim.}
+\pvdef{corp}{paper/provenance_metrics.json}{corpus.}
+\pvdef{aud}{paper/provenance_metrics.json}{audit.}
+
+\graphicspath{{./}{../}}
+
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+
+\setstretch{1.12}
+
+\title{\textbf{Online Supplement: When Should We Cluster Standard Errors in Repeated-Measures Survey Experiments? Finite-Population Inference and Moderator-Free Treatment-Effect Heterogeneity}}
+\author{Thomas S. Robinson\\
+\small Department of Methodology, London School of Economics\\
+\small \texttt{t.robinson7@lse.ac.uk}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Overview.} This Online Supplement accompanies the main manuscript prepared for \emph{Political Analysis}. Section~\ref{sec:proofs} provides self-contained proofs of all four main results in Proposition~1, a remark on two-tier heterogeneity identification, and concise proofs of the extended design adjustments summarized in Table~1 of the main text (unequal rounds, forced-choice cross-task aggregation, multi-attribute conjoints and profile restrictions, round fatigue, covariate and respondent fixed-effects adjustment, small-sample CR2, survey weights, and first-order carryover/lag-persistence diagnostics). Section~\ref{sec:sim_supp} summarizes all \pv[sim]{4,198}{total_cells} Monte Carlo simulation cells (\pv[sim]{20.99}{total_mc_reps_millions}~million datasets), cell-family constant-effect coverage for $\hat{V}_{\mathrm{sharp}}$, and diagnostic figures. Section~\ref{sec:corpus_supp} documents the deterministic, outcome-blinded screening protocol, zero-PII hygiene rule, and complete \pv[corp]{33}{included_studies}-study replication corpus. Section~\ref{sec:audit_supp} details the R \texttt{lme4} benchmark, Track~1/2 and cross-fitted moderator analyses, scale-versus-taste heterogeneity tests, untruncated random-effects summaries, S1--S7 sensitivity checks, implementation adjustments, and caveats. (In the archived diagnostic plots reproduced directly from the replication package in Figures~\ref{fig:s1_cov}--\ref{fig:s6_sens}, shorthand labels \texttt{C2}, \texttt{C3}, and \texttt{C4} denote the interpolated finite-population variance $\hat{V}(q)$, sharpened finite-population variance $\hat{V}_{\mathrm{sharp}}(q)$, and variance-gap estimator/test, respectively.) The complete \pv[lean]{120}{total_theorems}-theorem Lean~4 formal verification archive (zero \texttt{sorry}s, zero custom axioms) and extended monograph proofs are deposited in the replication package (\texttt{theory/results.pdf} and \texttt{theory/lean/}).
+
+% ===========================================================================
+\section{Proofs of Main Results and Design Adjustments}\label{sec:proofs}
+% ===========================================================================
+
+Maintain baseline Assumptions~(A1)--(A4) from Section~2 of the main manuscript. Denote population potential outcomes $Y_{ij}(d)$ ($i \in \mathcal{U} = \{1, \dots, M\}$, $j \in \{1, \dots, J_i\}$), unit-round effects $\tau_{ij} = Y_{ij}(1) - Y_{ij}(0)$, population arm means $\mu_d = n_{\mathcal{U}}^{-1}\sum_{i=1}^M\sum_{j=1}^{J_i} Y_{ij}(d)$ with $n_{\mathcal{U}} = \sum_{i=1}^M J_i$, $\tau = \tau_{\mathrm{PATE}} = \mu_1 - \mu_0$, and centered errors $e_{ij}(d) = Y_{ij}(d) - \mu_d$. Define oracle observation scores
+\begin{equation}\label{eq:s_oracle_u}
+  u_{ij}^* = (D_{ij} - p)\big(D_{ij} e_{ij}(1) + (1 - D_{ij}) e_{ij}(0)\big) = (D_{ij} - p)\,e_{ij}(0) + D_{ij}(1 - p)(\tau_{ij} - \tau),
+\end{equation}
+using $D_{ij}(D_{ij} - p) = D_{ij}(1 - p)$ for $D_{ij} \in \{0, 1\}$.
+
+\subsection{Proof of Proposition~1(1): Variance-Gap Identification and Two-Tier Interpretation}
+
+\begin{lemma}[Oracle Cross-Round Score Expectation]\label{lem:c1}
+Under Assumptions~(A1) and (A3), for any respondent $i \in \mathcal{S}$ and distinct rounds $j \neq k$:
+\begin{equation}\label{eq:s_c1_exact}
+  \mathbb{E}\big[u_{ij}^* u_{ik}^* \mid \mathcal{S}\big] = p^2(1 - p)^2\,(\tau_{ij} - \tau)(\tau_{ik} - \tau).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conditional on $\mathcal{S}$, $D_{ij}$ and $D_{ik}$ are independent $\mathrm{Bernoulli}(p)$ variables. Taking expectations of \eqref{eq:s_oracle_u} factor-by-factor yields $\mathbb{E}[u_{ij}^* \mid \mathcal{S}] = \mathbb{E}[D_{ij} - p]e_{ij}(0) + \mathbb{E}[D_{ij}](1 - p)(\tau_{ij} - \tau) = p(1 - p)(\tau_{ij} - \tau)$. By independence of $D_{ij}$ and $D_{ik}$, $\mathbb{E}[u_{ij}^* u_{ik}^* \mid \mathcal{S}] = \mathbb{E}[u_{ij}^* \mid \mathcal{S}]\mathbb{E}[u_{ik}^* \mid \mathcal{S}] = p^2(1 - p)^2(\tau_{ij} - \tau)(\tau_{ik} - \tau)$, regardless of $\mathrm{Cov}(Y_{ij}(0), Y_{ik}(0))$.
+\end{proof}
+
+In the balanced-$J$ setting ($J_i \equiv J \ge 2$, $n_S = NJ$, $P_S = NJ(J-1)$), let $c_i^* = \sum_{j \neq k} u_{ij}^* u_{ik}^*$. Under SRSWOR (A2) and bounded fourth moments (A4), $\mathbb{E}[N^{-1}\sum_{i \in \mathcal{S}} c_i^*] = J(J-1)p^2(1-p)^2\sigma_\tau^2$ where
+\[
+  \sigma_\tau^2 = \frac{1}{MJ(J-1)}\sum_{i=1}^M \sum_{j \neq k}(\tau_{ij}-\tau)(\tau_{ik}-\tau) = V_{\bar{\tau}} - \frac{1}{J-1}\bar{s}_{\tau,\mathrm{within}}^2,
+\]
+with $V_{\bar{\tau}} = M^{-1}\sum_i (\bar{\tau}_i - \tau)^2$ and $\bar{s}_{\tau,\mathrm{within}}^2 = (MJ)^{-1}\sum_{i,j}(\tau_{ij} - \bar{\tau}_i)^2$. Expanding sample residuals $\hat{e}_{ij} = e_{ij}(D_{ij}) - D_{ij}(\bar{Y}_1 - \mu_1) - (1-D_{ij})(\bar{Y}_0 - \mu_0)$ and $\bar{D} = p + O_p(N^{-1/2})$ shows $N^{-1}\sum_{i \in \mathcal{S}}(c_i - c_i^*) = O_p(N^{-1/2})$ and $S_{DD}/n_S = \bar{D}(1-\bar{D}) = p(1-p) + O_p(N^{-1/2})$. Hence
+\[
+  N J\,C = \frac{N J}{S_{DD}^2}\sum_{i \in \mathcal{S}} c_i = \frac{N^{-1}\sum_{i \in \mathcal{S}} c_i}{J\,\bar{D}^2(1-\bar{D})^2} = (J - 1)\sigma_\tau^2 + O_p(N^{-1/2}).
+\]
+Under constant effects ($\tau_{ij} \equiv \tau$), $\mathbb{E}[u_{ij}^* \mid \mathcal{S}] = 0$ identically, so $C = O_p(N^{-3/2})$ with $O(N^{-2})$ negative leverage bias, and $\hat{V}_{\mathrm{HC2}}$ and $\hat{V}_{\mathrm{CR0}}$ are asymptotically equivalent. (If treatments are instead assigned \emph{without replacement} across a respondent's $J$ rounds---e.g., forcing exactly $J/2$ treated rounds per respondent---then $\mathrm{Cov}(D_{ij}, D_{ik}) = -p(1-p)/(J-1) < 0$ violates Assumption~(A3) and introduces a mechanical negative baseline covariance into $C$.) \hfill$\square$
+
+\begin{remark}[Two-Tier Identification of $\sigma_\tau^2$]\label{rem:two_tier}
+Under Assumptions~(A1)--(A4) alone, $\sigma_\tau^2 = V_{\bar{\tau}} - (J-1)^{-1}\bar{s}_{\tau,\mathrm{within}}^2$ is a signed cross-round covariance. Because $\bar{s}_{\tau,\mathrm{within}}^2 \ge 0$, its positive part always provides a valid lower bound on between-respondent variance: $\max(\sigma_\tau^2, 0) \le V_{\bar{\tau}}$. Without stability across rounds, however, $\sigma_\tau^2$ can be strictly negative at the population level (e.g., in a four-round design with zero carryover where independent binary characteristics $X_i, Z_i \in \{-1, 1\}$ generate $(\tau_{i1}, \tau_{i2}, \tau_{i3}, \tau_{i4}) = (X_i+Z_i, X_i+Z_i, X_i-Z_i, X_i-Z_i)$, giving $V_{\bar{\tau}} = 1$ and $\sigma_\tau^2 = 2/3$, while conditioning on $X_i$ leaves residual cross-round covariance $-1/3$ and an ungrounded ratio $1 - (-1/3)/(2/3) = 1.50$). Point-identifying a non-negative persistent variance---and interpreting $\sqrt{\sigma_\tau^2}$ as an SD or $R^2_{\mathrm{het}} \in [0, 1]$ as a variance share---therefore rests on Tier-2 stability: under constant within-respondent effects ($\tau_{ij} = \bar{\tau}_i$), $\sigma_\tau^2 = V_{\bar{\tau}}$ exactly; under i.i.d.\ random round contexts around a respondent's latent context-averaged effect $\mu_i = \mathbb{E}_C[\tau_i(C)]$, $\sigma_\tau^2$ point-identifies $\mathrm{Var}(\mu_i)$ (while $\sigma_\tau^2 = V_{\bar{\tau}} - (J-1)^{-1}\bar{s}_{\tau,\mathrm{within}}^2$ still holds for the realized $J$-round average $\bar{\tau}_i$).
+\end{remark}
+
+\subsection{Proof of Proposition~1(2): Interpolated Finite-Population Variance \texorpdfstring{$\hat{V}(q)$}{V-hat(q)}}
+
+Decompose $\hat{\tau} - \tau_{\mathrm{PATE}} = (\hat{\tau} - \tau_{\mathrm{SATE}}) + (\tau_{\mathrm{SATE}} - \tau_{\mathrm{PATE}})$. Because $\mathbb{E}[\hat{\tau} \mid \mathcal{S}] = \tau_{\mathrm{SATE}} + O_p(N^{-1})$, the two components are uncorrelated to leading order. For the design-conditional term, standard Neyman variance for $n_S = NJ$ independent Bernoulli($p$) draws gives
+\[
+  N J\,\mathrm{Var}(\hat{\tau} - \tau_{\mathrm{SATE}} \mid \mathcal{S}) = \frac{1}{p}\,S_{1,\mathcal{S}}^2 + \frac{1}{1-p}\,S_{0,\mathcal{S}}^2 - V_{\mathrm{total},\mathcal{S}} + o_p(1),
+\]
+where $S_{d,\mathcal{S}}^2$ is the sample variance of $Y_{ij}(d)$ across $n_S$ unit-rounds. For the sampling term, SRSWOR of $N$ respondents from $M$ with share $q = N/M$ yields $N J\,\mathrm{Var}(\tau_{\mathrm{SATE}} - \tau_{\mathrm{PATE}}) = (1 - q)\,J\,V_{\bar{\tau}} + O(M^{-1})$. Combining terms and substituting $V_{\bar{\tau}} = \sigma_\tau^2 + (J-1)^{-1}\bar{s}_{\tau,\mathrm{within}}^2$ and $V_{\mathrm{total}} = V_{\bar{\tau}} + \bar{s}_{\tau,\mathrm{within}}^2$:
+\begin{equation}\label{eq:s_true_var}
+  N J\,\mathrm{Var}(\hat{\tau} - \tau_{\mathrm{PATE}}) = \frac{S_1^2}{p} + \frac{S_0^2}{1-p} + (1 - q)(J - 1)\sigma_\tau^2 - q\,V_{\mathrm{total}} + o(1).
+\end{equation}
+Since $N J\,\hat{V}_{\mathrm{HC2}} \xrightarrow{p} p^{-1}S_1^2 + (1-p)^{-1}S_0^2$ and $N J\,C \xrightarrow{p} (J - 1)\sigma_\tau^2$, $\hat{V}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C$ satisfies $N J(\hat{V}(q) - \mathrm{Var}(\hat{\tau})) \xrightarrow{p} q_\infty V_{\mathrm{total}} \ge 0$, matching \citet[][eq.~14]{AAIW2023}. (If round contexts are freshly redrawn each round and the target is respondents' context-averaged effect rather than the realized-round SATE, the within-respondent context variance adds $+q\bar{s}_{\tau,\mathrm{within}}^2$ to \eqref{eq:s_true_var}, making $NJ\,\mathrm{Var} = p^{-1}S_1^2 + (1-p)^{-1}S_0^2 + (1-q)(J-1)\sigma_\tau^2 - q\sigma_\tau^2 + o(1)$, which matches $\hat{V}_{\mathrm{sharp}}(q)$ exactly while $\hat{V}(q)$ overstates by $q\sigma_\tau^2$.) For deterministic non-negativity, write $\hat{V}(q) = (\hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}}) + q\hat{V}_{\mathrm{HC0}} + (1-q)\hat{V}_{\mathrm{CR0}}$; since two-arm leverage $h_{ij} \in (0, 1)$ implies $(1-h_{ij})^{-1} > 1$, every term is non-negative and $\hat{V}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$ on every finite sample. \hfill$\square$
+
+\subsection{Proof of Proposition~1(3): Sharpened Finite-Population Variance and Unequal-\texorpdfstring{$J_i$}{Ji} Scaling}
+
+Consider the general unequal-$J_i$ setting ($J_i \ge 1$, at least one $J_i \ge 2$). Define
+\begin{equation}\label{eq:s_csharp}
+  C_{\mathrm{sharp}} = \frac{1}{S_{DD}^2}\sum_{i \in \mathcal{S}:\, J_i \ge 2} \frac{c_i}{J_i - 1},
+  \qquad
+  \hat{V}_{\mathrm{sharp}}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C - q\max(C_{\mathrm{sharp}}, 0).
+\end{equation}
+(When $J_i \equiv J$, $C_{\mathrm{sharp}} = C/(J-1)$ identically.)
+
+\begin{proposition}[Deterministic Non-Negativity and Asymptotic Conservatism of $\hat{V}_{\mathrm{sharp}}(q)$]\label{prop:s_c3}
+On every finite sample and for all $q \in [0, 1]$, $\hat{V}_{\mathrm{sharp}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$. Under (A1)--(A4) with bounded $J_i$, $\hat{V}_{\mathrm{sharp}}(q)$ is asymptotically conservative for $\mathrm{Var}(\hat{\tau})$ and strictly improves on $\hat{V}(q)$ whenever $q > 0$ and $\sigma_\tau^2 > 0$.
+\end{proposition}
+
+\begin{proof}
+For every respondent $i$ with $J_i \ge 2$, Cauchy--Schwarz gives $(\sum_{j=1}^{J_i} u_{ij})^2 \le J_i \sum_{j=1}^{J_i} u_{ij}^2$, so $c_i/(J_i - 1) \le \sum_{j=1}^{J_i} u_{ij}^2$. Summing over $i \in \mathcal{S}$ gives $C_{\mathrm{sharp}} \le \hat{V}_{\mathrm{HC0}}$. If $C_{\mathrm{sharp}} \le 0$, $\hat{V}_{\mathrm{sharp}}(q) = \hat{V}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$. If $C_{\mathrm{sharp}} > 0$, then
+\[
+  \hat{V}_{\mathrm{sharp}}(q) = (\hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}}) + (1 - q)\hat{V}_{\mathrm{CR0}} + q(\hat{V}_{\mathrm{HC0}} - C_{\mathrm{sharp}}) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0.
+\]
+For asymptotic conservatism, Lemma~\ref{lem:c1} yields $\mathbb{E}[c_i^*/(J_i - 1) \mid \mathcal{S}] = p^2(1-p)^2[J_i(\bar{\tau}_i - \tau)^2 - \frac{J_i}{J_i-1}s_{\tau,i}^2] \le p^2(1-p)^2 J_i(\bar{\tau}_i - \tau)^2$, whereas global scaling $(n_S/P_S)C$ weights respondent $i$ by $J_i(J_i-1)/\bar{P}$ and can exceed $V_{\mathrm{total}}$ if heterogeneity concentrates on high-$J_i$ units. Summing over $i \in \mathcal{S}$ gives $n_S C_{\mathrm{sharp}} \xrightarrow{p} n_{\mathcal{U}}^{-1}\sum_{i:J_i \ge 2}[J_i(\bar{\tau}_i-\tau)^2 - \frac{J_i}{J_i-1}s_{\tau,i}^2] \le V_{\mathrm{total}}$, matching $\sigma_\tau^2$ in the balanced case and cancelling $q_\infty V_{\mathrm{total}}$ exactly when $\tau_{ij} = \bar{\tau}_i$.
+\end{proof}
+
+\subsection{Proof of Proposition~1(4): Variance-Gap Estimator and Unequal-\texorpdfstring{$J_i$}{Ji} Influence Function}
+
+In the general unequal-$J_i$ design, let $P_i = J_i(J_i - 1)$, $P_S = \sum_{i \in \mathcal{S}} P_i$, $\bar{J} = n_S/N$, and $\bar{P} = P_S/N$. The variance-gap estimator is $\hat{\sigma}_\tau^2 = (n_S^2/P_S)C = [\bar{P}\,\bar{D}^2(1-\bar{D})^2]^{-1}(N^{-1}\sum_{i \in \mathcal{S}} c_i)$. Under constant effects ($\tau_{ij} \equiv \tau$), $\mathbb{E}[c_i^* \mid \mathcal{S}] = 0$ and $\sqrt{N}\bar{c}/s_c \xrightarrow{d} \mathcal{N}(0, 1)$ by the Lyapunov CLT. Under balanced $J$, projecting $c_i^*/\kappa_p$ onto $(\bar{D}_i - p)$ reduces asymptotic variance by $\gamma_D^2 p(1-p)/J \ge 0$, making naive $s_c/(\sqrt{N}\hat{\kappa})$ conservative while $\mathrm{SE}_{\mathrm{IF}}$ captures this projection efficiency gain (under unequal $J_i$, random $P_i$ and arm-mean Jacobians $(\hat{G}_1, \hat{G}_0)$ remove this guarantee). Under equicorrelated Gaussian baseline errors with correlation $\rho_\varepsilon$ and variance $\sigma_Y^2$, the local non-centrality parameter of $T$ and $T_{\mathrm{IF}}$ is $\frac{\sqrt{N J(J-1)}\,p(1-p)\,\sigma_\tau^2}{\sqrt{2(1+2\rho_\varepsilon^2)}\,\sigma_Y^2}$, scaling roughly linearly in $J$ versus $\sqrt{N}$ and attenuated by up to $\sqrt{3}$ as $\rho_\varepsilon \to 1$.
+
+For $H_1$-valid standard errors under arbitrary $J_i$ and $\sigma_\tau^2 \ge 0$, define $\hat{\kappa} = \bar{P}\,\bar{D}^2(1-\bar{D})^2$, $N_{1i} = \sum_{j=1}^{J_i} D_{ij}$, $N_{0i} = J_i - N_{1i}$, $S_{1i} = \sum_{j=1}^{J_i} D_{ij}\hat{e}_{ij}$, and $S_{0i} = \sum_{j=1}^{J_i}(1-D_{ij})\hat{e}_{ij}$. Differentiating $\hat{\sigma}_\tau^2(\bar{Y}_1, \bar{Y}_0, \bar{D}, \bar{P})$ via the delta method yields the exact respondent-level influence function:
+\begin{equation}\label{eq:s_psi_full}
+  \hat{\psi}_i = \frac{c_i - \hat{\sigma}_\tau^2 P_i \bar{D}^2(1-\bar{D})^2}{\hat{\kappa}}
+  + \frac{\hat{G}_1}{\hat{\kappa}}\cdot\frac{S_{1i}}{\bar{J}\bar{D}}
+  + \frac{\hat{G}_0}{\hat{\kappa}}\cdot\frac{S_{0i}}{\bar{J}(1-\bar{D})}
+  + \frac{\hat{G}_D}{\hat{\kappa}}\cdot\frac{N_{1i} - J_i\bar{D}}{\bar{J}},
+\end{equation}
+where $\hat{G}_1 = -2(1-\bar{D})N^{-1}\sum_{i, j \neq k} D_{ij} u_{ik}$, $\hat{G}_0 = 2\bar{D}N^{-1}\sum_{i, j \neq k}(1-D_{ij})u_{ik}$, and $\hat{G}_D = -2N^{-1}\sum_{i, j \neq k}\hat{e}_{ij} u_{ik} - 2\hat{\sigma}_\tau^2\bar{P}\bar{D}(1-\bar{D})(1-2\bar{D})$. Setting $\mathrm{SE}_{\mathrm{IF}} = s_{\hat{\psi}}/\sqrt{N}$ yields $(\hat{\sigma}_\tau^2 - \sigma_\tau^2)/\mathrm{SE}_{\mathrm{IF}} \xrightarrow{d} \mathcal{N}(0, 1)$ at $q = 0$ while handling correlation between $\bar{\tau}_i$ and $J_i$.
+
+\subsection{Forced-Choice Conjoints (\texorpdfstring{$K \ge 2$}{K >= 2}): Mechanical Bias and Cross-Task Cancellation}
+
+In a $K$-profile forced-choice conjoint ($K \ge 2$, $T$ independent tasks per respondent) with zero-sum outcomes $\sum_{a=1}^K Y_{i,t,a} = 1$ and independent $D_{i,t,a} \sim \mathrm{Bernoulli}(p)$, consider distinct profiles $a \neq b$ in the \emph{same} task $t$. Under constant AMCE $\tau$, mutual exclusivity ($Y_{i,t,a}Y_{i,t,b} = 0$) in binary forced choice and linear displacement ($-\tau/(K-1)$) in continuous zero-sum allocation yield non-zero within-task score products even when $\sigma_\tau^2 = 0$:
+\begin{equation}\label{eq:s_fc_bias}
+  \mathbb{E}[u_{i,t,a}^* u_{i,t,b}^*] =
+  \begin{cases}
+    -p^2(1-p)^2\,\tau^2 & \text{(binary forced choice)}, \\[4pt]
+    +\dfrac{p^2(1-p)^2}{(K-1)^2}\,\tau^2 & \text{(continuous zero-sum allocation)},
+  \end{cases}
+\end{equation}
+biasing naive profile-level $C$ by $-(K-1)\tau^2/(KNT)$ (binary) or $+\tau^2/((K-1)KNT)$ (continuous). Aggregating scores within each task as $\mathbf{U}_{i,t} = \sum_{a=1}^K \mathbf{u}_{i,t,a}$ and forming the cross-task gap
+\begin{equation}\label{eq:s_cross}
+  \mathbf{C}_{\mathrm{cross}} = \hat{\mathbf{V}}_{\mathrm{CR0}} - \hat{\mathbf{V}}_{\mathrm{task}} = \mathbf{H}^{-1}\!\left(\sum_{i \in \mathcal{S}}\sum_{t \neq t'} \mathbf{U}_{i,t}\mathbf{U}_{i,t'}^\top\right)\!\mathbf{H}^{-1}
+\end{equation}
+omits all within-task pairs identically. Because $\mathbb{E}[\mathbf{U}_{i,t}^* \mid \mathcal{S}] = K\mathbf{Q}\boldsymbol{\tau}_{i,t}$ and tasks $t \neq t'$ are independent, $K^2$ cancels against $S_{DD}^2 \approx [Kn_Tp(1-p)]^2$, restoring Proposition~1 over $T_i$ tasks with sharpening denominator $T_i - 1$. \hfill$\square$
+
+\subsection{Multi-Attribute Conjoints and Profile Restrictions}
+
+Let $\mathbf{W}_{ij} = (1, \mathbf{X}_{ij}^\top)^\top$ encode $L$ independently randomized categorical attributes with marginal probabilities $\pi_{\ell,r} > 0$, bread $\mathbf{H} = (\mathbf{W}^\top\mathbf{W})^{-1}$, and matrix gap $\mathbf{C} = \widehat{\mathbf{V}}_{\mathrm{CR0}} - \widehat{\mathbf{V}}_{\mathrm{HC0}}$. Because $\mathrm{Var}(\mathbf{X}_{ij})$ is block-diagonal across attributes, Sherman--Morrison gives the contrast weight $\mathbf{e}_{\ell r}^\top \mathbf{Q}^{-1}\mathbf{W}_{ij} = \mathbf{1}(A_{ij}^{(\ell)} = r)/\pi_{\ell,r} - \mathbf{1}(A_{ij}^{(\ell)} = 0)/\pi_{\ell,0}$, so $\mathbb{E}_{\mathbf{A}_{ij}}[(\mathbf{e}_{\ell r}^\top \mathbf{Q}^{-1}\mathbf{W}_{ij})\tilde{e}_{ij}] = \tau_{\ell r, ij} - \tau_{\ell r, \mathrm{PATE}}$ (all other attributes cancel identically). Independence across rounds $j \neq k$ yields
+\begin{equation}\label{eq:s_multi}
+  \frac{n_S^2}{P_S}\,\mathbf{C}_{[-0]} \xrightarrow{p} \boldsymbol{\Sigma}_\tau,
+  \qquad
+  (\boldsymbol{\Sigma}_\tau)_{\ell r, \ell' r'} = \frac{1}{P_M}\sum_{i=1}^M\sum_{j \neq k}(\tau_{\ell r, ij} - \tau_{\ell r})(\tau_{\ell' r', ik} - \tau_{\ell' r'}).
+\end{equation}
+Diagonal entries consistently estimate per-contrast heterogeneity $\sigma_{\tau,k}^2$; off-diagonal entries consistently estimate cross-attribute treatment-effect covariances (used in Section~\ref{sec:audit_supp} to test scale versus taste heterogeneity). Coordinate-wise Cauchy--Schwarz on transformed scores $\tilde{\mathbf{u}}_{ij} = \mathbf{H}\mathbf{u}_{ij}$ preserves Proposition~\ref{prop:s_c3}. Under randomization restrictions, two remedies restore \eqref{eq:s_multi}: (i)~for non-uniform full-support probabilities $\pi(\mathbf{A}_{ij}) > 0$, profile-level IPW WLS with weights $w_{ij}^{\mathrm{IPW}} = \pi^*(\mathbf{A}_{ij})/\pi(\mathbf{A}_{ij})$ restores block-diagonality under target product measure $\pi^*$; (ii)~for strictly prohibited combinations ($\pi(\mathbf{a}) = 0$), fitting OLS within common-support strata $s \in \mathcal{R}_0$ and combining transformed round scores $\tilde{u}_{ij,k}^{\mathrm{strat}} = \sum_{s \in \mathcal{R}_0}\omega_s \mathbf{1}(S_{ij} = s)\tilde{u}_{ij,k}^{(s)}$ cancels stratum occurrence probabilities $p_s$ and identifies the stratum-averaged AMCE covariance across all within-respondent round pairs. \hfill$\square$
+
+\subsection{Round Effects, Fatigue, Covariates, and Respondent Fixed Effects}
+
+\paragraph{Round effects and fatigue.} Additive baseline round shifts $\lambda_j$ cancel identically from $\tau_{ij}$ and $\sigma_\tau^2$; adding round fixed effects preserves $\hat{\sigma}_{\tau,\mathrm{RFE}}^2 \xrightarrow{p} \sigma_\tau^2$ while strictly lowering variance. Under round-varying treatment effects $\tau_{ij} = \bar{\tau}_i + \delta_j + \eta_{ij}$ ($\sum_j \delta_j = 0$, $\sum_i \eta_{ij} = \sum_j \eta_{ij} = 0$), $\sigma_\tau^2 = V_{\bar{\tau}} - \frac{1}{J(J-1)}\sum_j \delta_j^2 - \frac{1}{MJ(J-1)}\sum_{i,j}\eta_{ij}^2$ is biased downward by common round drift $\delta_j$. Centering residuals at round-specific arm means ($\hat{e}_{ij}^{\mathrm{RT}} = Y_{ij} - [D_{ij}\bar{Y}_{1j} + (1-D_{ij})\bar{Y}_{0j}]$) centers each round at $\tau_{\cdot j} = \tau_{\mathrm{PATE}} + \delta_j$, eliminating $-\frac{1}{J(J-1)}\sum_j \delta_j^2$ identically.
+
+\paragraph{Covariates and respondent fixed effects.} Additive pre-treatment covariates $\mathbf{Z}_{ij}$ are orthogonal to $D_{ij} - p$, preserving $\sigma_\tau^2$ with lower variance. \citet{Lin2013}-interacted respondent covariates $\tilde{\mathbf{Z}}_i$ absorb $\tilde{\mathbf{Z}}_i^\top\boldsymbol{\theta}$, so $\frac{n_S^2}{P_S}C_{\mathrm{Lin}}$ identifies residual cross-round covariance $\sigma_{\tau \mid Z}^2$. By contrast, within-respondent demeaning (respondent fixed effects) drops all-treated/all-control respondents with probability $\pi_0(J, p) = p^J + (1-p)^J > 0$ ($0.50$ at $J=2, p=0.5$). Writing $A_i = \sum_j (D_{ij} - \bar{D}_i)^2 = K_i(J-K_i)/J$ and $v_p = p(1-p)$, permutation symmetry conditional on $K_i$ gives $\mathbb{E}[(\sum_j u_{ij}^{\mathrm{FE},*})^2] = \mathbb{E}[A_i]s_{e,i}^2 + \mathbb{E}[A_i^2]\tilde{\tau}_i^2$ and $\mathbb{E}[\sum_j (u_{ij}^{\mathrm{FE},*})^2] = \frac{J-1}{J}\mathbb{E}[A_i]s_{e,i}^2 + \mathbb{E}[\sum_j d_{ij}^4]\tilde{\tau}_i^2$. Unadjusted $C_{\mathrm{FE}}$ therefore carries positive $O(N^{-1})$ incidental-parameter bias $\frac{1}{J(J-1)v_p}\bar{s}_e^2$ even when $\tilde{\tau}_i \equiv 0$. Scaling by $\frac{J}{J-1}$ cancels $\bar{s}_e^2$ identically, yielding
+\begin{equation}\label{eq:s_fe_adj}
+  N\left(\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} - \frac{J}{J-1}\hat{V}_{\mathrm{HC0}}^{\mathrm{FE}}\right) \xrightarrow{p} \phi_{\mathrm{FE}}(J, p)\,V_{\bar{\tau}},
+  \qquad
+  \phi_{\mathrm{FE}}(J, p) = \frac{(J - 2)\big(1 + (J - 3)(J + 2)v_p\big)}{J(J - 1)^2 v_p}.
+\end{equation}
+At $J = 2$, $\phi_{\mathrm{FE}}(2, p) = 0$ (non-identification); at $J = 4, p = 0.5$, $\phi_{\mathrm{FE}}(4, 0.5) = 5/9 \approx \pv[lean]{0.556}{phi_fe_J4_p05_dec}$. Moreover, under within-respondent effect variation $\bar{s}_\tau^2 > 0$ at small $p$, $C_{\mathrm{FE}}^{\mathrm{adj}}$ acquires a positive bias, so pooled OLS (with additive covariates or stratum FEs) is strictly preferred for heterogeneity auditing. \hfill$\square$
+
+\subsection{Small-Sample CR2 Correction and Survey Weights}
+
+\paragraph{Exact scalar CR2.} In two-arm pooled OLS, ordering respondent $i$'s $K_i$ treated and $J_i - K_i$ control rounds makes $\mathbf{I}_{J_i} - \mathbf{H}_{ii}$ block-diagonal with blocks $\mathbf{B}_{i1} = \mathbf{I}_{K_i} - N_1^{-1}\mathbf{1}\mathbf{1}^\top$ and $\mathbf{B}_{i0} = \mathbf{I}_{J_i-K_i} - N_0^{-1}\mathbf{1}\mathbf{1}^\top$. Since $\mathbf{1}_k$ is an eigenvector of $\mathbf{B}_{id}$ with eigenvalue $1 - k/N_d$ and $(D_{ij}-\bar{D})/S_{DD}$ is constant on each block, the CR2 cluster variance reduces without matrix square roots to
+\begin{equation}\label{eq:s_cr2}
+  \hat{V}_{\mathrm{CR2}} = \sum_{i \in \mathcal{S}}\left(\frac{1}{\sqrt{1 - K_i/N_1}}\sum_{j: D_{ij}=1} \frac{u_{ij}}{S_{DD}} + \frac{1}{\sqrt{1 - (J_i - K_i)/N_0}}\sum_{j: D_{ij}=0} \frac{u_{ij}}{S_{DD}}\right)^2.
+\end{equation}
+Defining $C_{\mathrm{CR2}} = \hat{V}_{\mathrm{CR2}} - \hat{V}_{\mathrm{HC2}}$ preserves all Proposition~1 limits ($C_{\mathrm{CR2}} = C + O_p(N^{-2})$) while eliminating the leading $O(N^{-2})$ leverage attenuation under equicorrelated constant effects.
+
+\paragraph{Survey weights.} Under Poisson sampling with known inclusion probabilities $\pi_i \in [\underline{\pi}, 1]$ and Horvitz--Thompson weights $w_i = 1/\pi_i$, naive WLS squares $w_i$ in $c_i^w = w_i^2 c_i^{\mathrm{raw}}$, so $\mathbb{E}_{\mathbf{R}}[\sum_{i\in\mathcal{S}} c_i^w] \propto \sum_i \pi_i w_i^2 \sigma_{\tau,i}^2 = \sum_i w_i \sigma_{\tau,i}^2$, distorting $\sigma_\tau^2$ whenever weights correlate with heterogeneity. Linear H\'ajek weighting $\hat{\sigma}_{\tau,w}^2 = (\sum_{i \in \mathcal{S}} w_i c_i^{\mathrm{raw}})/[(\sum_{i \in \mathcal{S}} w_i)J(J-1)\bar{D}_w^2(1-\bar{D}_w)^2]$ cancels $\pi_i w_i = 1$ and consistently estimates $\sigma_\tau^2$. Correspondingly, $\hat{V}_w(\boldsymbol{\pi}) = \hat{V}_{\mathrm{HC2},w} + (S_{DD}^w)^{-2}\sum_i (1-\pi_i)c_i^w$ and $\hat{V}_{\mathrm{sharp},w}(\boldsymbol{\pi}) = \hat{V}_w(\boldsymbol{\pi}) - (J-1)^{-1}\max((S_{DD}^w)^{-2}\sum_i \pi_i c_i^w, 0)$ remain asymptotically conservative for $\mathrm{Var}(\hat{\tau}_w)$. \hfill$\square$
+
+\subsection{First-Order Carryover and Lag-Dependent Persistence Diagnostic}
+
+Under first-order carryover $Y_{ij}(\mathbf{D}_i) = \alpha_i + \varepsilon_{ij} + \tau_i D_{ij} + \gamma_i D_{i,j-1} + \delta_i D_{ij}D_{i,j-1}$ with $D_{i,0} \equiv 0$ (or stationary $D_{i,0} \sim \mathrm{Bernoulli}(p)$):
+\begin{enumerate}
+  \item \emph{Invariance to pure additive lagged carryover ($\delta_i \equiv 0$).} For any $j > k$, $D_{ij}$ is independent of $(D_{i,j-1},\allowbreak D_{ik},\allowbreak D_{i,k-1})$. Conditioning on $(D_{i,j-1},\allowbreak D_{ik},\allowbreak D_{i,k-1})$ gives $\mathbb{E}[u_{ij}^* \mid D_{i,j-1},\allowbreak D_{ik},\allowbreak D_{i,k-1}] = p(1-p)(\tau_i - \bar{\tau})$ because $\mathbb{E}[D_{ij} - p] = 0$ annihilates $\gamma_i D_{i,j-1}$. Thus $\mathbb{E}[u_{ij}^* u_{ik}^*] = p^2(1-p)^2(\tau_i - \bar{\tau})^2$ for all $j \neq k$: arbitrary heterogeneous additive lagged carryover introduces zero asymptotic bias in $C$ or $\hat{\sigma}_\tau^2$.
+  \item \emph{Interactive carryover ($\delta_i \not\equiv 0$) and lag-persistence test $T_{\mathrm{carry}}$.} Under stationary initialization, non-adjacent pairs ($|j - k| \ge 2$) satisfy $(D_{ij}, D_{i,j-1}) \perp (D_{ik}, D_{i,k-1})$ with zero adjacent covariance bias, whereas adjacent pairs ($|j - k| = 1$) carry excess covariance $\mathrm{Cov}_{\mathbf{D}}(u_{i,j-1}^*, u_{ij}^*)/[p(1-p)]^2 = \delta_i[\tilde{a}_i + (1-p)\tilde{t}_i]$, shifting $\hat{\sigma}_\tau^2$ by $\frac{2}{J}[\mathrm{Cov}(\alpha_i, \delta_i) + p\mathrm{Cov}(\gamma_i, \delta_i) + (1-p)\mathrm{Cov}(\tau_i, \delta_i) + p(1-p)\mathrm{Var}(\delta_i)]$. Testing $C_{|j-k|=1} - C_{|j-k|\ge 2} = 0$ ($T_{\mathrm{carry}}$, requiring $J$ or $T \ge 4$ when dropping round~1) therefore detects first-order interactive carryover under stationary direct effects. As noted in Remark~\ref{rem:two_tier}, however, non-stationary respondent-by-round effects without carryover (e.g., effects that stay constant in rounds 1--2 and flip in rounds 3--4) also yield larger adjacent than non-adjacent products, so $T_{\mathrm{carry}}$ formally tests lag-dependent treatment-effect persistence. \hfill$\square$
+\end{enumerate}
+
+\paragraph{Formal Verification Archive.} All \pv[lean]{120}{total_theorems} finite-sample algebraic identities, Cauchy--Schwarz non-negativity bounds, forced-choice bias formulas, respondent-FE attenuation polynomials, and carryover expectations are machine-checked in Lean~4 (\texttt{theory/lean/}: \texttt{Foundations.lean} \pv[lean]{57}{foundations_theorems}; \texttt{CoreC1C3.lean} \pv[lean]{32}{core_c1c3_theorems}; \texttt{ClaimC4.lean} \pv[lean]{13}{claim_c4_theorems}; \texttt{Extensions.lean} \pv[lean]{18}{extensions_theorems}; \pv[lean]{0}{sorry_count} \texttt{sorry}s, \pv[lean]{0}{custom_axioms} custom axioms).
+
+% ===========================================================================
+\section{Simulation Validation and Stress Tests}\label{sec:sim_supp}
+% ===========================================================================
+
+Table~\ref{tab:s1_sim} summarizes all eight Monte Carlo suites (\pv[sim]{4,198}{total_cells} cells $\times$ \pv[sim]{5,000}{reps_per_cell} replications $=$ \pv[sim]{20.99}{total_mc_reps_millions}~million simulated datasets) evaluated under $3\,\mathrm{MCSE}$ bounds ($\ge \pv[sim]{0.9408}{tol_cov}$ for 95\% coverage and $\le \pv[sim]{0.0592}{tol_size}$ for $\alpha = 0.05$ null size). The \pv[sim]{3,120}{vg_cells}-cell main validation grid crosses $N \in \{200, 500, 1{,}000, 2{,}000\}$, $J \in \{2, 3, 5, 10, 20\}$, $p \in \{0.2, 0.5\}$, six $q \in [0, 1]$, $\sigma_\tau \in \{0, 0.1, 0.25, 0.5, 1.0\}$, three heterogeneity shapes (normal, skewed, two-point), and $\rho_\varepsilon \in \{0, 0.5, 0.8\}$. The \pv[sim]{8}{vg_c2_miss_n} $\hat{V}(q)$ and \pv[sim]{19}{vg_c3_miss_n} $\hat{V}_{\mathrm{sharp}}(q)$ misses sit predominantly at $N = 200$ (\pv[sim]{6}{vg_c2_miss_n200_n}/\pv[sim]{8}{vg_c2_miss_n} and \pv[sim]{14}{vg_c3_miss_n200_n}/\pv[sim]{19}{vg_c3_miss_n}) or skewed $p = 0.2$ tails.
+
+To expose the exact finite-sample effect of zero-truncation in $\hat{V}_{\mathrm{sharp}}(q)$, I examine constant-effect SATE cells ($\sigma_\tau = 0, q = 1$, 8 cells per $J$): mean 95\% coverage for $\hat{V}_{\mathrm{sharp}}(1)$ versus untruncated $\hat{V}_{\mathrm{lin}}(1)$ and $\hat{V}_{\mathrm{HC2}}$ is \pv[sim]{0.9457}{vsharp_null_q1_J2_c3} vs.\ \pv[sim]{0.9479}{vsharp_null_q1_J2_lin} and \pv[sim]{0.9483}{vsharp_null_q1_J2_hc2} at $J = 2$ (0 misses), \pv[sim]{0.9463}{vsharp_null_q1_J3_c3} vs.\ \pv[sim]{0.9477}{vsharp_null_q1_J3_lin} and \pv[sim]{0.9477}{vsharp_null_q1_J3_hc2} at $J = 3$ (1 miss each at $N = 200, p = 0.2$), \pv[sim]{0.9505}{vsharp_null_q1_J5_c3} vs.\ \pv[sim]{0.9509}{vsharp_null_q1_J5_lin} and \pv[sim]{0.9512}{vsharp_null_q1_J5_hc2} at $J = 5$, \pv[sim]{0.9500}{vsharp_null_q1_J10_c3} vs.\ \pv[sim]{0.9504}{vsharp_null_q1_J10_lin} and \pv[sim]{0.9504}{vsharp_null_q1_J10_hc2} at $J = 10$, and \pv[sim]{0.9490}{vsharp_null_q1_J20_c3} vs.\ \pv[sim]{0.9492}{vsharp_null_q1_J20_lin} and \pv[sim]{0.9491}{vsharp_null_q1_J20_hc2} at $J = 20$. Thus the truncation dip under constant effects is confined to $\le 0.26$~percentage points at $J \in \{2, 3\}$ and vanishes at $J \ge 5$, while $\hat{V}_{\mathrm{lin}}(1)$ tracks $\hat{V}_{\mathrm{HC2}}$ to within $0.04$~pp across all $J$.
+
+In the power map, corpus designs span $N$ IQR [\pv[corp]{699}{N_q25}, \pv[corp]{2,179}{N_q75}], $J$ IQR [\pv[corp]{6}{J_q25}, \pv[corp]{12}{J_q75}], and $T$ IQR [\pv[corp]{3}{T_q25}, \pv[corp]{6}{T_q75}]; at $\sigma_\tau = 0.10$, even $N = 3{,}000, J = 20$ reaches only \pv[sim]{0.429}{pm_N3000_J20_rho05_sig10}, while at $N = 1{,}000, J = 10, \sigma_\tau = 0.25$, power falls from \pv[sim]{0.898}{pm_N1000_J10_rho01_sig25} ($\rho_\varepsilon = 0.1$) to \pv[sim]{0.622}{pm_N1000_J10_rho09_sig25} ($\rho_\varepsilon = 0.9$), and effective $(N, T)$ power at $\sigma_\tau = 0.25$ has IQR \pv[sim]{0.121}{emp_power.sig25.nt_iqr_low}--\pv[sim]{0.659}{emp_power.sig25.nt_iqr_high}. Symmetric Wald CIs ($\hat{\sigma}_\tau^2 \pm 1.96\,\mathrm{SE}_{\mathrm{IF}}$) dip to \pv[sim]{0.8118}{vg_sig_if_min} overall (\pv[sim]{76.9}{wald_n1000_j5_pass_pct}\% pass, min \pv[sim]{0.9028}{wald_n1000_j5_min} at $N = 1{,}000, J = 5$; \pv[sim]{91.0}{wald_n2000_j10_pass_pct}\% pass, min \pv[sim]{0.9156}{wald_n2000_j10_min} at $N = 2{,}000, J = 10$). The R \texttt{lme4} REML benchmark (\pv[sim]{16}{blm_total_cells} cells) uses a unit-variance baseline with $\rho_\varepsilon = 0.5$ (residual SD $\approx 0.71$) and, in the heteroskedastic stress test, adds transient treated-arm noise $\eta_{ij} \sim \mathcal{N}(0, 0.8^2)$ under $\sigma_\tau^2 = 0$. Figures~\ref{fig:s1_cov}--\ref{fig:s5_seif} display key finite-sample diagnostics.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of All Eight Monte Carlo Simulation Suites ($5{,}000$ Replications per Cell)}
+\label{tab:s1_sim}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Simulation Suite (File)} & \textbf{Cells} & \textbf{Pre-Specified Verification Outcome} \\
+\midrule
+Main validation grid (\texttt{validation\_grid.csv}) & 3,120 & $\hat{V}(q)$: 3,112/3,120 (99.74\%); $\hat{V}_{\mathrm{sharp}}(q)$: 3,101/3,120 (99.39\%); $\hat{V}_{\mathrm{lin}}(q)$: 3,109/3,120 (99.65\%); Null $T, T_{\mathrm{IF}}$: 240/240 (100\%); $\mathrm{SE}_{\mathrm{IF}}$ Wald CI: 1,852/3,120 (skewness caveat). \\
+Correlated $(\alpha_i, \tau_i)$ IF grid (\texttt{validation\_corr\_if.csv}) & 192 & $\hat{V}(q)$: 190/192; $\hat{V}_{\mathrm{sharp}}(q)$: 190/192; Linear $\hat{V}_{\mathrm{lin}}(q)$: 190/192; confirms IF calibration when $\mathrm{Corr}(\alpha_i, \tau_i) \neq 0$. \\
+Power map (\texttt{power\_map.csv}) & 441 & $(N, J, \rho_\varepsilon, \sigma_\tau)$ surface ($N \in [100, 3000], J \in [2, 20]$); empirical corpus overlay in Main Fig.~1. \\
+Conjoint \& restricted grid (\texttt{conjoint\_grid.csv}) & 170 & Multi-attr/restricted: $\hat{V}(q)$ 60/60, $\hat{V}_{\mathrm{sharp}}(q)$ 58/60; Cross-task FC ($K \in \{2,3\}$): $\hat{V}(q)$ 52/52, $\hat{V}_{\mathrm{sharp}}(q)$ 52/52, null 32/32. \\
+CCV/TSCB \& bootstrap (\texttt{benchmarks\_ccv\_boot.csv}) & 68 & 48 CCV/TSCB cells (CCV respondent half-split fallback 71.9\% at $J=3$, 44.3\% at $J=5$; TSCB 100\% undefined runs at $J\le 5$, 62.5\% at $J=10$); 20 bootstrap cells ($\mathrm{SE}_{\mathrm{IF}}/\mathrm{SE}_{\mathrm{boot}} \in [1.0039, 1.0128]$). \\
+R \texttt{lme4} benchmark (\texttt{benchmarks\_lme4.csv}) & 16 & 80,000 REML/LRT fits: Gaussian efficiency gain vs.\ 81.7\%--98.0\% false positives under transient arm noise (variance-gap test: 3.5\%--3.7\%). \\
+Ledger reproduction (\texttt{ledger\_repro.csv}) & 63 & $\hat{V}(q)$: 63/63; $\hat{V}_{\mathrm{sharp}}(q)$: 63/63; verifies all analytical edge-case derivations. \\
+Stress tests (\texttt{stress\_tests.csv}) & 128 & Pass 126/128 overall: small-$N$ CR2 (39/39), resp.-FE $\phi_{\mathrm{FE}}$ (36/36), within-noise (18/18), round fatigue (12/12), carryover (7/7), covariates (3/3), survey weights (1/1), unequal-$J_i$/attrition (10/12: 9/9 exogenous/MCAR pass; 2/3 treatment-induced attrition cells fail at $q \in \{0, 0.5\}$ as expected). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{sim/assets/fig2_coverage_vs_q.png}
+  \caption{Empirical 95\% confidence interval coverage across target sampling share $q \in [0, 1]$ for $\hat{V}_{\mathrm{HC2}}$, $\hat{V}_{\mathrm{CR0}}$, interpolated finite-population variance $\hat{V}(q)$, sharpened finite-population variance $\hat{V}_{\mathrm{sharp}}(q)$, and \citet{AAIW2023} CCV.}
+  \label{fig:s1_cov}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{sim/assets/fig3_conjoint_forced_choice_restricted.png}
+  \caption{Conjoint simulation diagnostics: cross-task vs.\ naive profile-level clustering in forced-choice conjoints ($K \in \{2, 3\}$) and IPW/stratum-conditional adjustment under prohibited attribute combinations.}
+  \label{fig:s2_conj}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{sim/assets/fig4_stress_carryover_round_fe.png}
+  \caption{Stress-test diagnostics: first-order additive vs.\ interactive carryover ($T_{\mathrm{carry}}$), round-by-treatment fatigue adjustment, and respondent-FE attenuation $\phi_{\mathrm{FE}}(J, p)$.}
+  \label{fig:s3_stress}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{sim/assets/fig5_benchmark_lme4.png}
+  \caption{Head-to-head comparison of the variance-gap estimator and test vs.\ R \texttt{lme4} REML/LRT ($80{,}000$ fits) under Gaussian homoskedastic random slopes and transient round-specific treatment-arm noise ($\sigma_\tau = 0, \sigma_\eta = 0.8$).}
+  \label{fig:s4_lme4}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{sim/assets/fig6_se_if_diagnostics.png}
+  \caption{Small-$(N, J)$ Wald CI skewness diagnostics: $\mathrm{SE}_{\mathrm{IF}}$ vs.\ respondent-cluster pairs bootstrap SE calibration and left-tail under-coverage of symmetric Wald and bootstrap-percentile intervals for $\hat{\sigma}_\tau^2$ at small $(N, J)$.}
+  \label{fig:s5_seif}
+\end{figure}
+
+\clearpage
+% ===========================================================================
+\section{33-Study Replication Corpus and Deterministic Screening Protocol}\label{sec:corpus_supp}
+% ===========================================================================
+
+Candidate replication archives ($N_{\mathrm{cand}} = \pv[corp]{327}{candidates_total}$ unique Dataverse/archive DOIs across \emph{APSR}, \emph{AJPS}, \emph{JOP}, \emph{JEPS}, and \emph{Political Analysis}, 2018--2026) were screened and harmonized with assistance from Google's Co-Scientist Workbench under a protocol pre-specified and hash-locked prior to outcome analysis. Archives were partitioned into three deterministic queues ordered by SHA-256 hash interleaved across journals and screened contiguously without skipping ranks or inspecting outcome variance ratios: \texttt{Queue1\_Elite} (\pv[corp]{220}{q1_total}/\pv[corp]{220}{q1_total} screened $\to$ \pv[corp]{31}{q1_included} included), \texttt{Queue2\_NonConjoint} (\pv[corp]{32}{q2_total}/\pv[corp]{32}{q2_total} screened $\to$ \pv[corp]{2}{q2_included} included), and \texttt{Queue3\_Conjoint} (\pv[corp]{0}{q3_included}/\pv[corp]{75}{q3_total} unscreened). Because broad metadata keyword matching for \texttt{Queue1\_Elite} (targeting elite and political-actor terms) naturally captured general-population conjoint experiments about politicians alongside genuine elite surveys, exhaustively screening all 252 deposits in Queues~1--2 satisfied the pre-specified corpus quotas across every journal and design stratum, triggering the stopping rule before Queue~3 without outcome-based selection. Table~\ref{tab:s2_excl} details all \pv[corp]{294}{excluded_total} exclusions. Under a strict zero-PII ethics rule adopted to avoid processing or redistributing unconsented identifying respondent data, \pv[corp]{11}{pii_purged} archives containing raw emails, IP addresses, or unhashed worker IDs were excluded prior to harmonization and permanently deleted from disk; zero raw PII is retained in any workspace or replication artifact. Table~\ref{tab:s3_corpus} lists all \pv[corp]{33}{included_studies} included studies.
+
+\begin{table}[!htbp]
+\centering
+\caption{Deterministic Screening Exclusion Breakdown ($N_{\mathrm{cand}} = \pv[corp]{327}{candidates_total} \to \pv[corp]{33}{included_studies}$ Included, $\pv[corp]{294}{excluded_total}$ Excluded)}
+\label{tab:s2_excl}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X r}
+\toprule
+\textbf{Exclusion Code} & \textbf{Deterministic Criterion} & \textbf{Count} \\
+\midrule
+\texttt{E02\_NOT\_REPEATED\_SURVEY\_EXP} & Not a repeated-measures survey experiment (observational / cross-sectional) & 174 \\
+\texttt{E14\_QUOTA\_MET\_UNSCREENED} & Unscreened tail of Queue 3 after corpus quota satisfied & 75 \\
+\texttt{E03\_RESP\_LEVEL\_RAND} & Respondent-level (not round-level) randomization & 26 \\
+\texttt{E09\_PII\_DETECTED} & Raw PII detected in replication archive (immediately purged locally) & 11 \\
+\texttt{E11\_NON\_LINEAR\_ONLY\_ESTIMAND} & Non-linear estimand only (no linear OLS/AMCE target) & 3 \\
+\texttt{E04\_NON\_INDEP\_ROUNDS} & Non-independent / adaptive treatment assignment across rounds & 2 \\
+\texttt{E13\_DUPLICATE\_OR\_SUPERSEDED} & Duplicate or superseded Dataverse deposit & 1 \\
+\texttt{E06\_NO\_PUBLIC\_DATA} & Restricted / unavailable public data files & 1 \\
+\texttt{E12\_SMALL\_N\_OR\_DEGENERATE} & Degenerate design or insufficient respondent count & 1 \\
+\midrule
+\textbf{Total Excluded} & \textbf{All nine deterministic exclusion codes (incl.\ \pv[corp]{11}{pii_purged} PII-purged)} & \textbf{\pv[corp]{294}{excluded_total}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.58cm} l l r r l r r r r l}
+\caption{Complete 33-Study Replication Corpus (\pv[corp]{61,475}{n_respondents_total} Respondents, \pv[corp]{608,517}{n_obs_total} Rows, \pv[aud]{419}{n_contrasts_ok} Estimable Contrasts)}
+\label{tab:s3_corpus} \\
+\toprule
+\textbf{Study} & \textbf{Journal} & \textbf{Design} & \textbf{$N$} & \textbf{$J/T$} & \textbf{Tier ($q$)} & \textbf{Ctr.} & \textbf{Med $R$} & \textbf{Het.\ BH} & \textbf{Flips} & \textbf{Repro/Lic.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Study} & \textbf{Journal} & \textbf{Design} & \textbf{$N$} & \textbf{$J/T$} & \textbf{Tier ($q$)} & \textbf{Ctr.} & \textbf{Med $R$} & \textbf{Het.\ BH} & \textbf{Flips} & \textbf{Repro/Lic.} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{11}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\multicolumn{11}{p{0.97\textwidth}}{\scriptsize\emph{Notes:} Ctr.\ = estimable contrasts (total shown where task-constant FC contrasts exist: \citealt{jiang2026_apsr} has 9/12; \citealt{driscoll2022_jop} has 6/10). Med $R$ = study median $\mathrm{SE}_{\mathrm{CR0}}/\mathrm{SE}_{\mathrm{base}}$. Het.\ BH = contrasts significant under the variance-gap test at within-study BH-FDR $\le 0.05$. Flips = 95\% significance flips moving $q=0 \to 1$ under $\hat{V}_{\mathrm{sharp}}(q)$. $^{\dagger}$The replication deposit (\texttt{driscoll2022\_jop}, Dataverse DOI \texttt{10.7910/DVN/JGST70}) corresponds to the published \emph{JOP} article \citet{driscoll2022_jop}, DOI \texttt{10.1086/723021}.} \\
+\endlastfoot
+\citet{animosity2020_ajps} & AJPS 2020 & Rep. Vignette & 617 & 3/3 & T3b ($\to 0$) & 3 & 1.069 & 2/3 & 0 & Minor/Restr. \\
+\citet{costa2021_ajps} & AJPS 2021 & FC ($K=2$) & 1,501 & 12/6 & T3b ($\to 0$) & 9 & 1.052 & 7/9 & 0 & Minor/Restr. \\
+\citet{thomas2024_ajps} & AJPS 2024 & FC ($K=2$) & 1,999 & 8/4 & T3b ($\to 0$) & 7 & 1.040 & 4/7 & 1 & Exact/Restr. \\
+\citet{toral2024_ajps} & AJPS 2024 & FC ($K=2$) & 916 & 8/4 & T1 (0.892) & 7 & 1.044 & 5/7 & 0 & Minor/Restr. \\
+\citet{blair2025_ajps} & AJPS 2025 & FC ($K=2$) & 3,641 & 6/3 & T1 (0.036) & 14 & 1.019 & 5/14 & 0 & Minor/Restr. \\
+\citet{gaudette2025_ajps} & AJPS 2025 & FC ($K=2$) & 1,801 & 10/5 & T3b ($\to 0$) & 24 & 1.034 & 15/24 & 2 & Minor/Restr. \\
+\citet{cordell2026_ajps} & AJPS 2026 & FC ($K=2$) & 3,200 & 10/5 & T3b ($\to 0$) & 33 & 1.006 & 6/33 & 0 & Exact/Restr. \\
+\citet{teele2018_apsr} & APSR 2018 & FC ($K=2$) & 2,179 & 6/3 & T1 (0.064) & 13 & 1.024 & 6/13 & 0 & Minor/Restr. \\
+\citet{bush2024_apsr} & APSR 2024 & FC ($K=2$) & 85 & 12/6 & T3a (unk.) & 7 & 0.961 & 0/7 & 0 & Exact/Restr. \\
+\citet{debruin2025_apsr} & APSR 2025 & FC ($K=2$) & 2,357 & 10/5 & T3b ($\to 0$) & 10 & 1.020 & 3/10 & 0 & Exact/Restr. \\
+\citet{eady2025_apsr} & APSR 2025 & FC ($K=2$) & 2,153 & 10/5 & T1 (0.092) & 38 & 1.011 & 8/38 & 2 & Exact/CC0 \\
+\citet{worldbank2024_apsr} & APSR 2025 & Rating Conj. & 178 & 14/7 & T1 (0.036) & 8 & 1.129 & 3/8 & 2 & Exact/CC0 \\
+\citet{jiang2026_apsr} & APSR 2026 & FC ($K=2$) & 159 & 16/8 & T3a (unk.) & 9/12 & 1.074 & 2/9 & 0 & Exact/CC0 \\
+\citet{mayne2026_apsr} & APSR 2026 & FC ($K=2$) & 2,177 & 6/3 & T3b ($\to 0$) & 9 & 1.017 & 4/9 & 0 & Minor/CC0 \\
+\citet{reptrap2026_apsr} & APSR 2026 & Multi-Rd Fact. & 2,307 & 2/2 & T3b ($\to 0$) & 3 & 1.014 & 0/3 & 0 & Exact/CC0 \\
+\citet{martin2021_jeps} & JEPS 2021 & FC ($K=2$) & 778 & 8/4 & T3b ($\to 0$) & 10 & 1.058 & 9/10 & 1 & Minor/CC0 \\
+\citet{castanhosilva2023_jeps} & JEPS 2023 & FC ($K=2$) & 1,485 & 10/5 & T3b ($\to 0$) & 24 & 1.022 & 4/24 & 0 & Minor/CC0 \\
+\citet{conspiracy2023_jeps} & JEPS 2023 & Multi-Rd Fact. & 804 & 18/18 & T3b ($\to 0$) & 2 & 0.963 & 0/2 & 0 & Exact/CC0 \\
+\citet{mbozi2025_jeps} & JEPS 2025 & FC ($K=2$) & 390 & 6/3 & T3b ($\to 0$) & 6 & 1.008 & 0/6 & 0 & Minor/CC0 \\
+\citet{vecchiato2025_jeps} & JEPS 2025 & FC ($K=2$) & 500 & 20/10 & T3b ($\to 0$) & 17 & 1.015 & 1/17 & 1 & Minor/CC0 \\
+\citet{gift2026_jeps} & JEPS 2026 & Rep. Vignette & 3,162 & 3/3 & T3b ($\to 0$) & 25 & 1.060 & 18/25 & 0 & Minor/CC0 \\
+\citet{neuner2026_jeps} & JEPS 2026 & FC ($K=2$) & 699 & 12/6 & T3b ($\to 0$) & 9 & 1.087 & 9/9 & 0 & Exact/CC0 \\
+\citet{eggers2018_jop} & JOP 2018 & Rep. Vignette & 1,962 & 5/5 & T3b ($\to 0$) & 18 & 0.997 & 3/18 & 0 & Minor/CC0 \\
+\citet{peterson2018_jop} & JOP 2018 & FC ($K=2$) & 3,120 & 8/4 & T3b ($\to 0$) & 15 & 1.013 & 5/15 & 0 & Minor/CC0 \\
+\citet{driscoll2022_jop}$^{\dagger}$ & JOP 2023 & FC ($K=2$) & 950 & 30/15 & T3b ($\to 0$) & 6/10 & 1.363 & 6/6 & 0 & Exact/CC0 \\
+\citet{frederiksen2024_jop} & JOP 2024 & Rating Conj. & 13,308 & 20/10 & T3b ($\to 0$) & 28 & 1.106 & 26/28 & 1 & Minor/CC0 \\
+\citet{barnett2025_jop} & JOP 2025 & Single ($K=1$) & 927 & 6/6 & T3b ($\to 0$) & 15 & 1.011 & 1/15 & 1 & Minor/Restr. \\
+\citet{chu2025_jop} & JOP 2025 & Rep. Vignette & 1,299 & 2/2 & T3b ($\to 0$) & 1 & 1.021 & 0/1 & 0 & Exact/CC0 \\
+\citet{finseraas2026_jop} & JOP 2026 & FC ($K=2$) & 3,137 & 4/2 & T3b ($\to 0$) & 10 & 1.016 & 4/10 & 0 & Minor/CC0 \\
+\citet{hartmann2026_jop} & JOP 2026 & FC ($K=2$) & 805 & 12/6 & T3b ($\to 0$) & 8 & 1.017 & 0/8 & 0 & Exact/CC0 \\
+\citet{heinzel2026_jop} & JOP 2026 & FC ($K=2$) & 280 & 14/7 & T3a (unk.) & 6 & 1.155 & 6/6 & 1 & Exact/CC0 \\
+\citet{youthwings2026_jop} & JOP 2026 & Rep. Vignette & 677 & 6/6 & T3a (unk.) & 5 & 1.004 & 0/5 & 0 & Minor/CC0 \\
+\citet{horiuchi2018_pa} & PA 2018 & FC ($K=2$) & 1,922 & 10/5 & T3b ($\to 0$) & 20 & 1.030 & 7/20 & 0 & Minor/CC0 \\
+\end{longtable}
+}
+
+\clearpage
+% ===========================================================================
+\section{Empirical Audit Details, Follow-Up Diagnostics, Robustness, and Caveats}\label{sec:audit_supp}
+% ===========================================================================
+
+\subsection{R \texttt{lme4} Benchmark, Moderator Conditioning, and Proportional-Scale Diagnostics}
+
+Table~\ref{tab:s4_lme4} reports the full seven-stratum empirical benchmark comparing the variance-gap estimator against R \texttt{lme4} random-slope REML/LRT models, including the $K \ge 2$ forced-choice subset ($n = \pv[aud]{311}{n_contrasts_fc_k2}$) contrasting task-difference \texttt{lme4} against stacked-profile \texttt{lme4}. Across all \pv[aud]{419}{n_contrasts_ok} estimable contrasts, BH-FDR decisions yield \pv[aud]{114}{lme4_both_bh_n} detected by both, \pv[aud]{55}{lme4_c4only_bh_n} variance-gap-only, \pv[aud]{68}{lme4_lmeonly_bh_n} \texttt{lme4}-only, and \pv[aud]{182}{lme4_neither_bh_n} by neither (70.6\% agreement, Cohen's $\kappa = \pv[aud]{0.398}{lme4_kappa}$): \pv[aud]{41.8}{lme4_c4only_sing_pct}\% (\pv[aud]{23}{lme4_c4only_sing_n}/\pv[aud]{55}{lme4_c4only_bh_n}) of variance-gap-only detections coincide with \texttt{lme4} boundary-zero singularities (vs.\ \pv[aud]{9.6}{lme4_both_sing_pct}\% when both agree; \pv[aud]{74.5}{lme4_c4only_le5_pct}\% in $\le 5$-task panels), whereas \texttt{lme4}-only detections are rarely singular (\pv[aud]{8.8}{lme4_lmeonly_sing_pct}\%) and mostly have positive variance-gap estimates (\pv[aud]{77.9}{lme4_lmeonly_c4pos_pct}\%; \pv[aud]{20.6}{lme4_lmeonly_c4raw_pct}\% raw $p < 0.05$). Unnormalized OLS regression of $\hat{\sigma}_\tau^2$ on $\hat{\sigma}_{\tau,\mathrm{lme4}}^2$ (slope $6.845$) is dominated by extreme leverage from a single 0--100 feeling-thermometer study \citep{animosity2020_ajps} ($\mathrm{SD}(Y) = 24.84$, $J = 3$ rounds across four treatment arms, where REML random-slope shrinkage is stronger); on a scale-normalized basis ($\hat{\sigma}_\tau^2/\widehat{\mathrm{Var}}(Y)$), the OLS slope is \pv[aud]{0.833}{lme4_ols_slope_norm} overall (\pv[aud]{0.966}{lme4_nonconj_ols_slope_norm} in non-conjoint designs), with median positive SD ratio \pv[aud]{1.176}{lme4_med_sd_ratio}.
+
+\paragraph{Untruncated meta-analysis, matched cross-fitted $R^2_{\mathrm{het}}$, and proportional-scale diagnostics.} Three follow-up diagnostics sharpen interpretation of the empirical headlines:
+\begin{enumerate}
+  \item \emph{Untruncated random-effects synthesis and concentration:} Pooling untruncated $\hat{\sigma}_\tau^2/\widehat{\mathrm{Var}}(Y)$ weighted by $\mathrm{SE}_{\mathrm{IF}}/\widehat{\mathrm{Var}}(Y)$ via DerSimonian--Laird random effects gives $\hat{\mu}_{\mathrm{RE}} = \pv[aud]{0.1175}{dl_re_mu} \pm \pv[aud]{0.0281}{dl_re_se_cl}$ using a study-clustered sandwich SE across all 33 studies (95\% study-clustered CI [\pv[aud]{0.0625}{dl_re_ci_lo_cl}, \pv[aud]{0.1726}{dl_re_ci_hi_cl}]; $\sqrt{\hat{\mu}_{\mathrm{RE}}} = \pv[aud]{0.343}{dl_re_sqrt_sd}\,\mathrm{SD}(Y)$, 95\% CI [\pv[aud]{0.25}{dl_re_sqrt_ci_lo_cl}, \pv[aud]{0.42}{dl_re_sqrt_ci_hi_cl}]; equal-study-weight median $\sqrt{\cdot} = \pv[aud]{0.29}{study_eq_sqrt_med}\,\mathrm{SD}(Y)$; naive contrast-level SE ignoring within-study dependence is \pv[aud]{0.0072}{dl_re_se}). Split by published specification parity, the \pv[aud]{15}{pooled15_studies_n} exact published pooled-AMCE studies yield $\hat{\mu}_{\mathrm{RE}} = \pv[aud]{0.063}{exact15_dl_re_mu}$ ($\sqrt{\cdot} = \pv[aud]{0.25}{exact15_dl_re_sqrt_sd}\,\mathrm{SD}(Y)$) versus $\pv[aud]{0.156}{std18_dl_re_mu}$ ($\sqrt{\cdot} = \pv[aud]{0.40}{std18_dl_re_sqrt_sd}\,\mathrm{SD}(Y)$) in the \pv[aud]{18}{nonpool18_studies_n} standardized-pooled studies. Aggregating contrasts that share a baseline level to unique `(study, attribute)` pairs yields \pv[aud]{92}{unique_attr_sig}/\pv[aud]{197}{unique_attr_total} (\pv[aud]{46.7}{unique_attr_sig_pct}\%) with at least one BH-significant contrast. Within non-conjoint designs, \citet{gift2026_jeps} accounts for \pv[aud]{18}{gift_c4_bh_n}/\pv[aud]{25}{gift_contrasts_n} detections, leaving \pv[aud]{5}{nonconj_no_gift_c4_bh_n}/\pv[aud]{32}{nonconj_no_gift_contrasts_n} (\pv[aud]{15.6}{nonconj_no_gift_c4_bh_pct}\%) across the remaining six studies.
+  \item \emph{Matched in-sample and 5-fold cross-fitted moderator $R^2_{\mathrm{het}}$:} Table~\ref{tab:s5_mod} summarizes Track~1 (published author claims) and Track~2 (in-sample \citealt{Lin2013} conditioning across \pv[aud]{31}{mod_studies_n} studies). Because in-sample Lin OLS carries upward overfitting ($K/N$) whereas unpenalized 5-fold respondent-level cross-fitting adds out-of-fold variance noise, I compare both on matched pooled and median summaries as complementary sensitivity checks: (a)~across all contrasts, the pooled ratio ($\sum (\hat{\sigma}_\tau^2 - \hat{\sigma}_{\tau,\mathrm{Lin}}^2)/\widehat{\mathrm{Var}}(Y) \div \sum \hat{\sigma}_\tau^2/\widehat{\mathrm{Var}}(Y)$) is \pv[aud]{8.5}{mod_pooled_all_r2_pct}\% in-sample (5,000-rep study-cluster bootstrap 95\% CI [\pv[aud]{-1.9}{mod_pooled_all_ci_lo_pct}\%, \pv[aud]{20.5}{mod_pooled_all_ci_hi_pct}\%], $n = \pv[aud]{404}{mod_pooled_all_n}$; \pv[aud]{15.1}{mod_exact15_pooled_all_pct}\% exact-pooled vs.\ \pv[aud]{7.0}{mod_std18_pooled_all_pct}\% standardized-pooled) versus \pv[aud]{-12.0}{mod_cf_pooled_all_r2_pct}\% cross-fitted (CI [\pv[aud]{-35.4}{mod_cf_pooled_all_ci_lo_pct}\%, \pv[aud]{1.1}{mod_cf_pooled_all_ci_hi_pct}\%], $n = \pv[aud]{410}{mod_cf_all_n}$); and (b)~among BH-significant contrasts, in-sample conditioning yields pooled \pv[aud]{6.1}{mod_insample_pooled_sig_r2_pct}\% (CI [\pv[aud]{-4.3}{mod_insample_pooled_sig_ci_lo_pct}\%, \pv[aud]{18.3}{mod_insample_pooled_sig_ci_hi_pct}\%]) and median \pv[aud]{4.9}{mod_r2_med_pct_1d}\% ($n = \pv[aud]{159}{mod_c4bh_finite_n}$), versus cross-fitted pooled \pv[aud]{-3.4}{mod_cf_pooled_sig_r2_pct}\% (CI [\pv[aud]{-25.2}{mod_cf_pooled_sig_ci_lo_pct}\%, \pv[aud]{8.4}{mod_cf_pooled_sig_ci_hi_pct}\%]) and truncated median \pv[aud]{0.0}{mod_cf_med_trunc_pct}\% (IQR \pv[aud]{0.0}{mod_cf_med_trunc_pct}\%--\pv[aud]{5.0}{mod_cf_q75_trunc_pct}\%; raw median \pv[aud]{-3.1}{mod_cf_med_raw_pct}\%, $n = \pv[aud]{163}{mod_cf_sig_n}$), leaving \pv[aud]{156}{mod_cf_resid_sig_n}/\pv[aud]{163}{mod_cf_sig_n} (\pv[aud]{95.7}{mod_cf_resid_sig_pct}\%) BH-significant contrasts still significantly heterogeneous.
+  \item \emph{Proportional-AMCE scale-heterogeneity diagnostics \citep{FiebigEtAl2010}:} A proportional-AMCE scale model ($\tau_{ia} = s_i \tau_a$, as in uniform inattention or random-guessing mixtures) predicts constant $\sigma_{\tau,a}/|\tau_a|$ within each study and $\mathrm{Cov}(\tau_{ia}, \tau_{ib}) \propto \tau_a\tau_b$ across attributes. Empirically, (a)~within-study max-to-min ratios of $\hat{\sigma}_\tau/|\hat{\tau}|$ across the \pv[aud]{27}{svt_cv_n_studies} studies with $\ge 3$ significant-ATE positive-$\hat{\sigma}_\tau$ contrasts have median \pv[aud]{5.0}{svt_cv_med_ratio}$\times$ (IQR \pv[aud]{3.2}{svt_cv_q25_ratio}$\times$--\pv[aud]{6.7}{svt_cv_q75_ratio}$\times$); and (b)~estimating off-diagonal cross-attribute covariances via \eqref{eq:s_multi} across all \pv[aud]{2,297}{svt_pairs_total} distinct-attribute pairs (\pv[aud]{26}{svt_pairs_studies_total} multi-attribute studies) and focusing on the \pv[aud]{351}{svt_pairs_het_ate} pairs where both attributes have BH-significant heterogeneity and significant ATEs (\pv[aud]{15}{svt_pairs_studies_het_ate} studies) gives median sign-aligned correlation $\mathrm{sign}(\hat{\tau}_a\hat{\tau}_b)\widehat{\mathrm{Corr}}(\tau_{ia},\tau_{ib}) = \pv[aud]{-0.004}{svt_med_aligned_corr}$ (IQR \pv[aud]{-0.09}{svt_q25_aligned_corr} to \pv[aud]{0.09}{svt_q75_aligned_corr}; \pv[aud]{48.7}{svt_share_aligned_pos_pct}\% positive, \pv[aud]{2.0}{svt_share_aligned_ge05_pct}\% $\ge 0.5$) and median within-study $R^2$ of $\widehat{\mathrm{Cov}}(\tau_{ia},\tau_{ib})$ regressed on $\hat{\tau}_a\hat{\tau}_b$ of \pv[aud]{3.2}{svt_med_r2_tauprod_pct}\%. These tests decisively reject proportional-AMCE response-scale models, while noting that nonlinear latent-utility scale heterogeneity in discrete-choice models can still generate non-proportional probability effects through logit saturation.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Empirical Benchmark of the Variance-Gap Method Against R \texttt{lme4} Across Seven Strata (\pv[aud]{419}{n_contrasts_ok} Contrasts; 100\% Converged)}
+\label{tab:s4_lme4}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r r r}
+\toprule
+\textbf{Stratum} & \textbf{$n$} & \textbf{Sing.} & \textbf{Spearman $\rho$} & \textbf{Pearson $r$} & \textbf{BH Agree} & \textbf{$\kappa$} & \textbf{McNemar $p$} & \textbf{\texttt{lme4} (s)} \\
+\midrule
+All estimable contrasts & 419 & 36.0\% & 0.545 & 0.971 & 70.6\% & 0.398 & 0.279 & 2183.2 \\
+Conjoint designs & 362 & 38.4\% & 0.505 & 0.534 & 70.4\% & 0.388 & 0.847 & 2108.8 \\
+Non-conjoint RM designs & 57 & 21.1\% & 0.785 & 0.996 & 71.9\% & 0.455 & 0.021 & 74.4 \\
+Binary forced-choice ($K \ge 2$, task-diff lme4) & 311 & 41.2\% & 0.491 & 0.451 & 70.1\% & 0.366 & 0.679 & 760.5 \\
+Binary forced-choice ($K \ge 2$, stacked-profile lme4 diagnostic) & 311 & 76.8\%$^{\dagger}$ & 0.284 & 0.350 & --- & --- & --- & --- \\
+Binary independent outcome & 45 & 17.8\% & 0.770 & 0.720 & 73.3\% & 0.490 & 0.006 & 48.6 \\
+Ordinal / continuous rating & 45 & 15.6\% & 0.361 & 0.977 & 64.4\% & 0.202 & 0.804 & 1326.1 \\
+\bottomrule
+\multicolumn{9}{p{0.97\textwidth}}{\scriptsize\emph{Notes:} Sing.\ reports the \texttt{lme4} boundary-zero singular-fit rate for rows 1--4 and 6--7. $^{\dagger}$For the stacked-profile diagnostic (row 5), only point-estimate correlations ($\rho = 0.284$, $r = 0.350$) and boundary-zero rate ($76.8\%$, $239/311$) were computed; LRT $p$-values, agreement statistics, and standalone runtimes were not separately computed (``---'').} \\
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Track~1 (Author Heterogeneity Claims) and Track~2 (Preserved-Moderator Lin Conditioning) Comparison}
+\label{tab:s5_mod}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+\textbf{Audit Group} & \textbf{Stud.} & \textbf{$n$} & \textbf{Het.\ BH-Sig} & \textbf{Med $\hat{\sigma}_\tau/\mathrm{SD}(Y)$} & \textbf{Med $\widehat{R}^2_{\mathrm{het}}$} & \textbf{Resid.\ $p<0.05$} \\
+\midrule
+Track 1: Author reported heterogeneity detected & 30 & 258 & 107 (41.5\%) & 0.236 & 7.24\% & 89.7\% \\
+Track 1: Author reported null heterogeneity & 5 & 56 & 14 (25.0\%) & 0.305 & 3.86\% & 100.0\% \\
+Track 1: Author did not test heterogeneity & 10 & 105 & 48 (45.7\%) & 0.263 & 4.52\% & 91.7\% \\
+Track 1 (well-powered): Detected & 23 & 162 & 64 (39.5\%) & 0.207 & 7.24\% & --- \\
+Track 1 (well-powered): Null & 4 & 10 & 5 (50.0\%) & 0.191 & 7.01\% & --- \\
+Track 1 (well-powered): Untested & 9 & 38 & 25 (65.8\%) & 0.266 & 1.68\% & --- \\
+Track 2: All contrasts with preserved moderators & 31 & 410 & 163 (39.8\%) & 0.247 & 6.43\% & 94.5\% \\
+Track 2: Reproduced moderator Wald $p < 0.05$ & 27 & 166 & 87 (52.4\%) & 0.298 & 12.02\% & 95.4\% \\
+Track 2: Reproduced moderator Wald $p \ge 0.05$ & 30 & 244 & 76 (31.1\%) & 0.201 & 3.10\% & 93.4\% \\
+Track 2: Reproduced moderator Wald $q^{\mathrm{BH}} \le 0.05$ & 22 & 143 & 75 (52.4\%) & 0.294 & 14.81\% & 97.3\% \\
+Track 2: Reproduced moderator Wald $q^{\mathrm{BH}} > 0.05$ & 30 & 267 & 88 (33.0\%) & 0.223 & 3.44\% & 92.0\% \\
+Track 2: Primary variance-gap BH-sig target (in-sample Lin) & 25 & 163 & 163 (100.0\%) & 0.425 & 4.92\% & 94.5\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pre-Specified Sensitivity Checks (S1--S7) and LOSO Stability}
+
+Table~\ref{tab:s6_sens} and Figure~\ref{fig:s6_sens} summarize all pre-specified sensitivity checks S1--S7 and leave-one-study-out (LOSO) / drop-top-2 stability tests. Zero pre-specified escalation triggers fired. In the S3a lag-persistence diagnostic ($n = \pv[aud]{335}{carry_elig_contrasts_n}$ contrasts across \pv[aud]{24}{carry_elig_studies_n} testable studies), \pv[aud]{11}{carry_overlap_c4bh_n} of the \pv[aud]{13}{carry_bh_contrasts_n} flagged contrasts overlap with variance-gap detections; excluding all \pv[aud]{5}{carry_bh_studies_n} flagged studies leaves \pv[aud]{132}{carry_excl5_c4bh_n}/\pv[aud]{361}{carry_excl5_total_n} (\pv[aud]{36.57}{carry_excl5_c4bh_pct}\%) BH-significant, and dropping adjacent pairs ($|j - k| \ge 2$) leaves median $\hat{\sigma}_\tau^2$ virtually unchanged (\pv[aud]{0.0157}{carry_elig_med_nonadj} vs.\ \pv[aud]{0.0155}{carry_elig_med_prim}; \pv[aud]{79.7}{carry_elig_pos_nonadj_pct}\% vs.\ \pv[aud]{82.7}{carry_elig_pos_prim_pct}\% positive), with only two party contrasts in \citet{thomas2024_ajps} attenuating toward zero.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pre-Specified S1--S7 Sensitivity Checks and Escalation-Trigger Audit}
+\label{tab:s6_sens}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} l >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X c}
+\toprule
+\textbf{Check} & \textbf{$n$} & \textbf{Primary Reference} & \textbf{Sensitivity Finding} & \textbf{Esc.?} \\
+\midrule
+S1a: LOSO (33 drops) & 419 & Sharpened flip: 2.86\%, Het.\ BH: 40.33\%, $\rho_{\mathrm{lme4}}=0.545$ & Sharpened flip $\in [2.43\%, 3.11\%]$ (max shift 0.43~pp); Het.\ BH $\in [36.57\%$ (143/391, drop Frederiksen)$, 42.26\%]$ (max shift 3.76~pp). & No \\
+S1b: Drop top-2 studies & 348 & Sharpened flip: 2.86\%, Het.\ BH: 40.33\% & Drop top-2 contrast studies: flip 2.87\%, Het.\ BH 44.54\%. Drop top-2 discovery-count studies: Het.\ BH 34.15\% (24 studies). & No \\
+S2a: FC cross-task vs.\ naive & 311 & Cross-task Het.\ BH: 37.30\%, $\hat{V}(q)$ flip: 2.25\% & Naive Het.\ BH: 35.69\% ($+1.61$~pp diff); flip 2.57\% ($-0.32$~pp); 14/311 sign reversals ($C_{\mathrm{cross}}>0, C_{\mathrm{naive}}<0$). & No \\
+S2b: Rating \& no-tie FC & 36 / 15 & Unrestricted FC ($n=296$): Het.\ BH 38.51\% & No-tie FC ($n=15$): Het.\ BH 13.33\%. Paired rating profile vs.\ cross-task: \emph{World Bank} 3/8 vs.\ 1/8; \emph{Frederiksen} 26/28 vs.\ 27/28. & No \\
+S3a: Lag-1 test ($T_{\mathrm{carry}}$) & 335 & 24 eligible studies ($J\ge 4$ or $T\ge 4$) & Flagged BH $\le 0.05$: 13/335 contrasts in 5/24 studies (20.8\%, below 25\% trigger); excl.\ 5 studies: 132/361 (36.57\%); non-adj $\hat{\sigma}_\tau^2$ $\rho=0.788$. & No \\
+S3b: Round FE \& fatigue (RT) & 413 / 401 & Pooled med $\hat{\sigma}_\tau^2 = 0.01726$ & RFE med $0.01683$ ($\rho=0.9784$); RT med $0.01660$ ($\rho=0.9796$); negligible fatigue distortion. & No \\
+S4: Finite-pop.\ tiers & 80 / 27 / 312 & Tier~1 $q_{\mathrm{doc}}$ flips: 0/80 & Toral ($q=0.892$): med $-5.1\%$ (max $-10.2\%$) SE cut; Tier~3a Het.\ BH 29.6\% (1/27 $q=1$ flip); Tier~3b Het.\ BH 42.9\%. & No \\
+S5: Restricted/nested designs & 324 & Full corpus: Het.\ BH 40.33\%, sharpened flip 2.86\% & Excl.\ restricted/nested ($n=324$): Het.\ BH 41.05\%, sharpened flip 3.40\%. Vecchiato common-support matches WLS (1/17); drop Eady copartisan: 40.43\%. & No \\
+S6: Survey weights ($n=5$) & 84 & Linear H\'ajek med $\hat{\sigma}_\tau^2 = 0.02167$ (34/84 BH) & Unweighted med $0.02526$ ($\rho=0.9663$); naive $w_i^2$ DEFF inflates variance $1.14\times$--$1.81\times$. & No \\
+S7: $\alpha$, CR2, $V_{\mathrm{lin}}$, Sec.\ Out. & 419 / 183 & Primary $\alpha=0.05$: flip 2.86\%, Het.\ BH 40.33\% & BY(0.05) 32.94\%, corpus-BH 41.53\%, BH(0.01) 31.98\%, BH(0.10) 47.49\%. $V_{\mathrm{lin}}(1) \le 0$: 0/419. Small-$N$ CR2: 0/8. Complete-$J$: $\rho=0.9903$. Sec.\ outcomes: 74/183 (40.4\%). & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{audit/assets/fig4_sensitivity_and_loso.png}
+  \caption{Leave-one-study-out (LOSO) stability of sharpened-variance $q=0 \to 1$ significance flips and variance-gap BH-FDR discovery shares across all 33 studies alongside S2--S7 sensitivity diagnostics.}
+  \label{fig:s6_sens}
+\end{figure}
+
+\subsection{Implementation Adjustments, Design Routing Notes, and Caveats}
+
+Six implementation adjustments to the pre-specified protocol (\texttt{audit/analysis\_plan.md}) were documented during audit execution (\texttt{audit/summary.md}, Section~7):
+\begin{enumerate}
+  \item \emph{Task-constant forced-choice contrasts:} Seven contrasts across \citet{jiang2026_apsr} (\texttt{attr\_dimension}, 3 levels) and \citet{driscoll2022_jop} (\texttt{attr\_court\_type}, 4 levels) do not vary within paired tasks ($\Delta X_{it} \equiv 0$) and are structurally unidentifiable under cross-task differencing, yielding \pv[aud]{419}{n_contrasts_ok} estimable primary contrasts out of \pv[corp]{426}{n_contrasts_total}.
+  \item \emph{Sum-constrained multi-binary issue-priority indicators:} In \citet{castanhosilva2023_jeps} (24 contrasts), 12 binary issue-priority indicators sum identically to 2 per profile; main attributes (\texttt{a1}--\texttt{a4}) were estimated jointly, and each priority indicator was estimated alongside \texttt{a1}--\texttt{a4} to avoid exact collinearity.
+  \item \emph{Common-support stratification for prohibited combinations:} In \citet{vecchiato2025_jeps} (17 contrasts), prohibited profile combinations were handled via common-support stratification (matching WLS sensitivity in Table~\ref{tab:s6_sens}: 1/17 variance-gap BH-sig).
+  \item \emph{Respondent-constant stratum fixed effects:} Stratum fixed effects were included for \citet{heinzel2026_jop} (international-organization stratum) and \citet{martin2021_jeps} (55-town stratum), while within-respondent \texttt{issue\_ID} in \citet{youthwings2026_jop} was excluded from respondent-constant FEs to preserve within-respondent scores.
+  \item \emph{Large-panel \texttt{lme4} fallback:} On \citet{frederiksen2024_jop} ($239{,}356$ rows across 5 countries), correlated random-slope REML timed out on a single worker; the pre-specified uncorrelated random-slope fallback \texttt{(1|respondent) + (0 + xc|respondent)} with 50:50 ML LRT converged cleanly on all 28/28 contrasts.
+  \item \emph{Non-finite Lin-interacted moderator cells:} Under full \citet{Lin2013} treatment-by-moderator interaction, 6 of \pv[aud]{410}{mod_contrasts_n} contrasts (4/\pv[aud]{163}{mod_c4bh_total_n} variance-gap BH-sig) had collinear design matrices; both finite (\pv[aud]{154}{mod_resid_sig_n}/\pv[aud]{159}{mod_c4bh_finite_n} $= \pv[aud]{96.9}{mod_resid_sig_fin_pct}\%$) and total (\pv[aud]{154}{mod_resid_sig_n}/\pv[aud]{163}{mod_c4bh_total_n} $= \pv[aud]{94.5}{mod_resid_sig_tot_pct}\%$) residual-significance denominators are reported.
+\end{enumerate}
+
+\paragraph{Design-Routing Notes.} Three design-routing classifications were established during harmonization prior to audit execution: (i)~\citet{barnett2025_jop} presents a single profile per round ($K=1$) with no within-task zero-sum coupling and is therefore routed via standard factorial estimation rather than $K \ge 2$ cross-task differencing; (ii)~\citet{gift2026_jeps} contains nested treatment arms collinear with a split indicator, so main-effect contrasts are estimated on the well-defined common-support split; and (iii)~\citet{blair2025_ajps} and \citet{eady2025_apsr} follow standard $K=2$ forced-choice routing (with respondent-constant \texttt{attr\_party\_pol\_copartisan} in \citet{eady2025_apsr} audited in Table~\ref{tab:s6_sens} S5).
+
+\paragraph{Software Verification.} The reference Python package \texttt{clustered\_errors} (\texttt{pkg/}) implements the complete Proposition~1 estimator suite, multi-attribute and forced-choice cross-task modules, covariate/\citet{Lin2013} conditioning, round-fatigue models, survey weights, and lag-persistence diagnostics. It passes \pv[lean]{50}{pkg_unit_tests}/\pv[lean]{50}{pkg_unit_tests} automated unit tests and matches an independent blind re-implementation to numerical precision ($\le 7.58 \times 10^{-15}$ max absolute discrepancy) across \pv[lean]{36}{pkg_parity_standalone} standalone and \pv[lean]{88}{pkg_parity_composite} composite test fixtures.
+
+Finally, I record seven methodological caveats documented in the empirical audit:
+\begin{enumerate}
+  \item \emph{Small-$(N, J)$ symmetric Wald CI skewness:} Symmetric $\mathrm{SE}_{\mathrm{IF}}$ Wald intervals for $\hat{\sigma}_\tau^2$ can under-cover in the left tail at small $N$ (e.g., \citealt{bush2024_apsr}, $N=85$; \citealt{jiang2026_apsr}, $N=159$) due to finite-sample right skewness; all headline significance claims use calibrated one-sided $T / T_{\mathrm{IF}}$ tests.
+  \item \emph{Task-constant forced-choice contrasts:} Seven contrasts across \citet{jiang2026_apsr} and \citet{driscoll2022_jop} do not vary within paired tasks ($\Delta X_{it} \equiv 0$) and are excluded from the \pv[aud]{419}{n_contrasts_ok}-contrast primary denominator.
+  \item \emph{\citet{frederiksen2024_jop} \texttt{lme4} fallback:} Uncorrelated random-slope REML + 50:50 ML LRT was used on this 239k-row panel (28/28 converged).
+  \item \emph{Raw vs.\ scale-normalized \texttt{lme4} variance regression:} Unnormalized OLS ($6.845$) is driven by 0--100 feeling-thermometer scaling and $J=3$, four-arm REML shrinkage in \citet{animosity2020_ajps} ($\mathrm{SD}(Y) = 24.84$); scale-normalized OLS is \pv[aud]{0.833}{lme4_ols_slope_norm} (\pv[aud]{0.966}{lme4_nonconj_ols_slope_norm} in non-conjoint designs).
+  \item \emph{Non-finite Lin-residual cells:} Six of \pv[aud]{410}{mod_contrasts_n} contrasts (4/\pv[aud]{163}{mod_c4bh_total_n} variance-gap BH-sig) had collinear full Lin interaction matrices; both finite (\pv[aud]{96.9}{mod_resid_sig_fin_pct}\%) and total (\pv[aud]{94.5}{mod_resid_sig_tot_pct}\%) residual-significance rates are reported alongside the 5-fold cross-fitted check (\pv[aud]{156}{mod_cf_resid_sig_n}/\pv[aud]{163}{mod_cf_sig_n} $= \pv[aud]{95.7}{mod_cf_resid_sig_pct}\%$).
+  \item \emph{Undocumented elite sampling frames (Tier~3a):} Four elite surveys (\citealt{bush2024_apsr,heinzel2026_jop,jiang2026_apsr,youthwings2026_jop}; 27 contrasts) omit an exact frame size $M$, so finite-population inference is bounded via $q=0$, $q=1$, and break-even $q^*$ thresholds.
+  \item \emph{Specification parity vs.\ standardized pooled contrasts:} In the screening registry (\texttt{data/registry.csv}), 14/33 studies matched exact published pooled models prior to audit execution; including respondent-constant IO stratum FEs for \citet{heinzel2026_jop} yields \pv[aud]{15}{pooled15_studies_n}/33 exact published pooled-AMCE studies (\pv[aud]{157}{pooled15_contrasts_n} contrasts matching published point estimates within $\le 5 \times 10^{-5}$; \pv[aud]{168}{exact_individual_1e4_n} individual contrasts across all studies match within $\le 10^{-4}$, with 0 significance flips against authors' published standard errors in either set) alongside \pv[aud]{18}{nonpool18_studies_n}/33 studies (\pv[aud]{262}{nonpool18_contrasts_n} contrasts) whose published headlines reported Marginal Means, subgroup-split regressions, or interaction models. Both groups show nearly identical BH detection rates (\pv[aud]{39.49}{pooled15_c4bh_pct}\% vs.\ \pv[aud]{40.84}{nonpool18_c4bh_pct}\%) and sharpened-variance flip rates (\pv[aud]{3.82}{pooled15_flip_c3_pct}\% vs.\ \pv[aud]{2.29}{nonpool18_flip_c3_pct}\%), with smaller untruncated dispersion in the exact-pooled group (\pv[aud]{0.25}{exact15_dl_re_sqrt_sd} vs.\ \pv[aud]{0.40}{std18_dl_re_sqrt_sd}\,$\mathrm{SD}(Y)$). (Excluding respondent-constant \texttt{attr\_party\_\allowbreak pol\_copartisan} in \citet{eady2025_apsr} shifts corpus BH discovery by $+0.10$~pp to $40.43\%$.)
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\IfFileExists{paper/references.bib}{\bibliography{paper/references}}{\bibliography{references}}
+
+\end{document}

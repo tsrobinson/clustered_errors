@@ -1,0 +1,101 @@
+{
+  "study_id": "peterson2018_jop",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Paired forced-choice candidate conjoint in Study 3 (TESS nationally representative probability sample, 4 tasks x 2 profiles = 8 obs/respondent, 5 uniformly randomized candidate attributes).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 12480,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_education_stance": {
+      "label": "Candidate education stance",
+      "baseline": "Oppose_Education",
+      "levels": [
+        "Support_Education"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Support_Education": 0.5017,
+        "Oppose_Education": 0.4983
+      },
+      "restrictions": "none"
+    },
+    "attr_gender": {
+      "label": "Candidate gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Female": 0.5034,
+        "Male": 0.4966
+      },
+      "restrictions": "none"
+    },
+    "attr_party": {
+      "label": "Candidate party",
+      "baseline": "Democrat",
+      "levels": [
+        "Republican"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Democrat": 0.5023,
+        "Republican": 0.4977
+      },
+      "restrictions": "none"
+    },
+    "attr_profession": {
+      "label": "Candidate profession",
+      "baseline": "Car dealer",
+      "levels": [
+        "Attorney",
+        "Business owner",
+        "Corporate executive",
+        "Doctor",
+        "Farmer",
+        "High school teacher",
+        "Lawyer",
+        "Professor",
+        "Rancher",
+        "Sales",
+        "Surgeon"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Car dealer": 0.0862,
+        "High school teacher": 0.085,
+        "Doctor": 0.0845,
+        "Attorney": 0.0842,
+        "Professor": 0.084,
+        "Farmer": 0.0838,
+        "Surgeon": 0.0831,
+        "Lawyer": 0.0828,
+        "Rancher": 0.0823,
+        "Business owner": 0.0821,
+        "Corporate executive": 0.0818,
+        "Sales": 0.0802
+      },
+      "restrictions": "none"
+    },
+    "attr_trade_stance": {
+      "label": "Candidate trade stance",
+      "baseline": "Oppose_Trade",
+      "levels": [
+        "Support_Trade"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Support_Trade": 0.5005,
+        "Oppose_Trade": 0.4995
+      },
+      "restrictions": "none"
+    }
+  }
+}

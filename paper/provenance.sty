@@ -1,0 +1,305 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{provenance}[2026/09/01 v1.0 Provenance Verification Macros]
+
+\newif\if@pvfinal
+\DeclareOption{final}{\@pvfinaltrue}
+\DeclareOption{draft}{\@pvfinalfalse}
+\ProcessOptions\relax
+
+\RequirePackage{expl3}
+\RequirePackage{xcolor}
+\RequirePackage{amstext}
+\IfFileExists{ulem.sty}{\RequirePackage[normalem]{ulem}}{\providecommand{\sout}[1]{##1}}
+\IfFileExists{amsfonts.sty}{\RequirePackage{amsfonts}}{\providecommand{\checkmark}{\ensuremath{\surd}}}
+\if@pvfinal\else
+  \AddToHook{begindocument/before}{%
+    \@ifpackageloaded{hyperref}{}{%
+      \IfFileExists{hyperref.sty}{\RequirePackage{hyperref}}{\providecommand{\href}[2]{##2}}%
+    }%
+  }
+\fi
+
+
+% --- Color Palette for Data Provenance ---
+\definecolor{pvfilecolor1}{HTML}{C8E6C9}   % Green (primary/default)
+\definecolor{pvfilecolor2}{HTML}{BBDEFB}   % Blue
+\definecolor{pvfilecolor3}{HTML}{FFE0B2}   % Orange
+\definecolor{pvfilecolor4}{HTML}{E1BEE7}   % Purple
+\definecolor{pvfilecolor5}{HTML}{FFECB3}   % Amber
+\definecolor{pvfilecolor6}{HTML}{B2DFDB}   % Teal
+\definecolor{pvfilecolor7}{HTML}{F8BBD0}   % Pink
+\definecolor{pvfilecolor8}{HTML}{D7CCC8}   % Brown
+
+% Double-strike for ERR diagnostics
+\newlength{\pvdoublestrikewidth}
+\newcommand{\pvdoublestrike}[1]{%
+  \settowidth{\pvdoublestrikewidth}{#1}%
+  \rlap{#1}%
+  \rule[0.25ex]{\pvdoublestrikewidth}{0.4pt}%
+  \hspace{-\pvdoublestrikewidth}%
+  \rule[0.55ex]{\pvdoublestrikewidth}{0.4pt}%
+}
+\providecommand{\doublestrike}{\pvdoublestrike}
+
+% --- Legacy Backwards-Compatibility Stubs ---
+% Kept for backward compatibility with older generated paper drafts.
+\providecommand{\noprec}[1]{#1}
+\providecommand{\noterm}[1]{#1}
+\providecommand{\validatesource}[1]{}
+\providecommand{\validatejson}[2]{#1}
+\providecommand{\verifydatatable}[2][]{\input{#2}}
+\providecommand{\setdefaultfile}[3][]{}
+\providecommand{\vval}[4]{#1}
+\providecommand{\verifyval}[3][]{#2}
+\providecommand{\verifyvalnss}[3][]{#2}
+\providecommand{\validatepv}[3][]{#2}
+
+% --- Companion Provenance Viewer URL ---
+\providecommand{\pvbaseurl}{provenance_viewer.html}
+
+\ExplSyntaxOn
+
+\iow_new:N \g_pv_map_write
+\legacy_if:nF { @pvfinal } {
+  \iow_open:Nn \g_pv_map_write { \c_sys_jobname_str .pvmap }
+}
+
+% --- Global Data Structures ---
+\prop_new:N \g_pv_files_prop       % id -> file
+\prop_new:N \g_pv_prefixes_prop    % id -> prefix
+\tl_new:N   \g_pv_active_scope_tl  % currently active scope id
+\tl_gset:Nn \g_pv_active_scope_tl { default }
+
+\int_new:N  \g_pv_color_index_int
+\prop_new:N \g_pv_file_colors_prop % file -> color name
+
+% Assign round-robin color to a file
+\cs_new_protected:Npn \pv_assign_file_color:n #1 {
+  \prop_if_in:NnF \g_pv_file_colors_prop {#1} {
+    \int_gincr:N \g_pv_color_index_int
+    \int_compare:nTF { \g_pv_color_index_int <= 8 } {
+      \prop_gput:Nnx \g_pv_file_colors_prop {#1} { pvfilecolor \int_use:N \g_pv_color_index_int }
+    }{
+      \prop_gput:Nnx \g_pv_file_colors_prop {#1} { pvfilecolor8 }
+    }
+  }
+}
+
+% Get color for a context ID
+\cs_new:Npn \pv_get_color_for_id:n #1 {
+  \prop_if_in:NnTF \g_pv_files_prop {#1} {
+    \prop_item:Nf \g_pv_file_colors_prop { \prop_item:Nn \g_pv_files_prop {#1} }
+  }{
+    pvfilecolor1
+  }
+}
+
+% --- \pvdef{id}{file}{query-prefix} ---
+\NewDocumentCommand{\pvdef}{m m m}{
+  \prop_gput:Nnn \g_pv_files_prop {#1} {#2}
+  \prop_gput:Nnn \g_pv_prefixes_prop {#1} {#3}
+  \pv_assign_file_color:n {#2}
+}
+
+% --- \pvscope{id} ---
+\NewDocumentCommand{\pvscope}{m}{
+  \tl_gset:Nn \g_pv_active_scope_tl {#1}
+}
+
+% --- Parsing for \pv optional argument ---
+\tl_new:N \l_pv_id_tl
+\tl_new:N \l_pv_warn_tl
+\tl_new:N \l_pv_err_tl
+
+\cs_new_protected:Npn \pv_parse_opt:n #1 {
+  \tl_clear:N \l_pv_id_tl
+  \tl_clear:N \l_pv_warn_tl
+  \tl_clear:N \l_pv_err_tl
+  
+  \tl_if_blank:nF {#1} {
+    \clist_map_inline:nn {#1} {
+      \tl_set:Nn \l_tmpa_tl {##1}
+      \tl_trim_spaces:N \l_tmpa_tl
+      
+      \str_if_eq:eeTF { \tl_range:nnn {##1} {1} {5} } { warn= } {
+        \tl_set:Nx \l_pv_warn_tl { \tl_range:nnn {##1} {6} {-1} }
+      }{
+        \str_if_eq:eeTF { \tl_range:nnn {##1} {1} {4} } { err= } {
+          \tl_set:Nx \l_pv_err_tl { \tl_range:nnn {##1} {5} {-1} }
+        }{
+          \str_if_eq:eeTF {##1} { warn } {
+            \tl_set:Nn \l_pv_warn_tl { warn }
+          }{
+            \str_if_eq:eeTF {##1} { err } {
+              \tl_set:Nn \l_pv_err_tl { err }
+            }{
+              \tl_set_eq:NN \l_pv_id_tl \l_tmpa_tl
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  \tl_if_empty:NT \l_pv_id_tl {
+    \tl_set_eq:NN \l_pv_id_tl \g_pv_active_scope_tl
+  }
+}
+
+% --- Helper to split value and trailing stars ---
+\tl_new:N \l_pv_val_tl
+\tl_new:N \l_pv_stars_tl
+
+\cs_new_protected:Npn \pv_split_stars:n #1 {
+  \tl_set:Nn \l_pv_val_tl {#1}
+  \tl_clear:N \l_pv_stars_tl
+  
+  \regex_match:nnTF { ^(.*?)(\*{1,3})$ } {#1} {
+    \regex_replace_once:nnN { ^(.*?)(\*{1,3})$ } { \1 } \l_pv_val_tl
+    \regex_replace_once:nnN { ^(.*?)(\*{1,3})$ } { \2 } \l_pv_stars_tl
+  }{}
+  
+  \tl_replace_all:Nnn \l_pv_val_tl { \textless } { \ensuremath{<} }
+  \tl_replace_all:Nnn \l_pv_val_tl { \textgreater } { \ensuremath{>} }
+  \tl_replace_all:Nnn \l_pv_val_tl { < } { \ensuremath{<} }
+  \tl_replace_all:Nnn \l_pv_val_tl { > } { \ensuremath{>} }
+}
+
+\int_new:N \g_pv_counter_int
+\tl_new:N \l_pv_link_id_tl
+\tl_new:N \l_pv_href_tl
+
+% --- Render the formatted value box ---
+\cs_new_protected:Npn \pv_render_value:nnn #1 #2 #3 {
+  \tl_if_empty:nTF {#2} {
+    \def\pv_display{#1}
+  }{
+    \def\pv_display{#1\textsuperscript{#2}}
+  }
+  
+  \legacy_if:nTF { @pvfinal } {
+    \tl_if_empty:NF \l_pv_err_tl {
+      \ifmmode\text{\pvdoublestrike{\mbox{\pv_display}}}\else\mbox{\pvdoublestrike{\mbox{\pv_display}}}\fi
+    }{
+      \tl_if_empty:NF \l_pv_warn_tl {
+        \ifmmode\text{\sout{\mbox{\pv_display}}}\else\mbox{\sout{\mbox{\pv_display}}}\fi
+      }{
+        \pv_display
+      }
+    }
+  }{
+    \int_gincr:N \g_pv_counter_int
+    \tl_set:Nx \l_pv_link_id_tl { \c_sys_jobname_str _pv_ \int_use:N \g_pv_counter_int }
+    \tl_set:Nx \l_pv_href_tl { \pvbaseurl ?paper= \c_sys_jobname_str \&id= \tl_use:N \l_pv_link_id_tl }
+    
+    \tl_if_empty:NF \l_pv_err_tl {
+      \ifmmode
+        \exp_args:NV \href \l_pv_href_tl {\text{\colorbox{#3}{\pvdoublestrike{\mbox{\textbf{\pv_display}}}}}}
+      \else
+        \exp_args:NV \href \l_pv_href_tl {\colorbox{#3}{\mbox{\pvdoublestrike{\mbox{\textbf{\pv_display}}}}}}
+      \fi
+    }{
+      \tl_if_empty:NF \l_pv_warn_tl {
+        \ifmmode
+          \exp_args:NV \href \l_pv_href_tl {\text{\colorbox{#3}{\sout{\mbox{\textbf{\pv_display}}}}}}
+        \else
+          \exp_args:NV \href \l_pv_href_tl {\colorbox{#3}{\mbox{\sout{\mbox{\textbf{\pv_display}}}}}}
+        \fi
+      }{
+        % NORMAL
+        \ifmmode
+          \exp_args:NV \href \l_pv_href_tl {\text{\colorbox{#3}{\textbf{\pv_display}}}}
+        \else
+          \exp_args:NV \href \l_pv_href_tl {\colorbox{#3}{\mbox{\textbf{\pv_display}}}}
+        \fi
+      }
+    }
+  }
+}
+
+% --- \pv[id, status]{value}{suffix} ---
+\NewDocumentCommand{\pv}{O{} m m}{
+  \pv_parse_opt:n {#1}
+  \pv_split_stars:n {#2}
+  \tl_set:Nx \l_tmpa_tl { \pv_get_color_for_id:n { \tl_use:N \l_pv_id_tl } }
+  \legacy_if:nF { @pvfinal } {
+    \iow_now:Nx \g_pv_map_write { \c_sys_jobname_str _pv_ \int_eval:n { \g_pv_counter_int + 1 } | \tl_use:N \l_pv_id_tl | \exp_not:n {#3} | \exp_not:n {#2} }
+  }
+  \pv_render_value:nnn { \tl_use:N \l_pv_val_tl } { \tl_use:N \l_pv_stars_tl } { \tl_use:N \l_tmpa_tl }
+}
+
+% --- Parsing for \pvclaim optional argument ---
+\tl_new:N \l_pvclaim_status_tl
+\tl_new:N \l_pvclaim_source_tl
+\tl_new:N \l_pvclaim_reason_tl
+
+\cs_new_protected:Npn \pvclaim_parse_opt:n #1 {
+  \tl_set:Nn \l_pvclaim_status_tl { VALID }
+  \tl_clear:N \l_pvclaim_source_tl
+  \tl_clear:N \l_pvclaim_reason_tl
+  
+  \tl_if_blank:nF {#1} {
+    \clist_map_inline:nn {#1} {
+      \tl_set:Nn \l_tmpa_tl {##1}
+      \tl_trim_spaces:N \l_tmpa_tl
+      
+      \str_case:VnF \l_tmpa_tl {
+        { VALID }   { \tl_set:Nn \l_pvclaim_status_tl { VALID } }
+        { STALE }   { \tl_set:Nn \l_pvclaim_status_tl { STALE } }
+        { INVALID } { \tl_set:Nn \l_pvclaim_status_tl { INVALID } }
+      }{
+        % Check for INVALID: reason prefix (first 8 chars = "INVALID:")
+        \str_set:Nx \l_tmpb_tl { \str_range:Nnn \l_tmpa_tl { 1 } { 8 } }
+        \str_if_eq:VnTF \l_tmpb_tl { INVALID: } {
+          \tl_set:Nn \l_pvclaim_status_tl { INVALID }
+          % Extract reason after "INVALID: " (skip 10 chars: "INVALID: " with space)
+          \str_set:Nx \l_pvclaim_reason_tl { \str_range:Nnn \l_tmpa_tl { 10 } { -1 } }
+        }{
+          \tl_set_eq:NN \l_pvclaim_source_tl \l_tmpa_tl
+        }
+      }
+    }
+  }
+}
+
+\int_new:N \g_pv_claim_counter_int
+\tl_new:N \l_pvclaim_link_id_tl
+\tl_new:N \l_pvclaim_href_tl
+
+\NewDocumentCommand{\pvclaim}{O{} +m}{
+  \legacy_if:nTF { @pvfinal } {
+    #2
+  }{
+    \pvclaim_parse_opt:n {#1}
+    \int_gincr:N \g_pv_claim_counter_int
+    \tl_set:Nx \l_pvclaim_link_id_tl { \c_sys_jobname_str _claim_ \int_use:N \g_pv_claim_counter_int }
+    \tl_set:Nx \l_pvclaim_href_tl { \pvbaseurl ?paper= \c_sys_jobname_str \&claim= \tl_use:N \l_pvclaim_link_id_tl }
+    \iow_now:Nx \g_pv_map_write { CLAIM | \tl_use:N \l_pvclaim_link_id_tl | \tl_use:N \l_pvclaim_status_tl | \tl_use:N \l_pvclaim_source_tl }
+    \str_case:VnF \l_pvclaim_status_tl {
+      { STALE } {
+        {\color{violet!80!black}#2}%
+        \exp_args:NV \href \l_pvclaim_href_tl {\textsuperscript{\tiny\color{violet}\textbf{STALE}}}%
+      }
+      { INVALID } {
+        {\color{red!70!black}#2}%
+        \tl_if_empty:NTF \l_pvclaim_reason_tl {
+          \footnote{\color{red}\exp_args:NV \href \l_pvclaim_href_tl {Validation~failed}}%
+        }{
+          \footnote{\color{red}\exp_args:NV \href \l_pvclaim_href_tl {\tl_use:N \l_pvclaim_reason_tl}}%
+        }
+      }
+    }{
+      % VALID or default
+      {\color{green!40!black}#2}%
+      \exp_args:NV \href \l_pvclaim_href_tl {\textsuperscript{\tiny\color{green!40!black}\textbf{\checkmark}}}%
+    }
+  }
+}
+\legacy_if:nF { @pvfinal } {
+  \AtEndDocument{
+    \iow_close:N \g_pv_map_write
+  }
+}
+\ExplSyntaxOff
+
+\endinput

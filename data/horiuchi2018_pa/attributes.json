@@ -1,0 +1,155 @@
+{
+  "study_id": "horiuchi2018_pa",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Paired forced-choice Japanese 2014 Lower House election policy-bundle conjoint (5 tasks x 2 profiles = 10 obs/respondent, 9 fully independently randomized policy attributes with randomized attribute display order).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 9610,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_collective_self_defense": {
+      "label": "Collective Self-Defense",
+      "baseline": "LDP, Komeito, PFG",
+      "levels": [
+        "DPJ, JIP, PLP",
+        "SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "DPJ, JIP, PLP": 0.3351,
+        "LDP, Komeito, PFG": 0.3345,
+        "SDP, JCP": 0.3304
+      },
+      "restrictions": "none"
+    },
+    "attr_constitution": {
+      "label": "Constitutional Revision",
+      "baseline": "LDP, DPJ, JIP, PFG",
+      "levels": [
+        "Komeito, PLP",
+        "SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "SDP, JCP": 0.3348,
+        "LDP, DPJ, JIP, PFG": 0.3345,
+        "Komeito, PLP": 0.3307
+      },
+      "restrictions": "none"
+    },
+    "attr_consumption_tax": {
+      "label": "Consumption Tax",
+      "baseline": "LDP, Komeito",
+      "levels": [
+        "PFG",
+        "DPJ, JIP, PLP",
+        "SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "LDP, Komeito": 0.2547,
+        "DPJ, JIP, PLP": 0.2503,
+        "PFG": 0.2496,
+        "SDP, JCP": 0.2454
+      },
+      "restrictions": "none"
+    },
+    "attr_economic_growth": {
+      "label": "Economic Growth Strategy",
+      "baseline": "LDP, JIP, PFG",
+      "levels": [
+        "Komeito",
+        "DPJ, PLP, SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "DPJ, PLP, SDP, JCP": 0.3384,
+        "Komeito": 0.3317,
+        "LDP, JIP, PFG": 0.3298
+      },
+      "restrictions": "none"
+    },
+    "attr_employment": {
+      "label": "Employment",
+      "baseline": "LDP, Komeito",
+      "levels": [
+        "JIP, PFG",
+        "DPJ, PLP, SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "JIP, PFG": 0.3374,
+        "DPJ, PLP, SDP, JCP": 0.3354,
+        "LDP, Komeito": 0.3273
+      },
+      "restrictions": "none"
+    },
+    "attr_monetary_fiscal": {
+      "label": "Monetary & Fiscal Policy",
+      "baseline": "LDP, Komeito",
+      "levels": [
+        "DPJ, JIP, PFG",
+        "PLP, SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "DPJ, JIP, PFG": 0.3354,
+        "PLP, SDP, JCP": 0.3326,
+        "LDP, Komeito": 0.3319
+      },
+      "restrictions": "none"
+    },
+    "attr_nuclear_power": {
+      "label": "Nuclear Power",
+      "baseline": "LDP, Komeito, PFG",
+      "levels": [
+        "DPJ, JIP",
+        "PLP, SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "LDP, Komeito, PFG": 0.3374,
+        "PLP, SDP, JCP": 0.3342,
+        "DPJ, JIP": 0.3284
+      },
+      "restrictions": "none"
+    },
+    "attr_seat_reduction": {
+      "label": "Seat Reduction",
+      "baseline": "LDP, Komeito",
+      "levels": [
+        "DPJ, PFG, PLP",
+        "JIP",
+        "SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "JIP": 0.2524,
+        "SDP, JCP": 0.2514,
+        "DPJ, PFG, PLP": 0.2482,
+        "LDP, Komeito": 0.2479
+      },
+      "restrictions": "none"
+    },
+    "attr_tpp": {
+      "label": "TPP Trade Agreement",
+      "baseline": "LDP, Komeito, DPJ",
+      "levels": [
+        "JIP, PFG",
+        "PLP, SDP, JCP"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "JIP, PFG": 0.3357,
+        "PLP, SDP, JCP": 0.3325,
+        "LDP, Komeito, DPJ": 0.3318
+      },
+      "restrictions": "none"
+    }
+  }
+}

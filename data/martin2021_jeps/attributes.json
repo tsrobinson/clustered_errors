@@ -1,0 +1,91 @@
+{
+  "study_id": "martin2021_jeps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Face-to-face paired forced-choice & 5-point severity-ranking conjoint on corruption perceptions in Uganda (4 tasks x 2 profiles = 8 obs/respondent, 5 uniformly randomized attributes; raw GPS columns verified 100% NULL and omitted).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 3112,
+    "full_profile_ties": 20,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_fund_source": {
+      "label": "Source of stolen funds",
+      "baseline": "Foreign_Aid",
+      "levels": [
+        "Tax",
+        "Transfers"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Foreign_Aid": 0.3432,
+        "Tax": 0.3316,
+        "Transfers": 0.3252
+      },
+      "restrictions": "none"
+    },
+    "attr_govt_level": {
+      "label": "Level of government",
+      "baseline": "Central",
+      "levels": [
+        "Local"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Central": 0.5058,
+        "Local": 0.4942
+      },
+      "restrictions": "none"
+    },
+    "attr_money_use": {
+      "label": "Use of stolen funds",
+      "baseline": "Himself",
+      "levels": [
+        "Clientelism",
+        "Patronage"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Clientelism": 0.3409,
+        "Patronage": 0.3315,
+        "Himself": 0.3276
+      },
+      "restrictions": "none"
+    },
+    "attr_official_type": {
+      "label": "Official type",
+      "baseline": "Appointed",
+      "levels": [
+        "Elected"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Elected": 0.5047,
+        "Appointed": 0.4953
+      },
+      "restrictions": "none"
+    },
+    "attr_sector": {
+      "label": "Budget sector affected",
+      "baseline": "Salaries",
+      "levels": [
+        "Education",
+        "Health_Care",
+        "Infrastructure",
+        "Water"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Salaries": 0.2119,
+        "Infrastructure": 0.205,
+        "Education": 0.1999,
+        "Health_Care": 0.1981,
+        "Water": 0.1851
+      },
+      "restrictions": "none"
+    }
+  }
+}

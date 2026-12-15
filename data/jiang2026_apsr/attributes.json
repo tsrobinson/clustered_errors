@@ -1,0 +1,97 @@
+{
+  "study_id": "jiang2026_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "no_tie_profiles_on_face_treat_and_paired_dimension",
+  "randomization_notes": "Elite Chinese civil-servant conjoint (N=159 officials x 8 paired promotion tasks x 2 profiles = 2,544 profiles). Within every pair, one candidate has a high-rated face and the other a low-rated face along the same facial dimension (2 tasks per dimension across 4 dimensions); birthyear, education, and work experience vary independently.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 1272,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": [
+      "attr_face_treat"
+    ]
+  },
+  "attributes": {
+    "attr_birthyear": {
+      "label": "Candidate birth year",
+      "baseline": "1973",
+      "levels": [
+        "1975",
+        "1977",
+        "1979"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "1977": 0.2579,
+        "1979": 0.2496,
+        "1973": 0.2476,
+        "1975": 0.2449
+      },
+      "restrictions": "none"
+    },
+    "attr_dimension": {
+      "label": "Facial trait dimension evaluated",
+      "baseline": "attractiveness",
+      "levels": [
+        "competence",
+        "trustworthiness",
+        "aggressiveness"
+      ],
+      "assignment_probabilities": "restricted_uniform",
+      "empirical_shares": {
+        "trustworthiness": 0.25,
+        "aggressiveness": 0.25,
+        "attractiveness": 0.25,
+        "competence": 0.25
+      },
+      "restrictions": "Each official evaluates 2 pairs per dimension across 4 facial trait dimensions (identical dimension for both profiles within a pair)"
+    },
+    "attr_edu": {
+      "label": "Candidate education",
+      "baseline": "1_Bachelors",
+      "levels": [
+        "2_Masters",
+        "3_PhD"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "2_Masters": 0.3498,
+        "1_Bachelors": 0.3255,
+        "3_PhD": 0.3247
+      },
+      "restrictions": "none"
+    },
+    "attr_face_treat": {
+      "label": "Facial appearance rating contrast",
+      "baseline": "Low_Rating",
+      "levels": [
+        "High_Rating"
+      ],
+      "assignment_probabilities": "restricted_uniform",
+      "empirical_shares": {
+        "Low_Rating": 0.5,
+        "High_Rating": 0.5
+      },
+      "restrictions": "Paired high-vs-low contrast within every task (zero within-task ties)"
+    },
+    "attr_work": {
+      "label": "Candidate work experience",
+      "baseline": "1_SOE",
+      "levels": [
+        "2_Grassroots",
+        "3_Central",
+        "4_PersonalAide"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "2_Grassroots": 0.2594,
+        "1_SOE": 0.2586,
+        "3_Central": 0.2465,
+        "4_PersonalAide": 0.2355
+      },
+      "restrictions": "none"
+    }
+  }
+}

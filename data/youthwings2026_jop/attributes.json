@@ -1,0 +1,35 @@
+{
+  "study_id": "youthwings2026_jop",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "repeated_vignette",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "non_uniform_probs",
+  "randomization_notes": "Each Danish politician evaluates up to 6 policy issues with independently randomized treatment arm (Control, Mother party, or 4 Youth wing framings; non-uniform arm shares).",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_treatment": {
+      "label": "Policy argument source & framing",
+      "baseline": "Control w/o argument",
+      "levels": [
+        "Mother party w/ base argument",
+        "Youth wing w/ base argument",
+        "Youth wing w/ youth appeal",
+        "Youth wing w/ radical argument",
+        "Youth wing w/ moderate argument"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Control w/o argument": 0.358,
+        "Mother party w/ base argument": 0.3245,
+        "Youth wing w/ base argument": 0.1196,
+        "Youth wing w/ youth appeal": 0.0947,
+        "Youth wing w/ radical argument": 0.0786,
+        "Youth wing w/ moderate argument": 0.0246
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 19.1 pp from uniform (1/6=0.167); observed shares: Control w/o argument:0.358, Mother party w/ base argument:0.325, Youth wing w/ base argument:0.120, Youth wing w/ youth appeal:0.095."
+    }
+  }
+}

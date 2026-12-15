@@ -1,0 +1,122 @@
+{
+  "study_id": "blair2025_ajps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent uniform randomization across 7 aid-project attributes (30 full-profile ties across 10923 pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 10923,
+    "full_profile_ties": 30,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_conditionalities": {
+      "label": "Conditionalities",
+      "baseline": "No conditions",
+      "levels": [
+        "Democracy and human rights",
+        "Economic policy",
+        "Social policy"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Economic policy": 0.2759,
+        "No conditions": 0.2438,
+        "Democracy and human rights": 0.242,
+        "Social policy": 0.2383
+      },
+      "restrictions": "none"
+    },
+    "attr_procurement": {
+      "label": "Procurement",
+      "baseline": "Untied",
+      "levels": [
+        "Tied"
+      ],
+      "assignment_probabilities": "restricted_uniform",
+      "empirical_shares": {
+        "Tied": 0.5568,
+        "Untied": 0.4432
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Cross-attribute profile restriction in conjoint design produces empirical deviation >5 pp from naive marginal uniformity."
+    },
+    "attr_project_type": {
+      "label": "Project type",
+      "baseline": "Transportation infrastructure",
+      "levels": [
+        "Tax collection capacity",
+        "Civil society"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Transportation infrastructure": 0.3543,
+        "Civil society": 0.3446,
+        "Tax collection capacity": 0.3011
+      },
+      "restrictions": "none"
+    },
+    "attr_regulations": {
+      "label": "Regulations during implementation",
+      "baseline": "No regulations",
+      "levels": [
+        "Environment",
+        "Corruption",
+        "Labor"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Labor": 0.2738,
+        "Environment": 0.2602,
+        "No regulations": 0.2389,
+        "Corruption": 0.227
+      },
+      "restrictions": "none"
+    },
+    "attr_reporting": {
+      "label": "Reporting",
+      "baseline": "Not publicly disclosed",
+      "levels": [
+        "Publicly disclosed"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Not publicly disclosed": 0.519,
+        "Publicly disclosed": 0.481
+      },
+      "restrictions": "none"
+    },
+    "attr_size_of_project": {
+      "label": "Project size",
+      "baseline": "$100 million",
+      "levels": [
+        "$500 million"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "$100 million": 0.508,
+        "$500 million": 0.492
+      },
+      "restrictions": "none"
+    },
+    "attr_terms_of_lending": {
+      "label": "Terms of lending",
+      "baseline": "Resource-backed commercial",
+      "levels": [
+        "2% concessional",
+        "8% concessional",
+        "Grant"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "2% concessional": 0.2737,
+        "8% concessional": 0.2639,
+        "Grant": 0.2389,
+        "Resource-backed commercial": 0.2235
+      },
+      "restrictions": "none"
+    }
+  }
+}

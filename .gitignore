@@ -1,0 +1,91 @@
+# =============================================================================
+# .gitignore — Clustered Standard Errors in Repeated-Measures Survey Experiments
+# Keeps local-only data, raw downloads, and working drafts on disk without
+# ever pushing restricted or copyrighted material to GitHub.
+# =============================================================================
+
+# 1. Restricted-license study microdata (11 of 33 corpus studies)
+data/animosity2020_ajps/harmonized.parquet
+data/animosity2020_ajps/harmonized_preview.csv
+data/barnett2025_jop/harmonized.parquet
+data/barnett2025_jop/harmonized_preview.csv
+data/blair2025_ajps/harmonized.parquet
+data/blair2025_ajps/harmonized_preview.csv
+data/bush2024_apsr/harmonized.parquet
+data/bush2024_apsr/harmonized_preview.csv
+data/cordell2026_ajps/harmonized.parquet
+data/cordell2026_ajps/harmonized_preview.csv
+data/costa2021_ajps/harmonized.parquet
+data/costa2021_ajps/harmonized_preview.csv
+data/debruin2025_apsr/harmonized.parquet
+data/debruin2025_apsr/harmonized_preview.csv
+data/gaudette2025_ajps/harmonized.parquet
+data/gaudette2025_ajps/harmonized_preview.csv
+data/teele2018_apsr/harmonized.parquet
+data/teele2018_apsr/harmonized_preview.csv
+data/thomas2024_ajps/harmonized.parquet
+data/thomas2024_ajps/harmonized_preview.csv
+data/toral2024_ajps/harmonized.parquet
+data/toral2024_ajps/harmonized_preview.csv
+
+# 2. Raw upstream downloads, copyrighted PDFs, and historical thesis draft
+downloads/
+readings/
+archive/
+
+# 3. Working backups, scratchpads, and internal project-management files
+scratch/
+Deep Review Reports/
+roles/
+logs/
+lit/
+redteam/
+research_schema.md
+status/gate_log.md
+status/pi_decisions.md
+status/sha256_manifest.txt
+paper/manuscript_131226.tex
+
+# 4. Workbench & editor/OS hidden files
+.gemini/
+.literature_imports/
+.mqueue
+.reactivedb
+.search
+.sqlite
+.vmstorage_provenance
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 5. Python, R, LaTeX build artifacts, and packaged archives
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+.Rhistory
+.RData
+.Rproj.user/
+
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+
+*.tar.gz
+*.zip
+

@@ -1,0 +1,108 @@
+{
+  "study_id": "teele2018_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent randomization across 6 candidate attributes across 3 contests (7 full-profile ties in 6335 pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 6335,
+    "full_profile_ties": 7,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_age": {
+      "label": "Candidate age",
+      "baseline": "29 years",
+      "levels": [
+        "45 years",
+        "65 years"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "45 years": 0.3338,
+        "65 years": 0.3334,
+        "29 years": 0.3327
+      },
+      "restrictions": "none"
+    },
+    "attr_children": {
+      "label": "Number of children",
+      "baseline": "No children",
+      "levels": [
+        "1 child",
+        "3 children"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "No children": 0.3369,
+        "1 child": 0.3316,
+        "3 children": 0.3315
+      },
+      "restrictions": "none"
+    },
+    "attr_gender": {
+      "label": "Candidate gender",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Male": 0.5022,
+        "Female": 0.4978
+      },
+      "restrictions": "none"
+    },
+    "attr_occupation": {
+      "label": "Candidate occupation",
+      "baseline": "Teacher",
+      "levels": [
+        "Corporate lawyer",
+        "Mayor",
+        "State legislator"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Teacher": 0.2549,
+        "Mayor": 0.2548,
+        "Corporate lawyer": 0.2475,
+        "State legislator": 0.2428
+      },
+      "restrictions": "none"
+    },
+    "attr_spouse": {
+      "label": "Spouse occupation/marital status",
+      "baseline": "Unmarried",
+      "levels": [
+        "Doctor spouse",
+        "Farmer spouse"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Unmarried": 0.3382,
+        "Farmer spouse": 0.334,
+        "Doctor spouse": 0.3278
+      },
+      "restrictions": "none"
+    },
+    "attr_years_politics": {
+      "label": "Years in politics",
+      "baseline": "0 years",
+      "levels": [
+        "1 year",
+        "3 years",
+        "8 years"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "1 year": 0.2524,
+        "3 years": 0.2511,
+        "0 years": 0.2486,
+        "8 years": 0.2479
+      },
+      "restrictions": "none"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "study_id": "costa2021_ajps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "conditional_attributes",
+  "randomization_notes": "Paired forced-choice legislator representation conjoint (Study 1, 6 tasks x 2 profiles = 12 obs/respondent, 5 attributes). `attr_shared_party` and `attr_policy_vs_party` are respondent-conditioned match attributes derived from randomized candidate Party and Latest Tweet per `study1_analysis.R`.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 9006,
+    "full_profile_ties": 129,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_constituent_mail": {
+      "label": "Constituent mail responsiveness",
+      "baseline": "Answers less than half",
+      "levels": [
+        "Answers over 90 percent"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Answers over 90 percent": 0.502,
+        "Answers less than half": 0.498
+      },
+      "restrictions": "none"
+    },
+    "attr_policy_vs_party": {
+      "label": "Latest tweet (policy vs negative partisanship)",
+      "baseline": "Disagree policy",
+      "levels": [
+        "Agree policy",
+        "Negative partisanship"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Disagree policy": 0.3998,
+        "Agree policy": 0.3986,
+        "Negative partisanship": 0.2016
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 13.2 pp from uniform (1/3=0.333); observed shares: Disagree policy:0.400, Agree policy:0.399, Negative partisanship:0.202."
+    },
+    "attr_race": {
+      "label": "Legislator race/ethnicity",
+      "baseline": "White",
+      "levels": [
+        "African American",
+        "Asian",
+        "Hispanic"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Hispanic": 0.2516,
+        "African American": 0.2508,
+        "Asian": 0.2496,
+        "White": 0.248
+      },
+      "restrictions": "none"
+    },
+    "attr_sex": {
+      "label": "Legislator sex",
+      "baseline": "Male",
+      "levels": [
+        "Female"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Female": 0.5043,
+        "Male": 0.4957
+      },
+      "restrictions": "none"
+    },
+    "attr_shared_party": {
+      "label": "Shared party ID",
+      "baseline": "Independent/Other",
+      "levels": [
+        "Opposite party",
+        "Same party"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Same party": 0.3721,
+        "Opposite party": 0.366,
+        "Independent/Other": 0.2618
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 7.2 pp from uniform (1/3=0.333); observed shares: Same party:0.372, Opposite party:0.366, Independent/Other:0.262."
+    }
+  }
+}

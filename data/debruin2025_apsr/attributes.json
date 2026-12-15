@@ -1,0 +1,91 @@
+{
+  "study_id": "debruin2025_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Paired forced-choice & rating conjoint on armed group governance in Colombia (5 tasks x 2 profiles = 10 obs/respondent, 5 uniformly randomized governance attributes).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 11502,
+    "full_profile_ties": 19,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_goods": {
+      "label": "Services and goods",
+      "baseline": "Very few",
+      "levels": [
+        "Medicine",
+        "Roads",
+        "Dispute resolution"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Very few": 0.2572,
+        "Dispute resolution": 0.2488,
+        "Roads": 0.2476,
+        "Medicine": 0.2464
+      },
+      "restrictions": "none"
+    },
+    "attr_ideology": {
+      "label": "Armed group ideology",
+      "baseline": "No position",
+      "levels": [
+        "Left-wing",
+        "Right-wing"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Right-wing": 0.3363,
+        "No position": 0.3346,
+        "Left-wing": 0.3291
+      },
+      "restrictions": "none"
+    },
+    "attr_punishment": {
+      "label": "Punishment violence",
+      "baseline": "Lots of violence",
+      "levels": [
+        "Little violence"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Little violence": 0.5018,
+        "Lots of violence": 0.4982
+      },
+      "restrictions": "none"
+    },
+    "attr_rules": {
+      "label": "Rules and norms",
+      "baseline": "No consideration",
+      "levels": [
+        "Reflect local traditions",
+        "Consults with local leaders"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Reflect local traditions": 0.3383,
+        "No consideration": 0.333,
+        "Consults with local leaders": 0.3287
+      },
+      "restrictions": "none"
+    },
+    "attr_support": {
+      "label": "Community support",
+      "baseline": "Few people",
+      "levels": [
+        "Community members",
+        "Friends and family"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Few people": 0.3365,
+        "Community members": 0.3324,
+        "Friends and family": 0.3312
+      },
+      "restrictions": "none"
+    }
+  }
+}

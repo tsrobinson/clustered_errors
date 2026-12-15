@@ -1,0 +1,150 @@
+{
+  "study_id": "vecchiato2025_jeps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "prohibited_combinations",
+  "randomization_notes": "Paired forced-choice standard text candidate conjoint (10 tasks x 2 profiles = 20 obs/respondent, 9 attributes). Doctor/Lawyer/Teacher require higher education (prohibited combinations with High School), producing non-uniform marginal shares for Profession.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 5000,
+    "full_profile_ties": 4,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_education": {
+      "label": "Candidate education",
+      "baseline": "College",
+      "levels": [
+        "High School",
+        "Ivy League"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "High School": 0.3398,
+        "College": 0.3343,
+        "Ivy League": 0.3259
+      },
+      "restrictions": "none"
+    },
+    "attr_feedback": {
+      "label": "Social media feedback",
+      "baseline": "Low",
+      "levels": [
+        "High"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "High": 0.5008,
+        "Low": 0.4992
+      },
+      "restrictions": "none"
+    },
+    "attr_gender": {
+      "label": "Candidate gender",
+      "baseline": "Female",
+      "levels": [
+        "Male"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Female": 0.5016,
+        "Male": 0.4984
+      },
+      "restrictions": "none"
+    },
+    "attr_generation": {
+      "label": "Candidate generation",
+      "baseline": "Boomer",
+      "levels": [
+        "Millennial"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Millennial": 0.5026,
+        "Boomer": 0.4974
+      },
+      "restrictions": "none"
+    },
+    "attr_military": {
+      "label": "Military service",
+      "baseline": "Not Served",
+      "levels": [
+        "Served"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Not Served": 0.5009,
+        "Served": 0.4991
+      },
+      "restrictions": "none"
+    },
+    "attr_party": {
+      "label": "Candidate party",
+      "baseline": "Democrat",
+      "levels": [
+        "Republican"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Democrat": 0.5066,
+        "Republican": 0.4934
+      },
+      "restrictions": "none"
+    },
+    "attr_profession": {
+      "label": "Candidate profession",
+      "baseline": "Doctor",
+      "levels": [
+        "Entrepreneur",
+        "Farmer",
+        "Lawyer",
+        "Teacher",
+        "Used Car Dealer"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Used Car Dealer": 0.2333,
+        "Farmer": 0.2267,
+        "Entrepreneur": 0.2184,
+        "Lawyer": 0.1117,
+        "Teacher": 0.1075,
+        "Doctor": 0.1024
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 6.7 pp from uniform (1/6=0.167); observed shares: Used Car Dealer:0.233, Farmer:0.227, Entrepreneur:0.218, Lawyer:0.112."
+    },
+    "attr_race": {
+      "label": "Candidate race",
+      "baseline": "Black",
+      "levels": [
+        "White"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Black": 0.5092,
+        "White": 0.4908
+      },
+      "restrictions": "none"
+    },
+    "attr_religion": {
+      "label": "Candidate religion",
+      "baseline": "No Religion",
+      "levels": [
+        "Catholic",
+        "Jewish",
+        "Mormon",
+        "Protestant"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Mormon": 0.2031,
+        "Jewish": 0.2024,
+        "No Religion": 0.1994,
+        "Protestant": 0.1977,
+        "Catholic": 0.1974
+      },
+      "restrictions": "none"
+    }
+  }
+}

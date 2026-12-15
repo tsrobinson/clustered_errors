@@ -1,0 +1,313 @@
+% theory/assumptions.tex
+% Standalone numbered finite-population setup, definitions, and assumptions
+% for repeated-measures survey experiments with round-level randomization.
+%
+% Intended to be \input{theory/assumptions.tex} inside theory/results.tex.
+% Required LaTeX packages in parent document:
+%   amsmath, amssymb, amsthm, booktabs
+% Required theorem-like environments in parent document:
+%   \newtheorem{assumption}{Assumption}
+%   \newtheorem{definition}{Definition}
+%   \newtheorem{remark}{Remark}
+
+\section{Finite-Population Setup and Assumptions}\label{sec:setup}
+
+We formalize a design-based, finite-population framework for repeated-measures survey experiments in which respondents complete multiple experimental rounds and treatment is randomized at the round level within respondents. Leading applications include repeated vignette experiments, multi-round factorial and behavioral tasks, and conjoint experiments (with paired forced-choice conjoints treated as a dedicated extension). Throughout, all probability statements, expectations, and variances are taken solely with respect to the sampling of respondents from a finite target population and the experimental assignment of treatments across rounds, holding all potential outcomes fixed.
+
+\subsection{Target Population, Repeated-Measures Design, and Potential Outcomes}\label{subsec:population}
+
+Consider a finite target population of respondents $\mathcal{U} = \{1, \dots, M\}$ with $M \ge 2$. Each respondent $i \in \mathcal{U}$ is associated with a fixed, non-random number of experimental rounds $J_i \in \mathbb{N}$ ($J_i \ge 1$), indexed by $j \in \{1, \dots, J_i\}$. Let
+\[
+  n_M = \sum_{i=1}^M J_i
+  \qquad\text{and}\qquad
+  P_M = \sum_{i=1}^M J_i(J_i - 1)
+\]
+denote, respectively, the total number of respondent-round observations and the total number of ordered within-respondent pairs of distinct rounds in the target population. We maintain $P_M > 0$ throughout so that at least one respondent completes two or more rounds.
+
+Let $\mathbf{R} = (R_1, \dots, R_M) \in \{0, 1\}^M$ be the vector of respondent sampling indicators, where $R_i = 1$ if respondent $i$ is included in the study sample $\mathcal{S} = \{i \in \mathcal{U} : R_i = 1\}$ and $R_i = 0$ otherwise. For each respondent $i \in \mathcal{U}$ and round $j \in \{1, \dots, J_i\}$, let $D_{ij} \in \{0, 1\}$ denote a binary round-level treatment indicator, write $\mathbf{D}_i = (D_{i1}, \dots, D_{i, J_i}) \in \{0, 1\}^{J_i}$ for respondent $i$'s treatment sequence, and write $\mathbf{D} = (\mathbf{D}_1, \dots, \mathbf{D}_M)$ for the population treatment array. In general, respondent $i$'s outcome in round $j$ could depend on $(\mathbf{D}, \mathbf{R})$, denoted $Y_{ij}(\mathbf{D}, \mathbf{R}) \in \mathbb{R}$.
+
+\begin{assumption}[Finite-Population Potential Outcomes, No Interference, and No Carryover]\label{ass:sutva}
+For every respondent $i \in \mathcal{U}$ and every round $j \in \{1, \dots, J_i\}$:
+\begin{enumerate}
+  \item[(a)] \emph{Fixed potential outcomes.} The potential outcomes $Y_{ij}(\mathbf{D}, \mathbf{R}) \in \mathbb{R}$ are fixed (non-random) real numbers.
+  \item[(b)] \emph{No cross-respondent interference and sampling invariance.} $Y_{ij}(\mathbf{D}, \mathbf{R}) = Y_{ij}(\mathbf{D}_i)$; that is, respondent $i$'s outcome in round $j$ does not depend on which respondents are sampled or on treatments assigned to other respondents $i' \neq i$.
+  \item[(c)] \emph{No carryover (within-respondent SUTVA across rounds).} $Y_{ij}(\mathbf{D}_i) = Y_{ij}(D_{ij})$; that is, respondent $i$'s outcome in round $j$ depends only on their treatment $D_{ij}$ in round $j$ and not on treatments $D_{ik}$ assigned in any other round $k \neq j$ (ruling out lagged carryover from $k < j$ and anticipation or cross-round contrast effects from $k > j$).
+\end{enumerate}
+\end{assumption}
+
+Under Assumption~\ref{ass:sutva}, each respondent-round unit $(i, j)$ has two well-defined potential outcomes $Y_{ij}(1)$ and $Y_{ij}(0)$, an observed outcome
+\[
+  Y_{ij} = D_{ij}\,Y_{ij}(1) + (1 - D_{ij})\,Y_{ij}(0),
+\]
+and a unit-round treatment effect
+\[
+  \tau_{ij} = Y_{ij}(1) - Y_{ij}(0).
+\]
+Assumption~\ref{ass:sutva} imposes no parametric model on potential outcomes and allows arbitrary baseline heterogeneity across respondents and rounds in $Y_{ij}(0)$, arbitrary respondent-level effect heterogeneity across $i$, and arbitrary within-respondent round-to-round variation in $\tau_{ij}$ (including round or fatigue effects and within-respondent effect noise). Violations of Assumption~\ref{ass:sutva}(c) under paired forced-choice comparisons and explicit first-order carryover are treated separately as extensions.
+
+\subsection{Sampling Mechanism and Treatment Assignment}\label{subsec:design}
+
+\begin{assumption}[Respondent Sampling Mechanism]\label{ass:sampling}
+A sample $\mathcal{S} \subseteq \mathcal{U}$ of fixed size $N$ ($2 \le N \le M$) is drawn from $\mathcal{U}$ by simple random sampling without replacement (SRSWOR), with known sampled share
+\[
+  q = \frac{N}{M} \in (0, 1].
+\]
+Equivalently, every subset $\mathcal{S} \subseteq \mathcal{U}$ of cardinality $N$ is selected with probability $\binom{M}{N}^{-1}$, implying $\Pr(R_i = 1) = q$ for all $i \in \mathcal{U}$ and $\Pr(R_i = 1, R_{i'} = 1) = q\,\frac{N - 1}{M - 1}$ for all $i \neq i'$.
+\end{assumption}
+
+The sampled share $q = N/M$ indexes the target population continuously between two canonical benchmarks:
+\begin{itemize}
+  \item \emph{Sample Average Treatment Effect (SATE, $q = 1$).} Here $N = M$ and $\mathcal{S} = \mathcal{U}$ deterministically ($R_i \equiv 1$), so all statistical uncertainty arises from round-level treatment assignment.
+  \item \emph{Population Average Treatment Effect (PATE, $q \to 0$).} Here the sample is a vanishing fraction of a large target population ($M \to \infty$ with $N/M \to 0$), approaching independent sampling from the target population.
+\end{itemize}
+Intermediate values $q \in (0, 1)$ arise directly in finite-population and elite survey experiments where the target frame size $M$ is documented and non-negligible relative to $N$.
+
+\begin{remark}[Alternative Respondent Sampling Schemes]\label{rem:sampling_alt}
+Assumption~\ref{ass:sampling} fixes $N$ under SRSWOR so that $q = N/M$ is exact in finite populations, including $q = 1$ without conditioning on $N$. Independent $\mathrm{Bernoulli}(q)$ respondent sampling (conditional on $N \ge 2$) and unequal-probability survey sampling with known inclusion probabilities $\pi_i$ (survey weights) are treated separately in the extensions.
+\end{remark}
+
+\begin{assumption}[Independent Round-Level Bernoulli Assignment and Non-Degeneracy]\label{ass:assignment}
+Conditional on the sampled set of respondents $\mathcal{S}$ (and independently of $\mathbf{R}$), binary treatments are assigned independently across all sampled respondents $i \in \mathcal{S}$ and all rounds $j \in \{1, \dots, J_i\}$ with common assignment probability $p \in (0, 1)$:
+\[
+  D_{ij} \mid \mathcal{S} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(p),
+  \qquad i \in \mathcal{S},\ j \in \{1, \dots, J_i\}.
+\]
+Let
+\[
+  n_S = \sum_{i \in \mathcal{S}} J_i,
+  \qquad
+  P_S = \sum_{i \in \mathcal{S}} J_i(J_i - 1),
+  \qquad
+  N_1 = \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} D_{ij},
+  \qquad
+  N_0 = n_S - N_1,
+  \qquad
+  \bar{D} = \frac{N_1}{n_S}.
+\]
+Define the non-degeneracy events
+\[
+  \mathcal{E}_1 = \{1 \le N_1 \le n_S - 1\}
+  \qquad\text{and}\qquad
+  \mathcal{E}_2 = \{2 \le N_1 \le n_S - 2\},
+\]
+where $\mathcal{E}_2$ requires $n_S \ge 4$. Finite-sample expectations and variances of estimators requiring non-empty treatment arms ($\hat{\tau}$, $C$, $\hat{V}_{\mathrm{HC0}}$, $\hat{V}_{\mathrm{CR0}}$) are evaluated conditional on $\mathcal{E}_1$; those involving arm sample variances ($\hat{V}_{\mathrm{HC2}}$, $\hat{V}(q)$, $\hat{V}_{\mathrm{sharp}}(q)$) are evaluated conditional on $\mathcal{E}_2$.
+\end{assumption}
+
+\begin{remark}[Role of Non-Degeneracy Conditioning]\label{rem:nondegen}
+Under Assumption~\ref{ass:assignment}, $\Pr(\mathcal{E}_1^c \mid \mathcal{S}) = p^{n_S} + (1 - p)^{n_S}$ and $\Pr(\mathcal{E}_2^c \mid \mathcal{S}) = p^{n_S} + (1 - p)^{n_S} + n_S p^{n_S - 1}(1 - p) + n_S p(1 - p)^{n_S - 1}$. Both failure probabilities decay exponentially in $n_S$, so conditioning on $\mathcal{E}_1$ or $\mathcal{E}_2$ is asymptotically negligible as $N \to \infty$, while remaining essential for well-defined exact finite-population randomization distributions in small samples (e.g., $N = 3$, $J = 2$).
+\end{remark}
+
+\begin{assumption}[Balanced Round Counts --- Baseline Design]\label{ass:balanced}
+Every respondent in the target population completes the same number of rounds $J \ge 2$:
+\[
+  J_i = J \ge 2 \qquad \text{for all } i \in \mathcal{U}.
+\]
+\end{assumption}
+
+Assumption~\ref{ass:balanced} defines the balanced baseline design, under which $n_M = MJ$, $n_S = NJ$, $P_M = MJ(J-1)$, and $P_S = NJ(J-1)$. Results for unequal round counts $J_i$ drop Assumption~\ref{ass:balanced} and maintain only $J_i \ge 1$ with $P_M > 0$ (and $P_S > 0$ on the realized sample).
+
+\subsection{Target Estimands and Finite-Population Parameters}\label{subsec:estimands}
+
+\begin{definition}[Treatment Effect Estimands]\label{def:estimands}
+For each respondent $i \in \mathcal{U}$, let the respondent-average treatment effect be
+\[
+  \bar{\tau}_i = \frac{1}{J_i} \sum_{j=1}^{J_i} \tau_{ij}.
+\]
+Define the \emph{sample average treatment effect} (SATE) and \emph{population average treatment effect} (PATE) as the observation-weighted averages of $\tau_{ij}$ over the sampled and target populations, respectively:
+\[
+  \tau_{\mathrm{SATE}} = \frac{1}{n_S} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \tau_{ij}
+  = \sum_{i \in \mathcal{S}} \frac{J_i}{n_S}\,\bar{\tau}_i,
+  \qquad
+  \tau_{\mathrm{PATE}} = \frac{1}{n_M} \sum_{i=1}^{M} \sum_{j=1}^{J_i} \tau_{ij}
+  = \sum_{i=1}^{M} \frac{J_i}{n_M}\,\bar{\tau}_i.
+\]
+Under Assumption~\ref{ass:balanced} ($J_i = J$), observation-weighted and respondent-weighted averages coincide:
+\[
+  \tau_{\mathrm{SATE}} = \frac{1}{N} \sum_{i \in \mathcal{S}} \bar{\tau}_i,
+  \qquad
+  \tau_{\mathrm{PATE}} = \frac{1}{M} \sum_{i=1}^{M} \bar{\tau}_i.
+\]
+For any sampled share $q = N/M \in (0, 1]$, the target estimand is $\tau_{\mathrm{PATE}}$ over $\mathcal{U}$; when $q = 1$, $\mathcal{S} = \mathcal{U}$ and $\tau_{\mathrm{PATE}} = \tau_{\mathrm{SATE}}$.
+\end{definition}
+
+\begin{definition}[Finite-Population Outcome Variances and Cross-Round Effect Covariance]\label{def:moments}
+For $d \in \{0, 1\}$, let the target-population and sample potential-outcome means be
+\[
+  \mu_d = \frac{1}{n_M} \sum_{i=1}^M \sum_{j=1}^{J_i} Y_{ij}(d),
+  \qquad
+  \bar{Y}_{\mathcal{S}}(d) = \frac{1}{n_S} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} Y_{ij}(d),
+\]
+and let the corresponding finite-population potential-outcome variances be
+\[
+  S^2_{\mathcal{U}}(d) = \frac{1}{n_M - 1} \sum_{i=1}^M \sum_{j=1}^{J_i} \big(Y_{ij}(d) - \mu_d\big)^2,
+  \qquad
+  S^2_{\mathcal{S}}(d) = \frac{1}{n_S - 1} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \big(Y_{ij}(d) - \bar{Y}_{\mathcal{S}}(d)\big)^2.
+\]
+Define the \emph{finite-population cross-round treatment effect covariance} as the average product of centered round-level treatment effects over all ordered within-respondent pairs of distinct rounds in $\mathcal{U}$:
+\[
+  \sigma_\tau^2 = \frac{1}{P_M} \sum_{i=1}^M \sum_{j=1}^{J_i} \sum_{\substack{k=1 \\ k \neq j}}^{J_i} (\tau_{ij} - \tau_{\mathrm{PATE}})(\tau_{ik} - \tau_{\mathrm{PATE}}),
+\]
+with sample counterpart (for $P_S > 0$)
+\[
+  \sigma_{\tau,\mathcal{S}}^2 = \frac{1}{P_S} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \sum_{\substack{k=1 \\ k \neq j}}^{J_i} (\tau_{ij} - \tau_{\mathrm{SATE}})(\tau_{ik} - \tau_{\mathrm{SATE}}).
+\]
+Under Assumption~\ref{ass:balanced} ($J_i = J \ge 2$), these reduce to
+\[
+  \sigma_\tau^2 = \frac{1}{M J(J - 1)} \sum_{i=1}^M \sum_{j=1}^J \sum_{\substack{k=1 \\ k \neq j}}^J (\tau_{ij} - \tau_{\mathrm{PATE}})(\tau_{ik} - \tau_{\mathrm{PATE}}),
+\]
+and analogously for $\sigma_{\tau, \mathcal{S}}^2$ with $\mathcal{S}$, $N$, and $\tau_{\mathrm{SATE}}$. Finally, under Assumption~\ref{ass:balanced}, let
+\[
+  S^2_{\bar{\tau}} = \frac{1}{M - 1} \sum_{i=1}^M (\bar{\tau}_i - \tau_{\mathrm{PATE}})^2
+\]
+denote the finite-population variance of respondent-average treatment effects, and for each $i \in \mathcal{U}$ let
+\[
+  s^2_{\tau, i} = \frac{1}{J - 1} \sum_{j=1}^J (\tau_{ij} - \bar{\tau}_i)^2
+\]
+denote respondent $i$'s within-respondent treatment effect variance across rounds.
+\end{definition}
+
+Note that $\sigma_\tau^2$ is not constrained to be non-negative in full generality: while persistent respondent-level heterogeneity ($\bar{\tau}_i \neq \tau_{\mathrm{PATE}}$) contributes positively to $\sigma_\tau^2$, purely round-varying effects with identical respondent averages ($\bar{\tau}_i = \tau_{\mathrm{PATE}}$ for all $i$, $\tau_{ij} \neq \bar{\tau}_i$) yield $\sigma_\tau^2 \le 0$.
+
+\subsection{Estimators and Variance Statistics}\label{subsec:estimators}
+
+\begin{definition}[Pooled Difference-in-Means Estimator and Residuals]\label{def:ols}
+On the event $\mathcal{E}_1$, let the sample treatment-arm means be
+\[
+  \bar{Y}_1 = \frac{1}{N_1} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} D_{ij}\,Y_{ij},
+  \qquad
+  \bar{Y}_0 = \frac{1}{N_0} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} (1 - D_{ij})\,Y_{ij}.
+\]
+The pooled difference-in-means estimator, which coincides identically with the OLS slope from regressing $Y_{ij}$ on $(1, D_{ij})$ across all $n_S$ sampled respondent-round observations, is
+\[
+  \hat{\tau} = \bar{Y}_1 - \bar{Y}_0.
+\]
+The corresponding OLS residual from the arm mean, centered score contribution, and hat-matrix leverage for observation $(i, j)$ are
+\[
+  \hat{e}_{ij} = Y_{ij} - \big(D_{ij}\bar{Y}_1 + (1 - D_{ij})\bar{Y}_0\big),
+  \qquad
+  u_{ij} = (D_{ij} - \bar{D})\,\hat{e}_{ij},
+  \qquad
+  h_{ij} = \frac{D_{ij}}{N_1} + \frac{1 - D_{ij}}{N_0}.
+\]
+Write $S_{DD} = \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} (D_{ij} - \bar{D})^2 = n_S \bar{D}(1 - \bar{D}) = \frac{N_1 N_0}{n_S}$.
+\end{definition}
+
+\begin{definition}[Robust, Clustered, and Gap Variance Statistics]\label{def:varstats}
+On the event $\mathcal{E}_1$, define the unadjusted heteroskedasticity-robust (HC0) and unadjusted respondent-clustered (CR0) variance estimators of $\hat{\tau}$ as
+\[
+  \hat{V}_{\mathrm{HC0}} = \frac{\sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} u_{ij}^2}{S_{DD}^2},
+  \qquad
+  \hat{V}_{\mathrm{CR0}} = \frac{\sum_{i \in \mathcal{S}} \Big(\sum_{j=1}^{J_i} u_{ij}\Big)^2}{S_{DD}^2}.
+\]
+For each sampled respondent $i \in \mathcal{S}$, define the within-respondent off-diagonal score product sum
+\[
+  c_i = \Big(\sum_{j=1}^{J_i} u_{ij}\Big)^2 - \sum_{j=1}^{J_i} u_{ij}^2
+      = \sum_{j=1}^{J_i} \sum_{\substack{k=1 \\ k \neq j}}^{J_i} u_{ij}\,u_{ik},
+\]
+and define the \emph{clustered-minus-robust variance gap} statistic
+\[
+  C = \frac{\sum_{i \in \mathcal{S}} c_i}{S_{DD}^2} = \hat{V}_{\mathrm{CR0}} - \hat{V}_{\mathrm{HC0}}.
+\]
+On the event $\mathcal{E}_2$, define the leverage-adjusted heteroskedasticity-robust (HC2) variance estimator as
+\[
+  \hat{V}_{\mathrm{HC2}} = \frac{\sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} (1 - h_{ij})^{-1}\,u_{ij}^2}{S_{DD}^2}
+  = \frac{s_1^2}{N_1} + \frac{s_0^2}{N_0},
+\]
+where
+\[
+  s_1^2 = \frac{1}{N_1 - 1} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} D_{ij}(Y_{ij} - \bar{Y}_1)^2,
+  \qquad
+  s_0^2 = \frac{1}{N_0 - 1} \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} (1 - D_{ij})(Y_{ij} - \bar{Y}_0)^2.
+\]
+\end{definition}
+
+\begin{definition}[Target Variance Estimators, Heterogeneity Estimator, and Test Statistic]\label{def:targets}
+Under Assumption~\ref{ass:balanced} ($J_i = J \ge 2$), define the following statistics derived from $C$ and $\hat{V}_{\mathrm{HC2}}$:
+\begin{enumerate}
+  \item[(a)] \emph{Cross-round effect covariance estimator} (on $\mathcal{E}_1$):
+  \[
+    \hat{\sigma}_\tau^2 = \frac{NJ}{J - 1}\,C.
+  \]
+  (Under unequal $J_i$ with $P_S > 0$, the corresponding pair-scaled estimator replaces $\frac{NJ}{J-1}$ with $\frac{n_S^2}{P_S}$.)
+  \item[(b)] \emph{Sampled-share variance estimator} for known $q = N/M \in (0, 1]$ (on $\mathcal{E}_2$):
+  \[
+    \hat{V}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)\,C.
+  \]
+  \item[(c)] \emph{Sharper variance estimator} for known $q = N/M \in (0, 1]$ (on $\mathcal{E}_2$):
+  \[
+    \hat{V}_{\mathrm{sharp}}(q) = \hat{V}(q) - \frac{q}{J - 1}\max(C, 0).
+  \]
+  \item[(d)] \emph{One-sided heterogeneity test statistic} (on $\mathcal{E}_1$): let
+  \[
+    \bar{c} = \frac{1}{N} \sum_{i \in \mathcal{S}} c_i,
+    \qquad
+    s_c^2 = \frac{1}{N - 1} \sum_{i \in \mathcal{S}} (c_i - \bar{c})^2,
+  \]
+  and define
+  \[
+    T = \begin{cases}
+      \dfrac{\sqrt{N}\,\bar{c}}{s_c}, & \text{if } s_c > 0, \\[6pt]
+      0, & \text{if } s_c = 0,
+    \end{cases}
+  \]
+  which is compared against the upper-tail standard normal critical value $z_{1 - \alpha}$ for nominal significance level $\alpha \in (0, 1)$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Asymptotic Framework and Moment Regularity}\label{subsec:asymptotics}
+
+For large-sample consistency and distributional results, we embed the finite population in a sequence of finite populations indexed by $m = 1, 2, \dots$ (suppressing the subscript $m$ where unambiguous).
+
+\begin{assumption}[Asymptotic Sequence and Moment Regularity]\label{ass:asymptotics}
+Along the sequence of finite populations $\{\mathcal{U}_m\}_{m \ge 1}$ with population sizes $M_m \to \infty$ and sample sizes $N_m \to \infty$:
+\begin{enumerate}
+  \item[(a)] \emph{Fixed or bounded round counts.} Under Assumption~\ref{ass:balanced}, $J \ge 2$ is fixed as $m \to \infty$. When Assumption~\ref{ass:balanced} is relaxed to unequal $J_i$, round counts satisfy $\sup_m \max_{i \in \mathcal{U}_m} J_i \le \bar{J} < \infty$ and $\liminf_{m \to \infty} P_{M_m} / M_m > 0$.
+  \item[(b)] \emph{Sampled share limit.} The sampled share converges to a limit $q_\infty \in [0, 1]$:
+  \[
+    q_m = \frac{N_m}{M_m} \longrightarrow q_\infty \in [0, 1],
+  \]
+  covering the PATE regime ($q_\infty = 0$), intermediate finite-population regimes ($q_\infty \in (0, 1)$), and the SATE regime ($q_m \equiv 1$, or $q_\infty = 1$).
+  \item[(c)] \emph{Uniformly bounded $(4 + \delta)$-th moments.} There exist constants $\delta > 0$ and $K < \infty$ such that
+  \[
+    \sup_{m \ge 1}\ \frac{1}{n_{M_m}} \sum_{i=1}^{M_m} \sum_{j=1}^{J_i} \Big(|Y_{ij}(1)|^{4 + \delta} + |Y_{ij}(0)|^{4 + \delta}\Big) \le K.
+  \]
+  \item[(d)] \emph{Convergent population moments and non-degeneracy.} All finite-population averages of polynomial moments of $(Y_{ij}(1), Y_{ij}(0))$ up to total degree four (within and across rounds of the same respondent) converge to finite limits as $m \to \infty$, with $\lim_{m \to \infty} S^2_{\mathcal{U}_m}(d) = \sigma_d^2 \in [0, \infty)$ satisfying $(1 - p)\sigma_1^2 + p\sigma_0^2 > 0$. Furthermore, for the large-sample distribution of $T$, the limiting cross-round outcome dispersion is strictly positive:
+  \[
+    \liminf_{m \to \infty}\ \frac{1}{M_m} \sum_{i=1}^{M_m} \sum_{j=1}^{J_i} \sum_{\substack{k=1 \\ k \neq j}}^{J_i}
+    \Big[(1 - p)\big(Y_{ij}(1) - \mu_1\big)^2 + p\big(Y_{ij}(0) - \mu_0\big)^2\Big]
+    \Big[(1 - p)\big(Y_{ik}(1) - \mu_1\big)^2 + p\big(Y_{ik}(0) - \mu_0\big)^2\Big] > 0.
+  \]
+\end{enumerate}
+\end{assumption}
+
+\subsection{Summary of Shared Notation}\label{subsec:notation}
+
+Table~\ref{tab:notation} summarizes the shared notation maintained across all theoretical results, simulations, software specifications, and empirical audits.
+
+\begin{table}[htbp]
+\centering
+\caption{Shared notation for the finite-population repeated-measures framework.}
+\label{tab:notation}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Definition \\
+\midrule
+$\mathcal{U},\ M$ & Target finite population of respondents $\mathcal{U} = \{1, \dots, M\}$ and population size $M$ \\
+$\mathcal{S},\ N,\ R_i$ & Sampled respondents $\mathcal{S} \subseteq \mathcal{U}$, sample size $N = |\mathcal{S}|$, sampling indicator $R_i = \mathbb{I}(i \in \mathcal{S})$ \\
+$q = N / M$ & Sampled share of target-population respondents; SATE at $q = 1$, PATE as $q \to 0$ \\
+$J,\ J_i$ & Number of rounds per respondent (balanced baseline $J_i = J \ge 2$; general unequal $J_i \ge 1$) \\
+$n_M,\ n_S$ & Total respondent-round observations in $\mathcal{U}$ ($n_M = \sum_{i=1}^M J_i$) and $\mathcal{S}$ ($n_S = \sum_{i \in \mathcal{S}} J_i$) \\
+$P_M,\ P_S$ & Ordered within-respondent distinct-round pairs in $\mathcal{U}$ ($P_M$) and $\mathcal{S}$ ($P_S$) \\
+$D_{ij},\ p,\ \bar{D}$ & Round-level binary treatment $D_{ij} \sim \mathrm{Bernoulli}(p)$, sample treated share $\bar{D} = N_1 / n_S$ \\
+$Y_{ij}(1),\ Y_{ij}(0),\ Y_{ij}$ & Potential outcomes under treatment/control and observed outcome for respondent $i$, round $j$ \\
+$\tau_{ij},\ \bar{\tau}_i$ & Unit-round effect $\tau_{ij} = Y_{ij}(1) - Y_{ij}(0)$ and respondent mean $\bar{\tau}_i = J_i^{-1}\sum_{j=1}^{J_i}\tau_{ij}$ \\
+$\tau_{\mathrm{SATE}},\ \tau_{\mathrm{PATE}}$ & Sample ($q = 1$) and population ($q \to 0$) average treatment effects \\
+$\sigma_\tau^2,\ \sigma_{\tau,\mathcal{S}}^2$ & Population and sample finite-population cross-round treatment effect covariance \\
+$\hat{\tau},\ \hat{e}_{ij}$ & Pooled difference-in-means (OLS) estimator $\bar{Y}_1 - \bar{Y}_0$ and arm-mean residual \\
+$u_{ij},\ c_i,\ C$ & Centered score $u_{ij} = (D_{ij} - \bar{D})\hat{e}_{ij}$, cross-product sum $c_i$, gap $C = \hat{V}_{\mathrm{CR0}} - \hat{V}_{\mathrm{HC0}}$ \\
+$\hat{V}_{\mathrm{HC0}},\ \hat{V}_{\mathrm{HC2}},\ \hat{V}_{\mathrm{CR0}}$ & Unadjusted robust, leverage-adjusted robust (HC2), and unadjusted clustered variances \\
+$\hat{V}(q),\ \hat{V}_{\mathrm{sharp}}(q)$ & Sampled-share variance estimator and sharper variance estimator at share $q$ \\
+$\hat{\sigma}_\tau^2,\ T$ & Cross-round effect covariance estimator and one-sided heterogeneity test statistic \\
+\bottomrule
+\end{tabular}
+\end{table}

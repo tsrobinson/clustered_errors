@@ -1,0 +1,201 @@
+study_id,respondent,task,profile,round,outcome,outcome_secondary,weight,attr_amount,attr_conditionality,attr_country_income,attr_cpia,attr_env_soc_risk,attr_gender_targets,attr_macro_risk,attr_us_board,mod_gender_expertise,mod_women
+worldbank2024_apsr,resp_00001,1,1,1,10.0,10.0,0.011834319680929184,High,High,LIC,Low,No,Yes,Low,Voted against,nan,1.0
+worldbank2024_apsr,resp_00001,1,2,2,10.0,10.0,0.011834319680929184,High,High,MIC,Low,No,Yes,High,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,2,1,3,10.0,10.0,0.011834319680929184,High,High,MIC,Low,Yes,No,High,Voted against,nan,1.0
+worldbank2024_apsr,resp_00001,2,2,4,10.0,10.0,0.011834319680929184,High,High,LIC,High,No,No,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,3,1,5,10.0,10.0,0.011834319680929184,Low,Low,MIC,High,No,No,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,3,2,6,10.0,10.0,0.011834319680929184,Low,High,LIC,Low,Yes,Yes,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,4,1,7,10.0,10.0,0.011834319680929184,Low,High,MIC,High,Yes,Yes,High,Voted against,nan,1.0
+worldbank2024_apsr,resp_00001,4,2,8,10.0,10.0,0.011834319680929184,High,High,MIC,Low,No,No,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,5,1,9,10.0,10.0,0.011834319680929184,High,High,MIC,High,No,No,Low,Voted against,nan,1.0
+worldbank2024_apsr,resp_00001,5,2,10,10.0,10.0,0.011834319680929184,Low,High,MIC,Low,No,Yes,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,6,1,11,10.0,10.0,0.011834319680929184,Low,High,LIC,Low,Yes,Yes,High,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,6,2,12,10.0,10.0,0.011834319680929184,High,High,LIC,Low,No,No,High,Voted against,nan,1.0
+worldbank2024_apsr,resp_00001,7,1,13,10.0,10.0,0.011834319680929184,Low,Low,MIC,Low,Yes,Yes,Low,Supported,nan,1.0
+worldbank2024_apsr,resp_00001,7,2,14,10.0,10.0,0.011834319680929184,Low,High,MIC,Low,No,No,High,Supported,nan,1.0
+worldbank2024_apsr,resp_00002,1,1,1,10.0,7.0,0.01224489789456129,High,Low,LIC,High,Yes,Yes,Low,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,1,2,2,10.0,10.0,0.01224489789456129,Low,Low,MIC,Low,Yes,No,High,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,2,1,3,9.0,7.0,0.01224489789456129,High,Low,LIC,Low,Yes,Yes,High,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,2,2,4,9.0,10.0,0.01224489789456129,Low,High,LIC,Low,Yes,Yes,High,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,3,1,5,10.0,8.0,0.01224489789456129,Low,High,LIC,Low,Yes,No,Low,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,3,2,6,10.0,10.0,0.01224489789456129,Low,High,MIC,High,No,Yes,Low,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,4,1,7,10.0,9.0,0.01224489789456129,High,Low,LIC,Low,Yes,Yes,Low,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,4,2,8,10.0,7.0,0.01224489789456129,High,Low,LIC,Low,No,No,High,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,5,1,9,10.0,7.0,0.01224489789456129,Low,High,LIC,High,Yes,No,Low,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,5,2,10,10.0,10.0,0.01224489789456129,Low,Low,MIC,High,No,Yes,High,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,6,1,11,10.0,7.0,0.01224489789456129,Low,Low,LIC,Low,Yes,Yes,High,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,6,2,12,10.0,10.0,0.01224489789456129,High,High,MIC,High,No,No,Low,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00002,7,1,13,10.0,7.0,0.01224489789456129,High,Low,LIC,Low,Yes,Yes,High,Supported,5.0,0.0
+worldbank2024_apsr,resp_00002,7,2,14,10.0,10.0,0.01224489789456129,Low,Low,MIC,High,Yes,No,Low,Voted against,5.0,0.0
+worldbank2024_apsr,resp_00003,1,1,1,7.0,7.0,0.012552301399409771,High,High,LIC,High,Yes,No,High,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,1,2,2,7.0,7.0,0.012552301399409771,High,High,MIC,High,No,No,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,2,1,3,7.0,7.0,0.012552301399409771,Low,High,MIC,Low,Yes,No,Low,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,2,2,4,7.0,7.0,0.012552301399409771,Low,High,MIC,Low,Yes,No,Low,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,3,1,5,7.0,7.0,0.012552301399409771,Low,Low,MIC,High,No,Yes,Low,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,3,2,6,6.0,6.0,0.012552301399409771,High,Low,LIC,Low,Yes,No,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,4,1,7,6.0,6.0,0.012552301399409771,Low,Low,LIC,Low,Yes,Yes,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,4,2,8,7.0,7.0,0.012552301399409771,High,High,MIC,Low,No,No,High,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,5,1,9,9.0,9.0,0.012552301399409771,Low,High,LIC,High,No,Yes,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,5,2,10,8.0,8.0,0.012552301399409771,Low,High,MIC,Low,Yes,Yes,High,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,6,1,11,7.0,7.0,0.012552301399409771,High,High,MIC,Low,Yes,No,Low,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,6,2,12,7.0,7.0,0.012552301399409771,High,High,LIC,Low,Yes,Yes,Low,Voted against,3.0,nan
+worldbank2024_apsr,resp_00003,7,1,13,9.0,9.0,0.012552301399409771,Low,High,LIC,High,No,Yes,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00003,7,2,14,6.0,6.0,0.012552301399409771,Low,Low,LIC,Low,Yes,Yes,Low,Supported,3.0,nan
+worldbank2024_apsr,resp_00004,1,1,1,10.0,8.0,0.013245033100247383,High,High,LIC,High,Yes,Yes,Low,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,1,2,2,5.0,8.0,0.013245033100247383,Low,High,LIC,Low,No,No,High,Supported,1.0,0.0
+worldbank2024_apsr,resp_00004,2,1,3,5.0,5.0,0.013245033100247383,High,High,LIC,High,No,Yes,High,Supported,1.0,0.0
+worldbank2024_apsr,resp_00004,2,2,4,9.0,8.0,0.013245033100247383,High,Low,MIC,Low,Yes,No,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,3,1,5,5.0,5.0,0.013245033100247383,High,High,LIC,High,No,Yes,Low,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,3,2,6,6.0,9.0,0.013245033100247383,High,Low,MIC,Low,Yes,Yes,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,4,1,7,5.0,4.0,0.013245033100247383,Low,High,MIC,Low,Yes,Yes,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,4,2,8,5.0,8.0,0.013245033100247383,High,Low,LIC,Low,No,No,High,Supported,1.0,0.0
+worldbank2024_apsr,resp_00004,5,1,9,5.0,6.0,0.013245033100247383,Low,Low,LIC,Low,No,Yes,Low,Supported,1.0,0.0
+worldbank2024_apsr,resp_00004,5,2,10,5.0,3.0,0.013245033100247383,High,High,LIC,Low,No,No,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,6,1,11,8.0,7.0,0.013245033100247383,Low,Low,LIC,High,No,No,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,6,2,12,5.0,3.0,0.013245033100247383,Low,High,MIC,Low,Yes,Yes,High,Supported,1.0,0.0
+worldbank2024_apsr,resp_00004,7,1,13,8.0,9.0,0.013245033100247383,Low,Low,LIC,High,No,No,High,Voted against,1.0,0.0
+worldbank2024_apsr,resp_00004,7,2,14,8.0,5.0,0.013245033100247383,Low,Low,LIC,Low,Yes,No,High,Supported,1.0,0.0
+worldbank2024_apsr,resp_00005,1,1,1,7.0,7.0,0.01785714365541935,High,High,LIC,Low,No,Yes,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,1,2,2,4.0,3.0,0.01785714365541935,High,High,LIC,Low,Yes,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,2,1,3,4.0,4.0,0.01785714365541935,High,High,LIC,Low,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,2,2,4,7.0,7.0,0.01785714365541935,Low,High,LIC,High,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,3,1,5,3.0,4.0,0.01785714365541935,Low,High,LIC,Low,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,3,2,6,6.0,7.0,0.01785714365541935,High,Low,MIC,Low,No,No,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,4,1,7,5.0,3.0,0.01785714365541935,Low,High,LIC,High,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,4,2,8,7.0,7.0,0.01785714365541935,High,High,MIC,High,No,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,5,1,9,4.0,5.0,0.01785714365541935,Low,High,MIC,Low,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00005,5,2,10,6.0,6.0,0.01785714365541935,High,High,LIC,Low,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,6,1,11,4.0,3.0,0.01785714365541935,Low,Low,LIC,High,Yes,Yes,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,6,2,12,6.0,6.0,0.01785714365541935,High,Low,LIC,High,Yes,Yes,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,7,1,13,5.0,7.0,0.01785714365541935,High,Low,MIC,High,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00005,7,2,14,6.0,4.0,0.01785714365541935,High,High,LIC,Low,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00006,1,1,1,3.0,6.0,0.0181818176060915,High,Low,LIC,High,No,No,Low,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,1,2,2,8.0,6.0,0.0181818176060915,Low,Low,LIC,High,No,Yes,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,2,1,3,8.0,6.0,0.0181818176060915,High,Low,MIC,Low,No,No,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,2,2,4,6.0,6.0,0.0181818176060915,High,High,LIC,Low,No,Yes,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,3,1,5,3.0,6.0,0.0181818176060915,High,Low,LIC,High,No,No,High,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,3,2,6,7.0,6.0,0.0181818176060915,High,Low,LIC,High,No,No,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,4,1,7,8.0,6.0,0.0181818176060915,Low,Low,LIC,Low,No,Yes,Low,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,4,2,8,4.0,6.0,0.0181818176060915,High,High,LIC,Low,Yes,No,High,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,5,1,9,2.0,6.0,0.0181818176060915,Low,High,LIC,Low,No,Yes,High,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,5,2,10,3.0,6.0,0.0181818176060915,Low,Low,LIC,High,Yes,No,Low,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,6,1,11,4.0,6.0,0.0181818176060915,High,High,LIC,Low,No,Yes,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,6,2,12,6.0,6.0,0.0181818176060915,Low,Low,LIC,High,Yes,Yes,Low,Supported,4.0,1.0
+worldbank2024_apsr,resp_00006,7,1,13,4.0,6.0,0.0181818176060915,High,Low,LIC,Low,No,No,High,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00006,7,2,14,6.0,6.0,0.0181818176060915,High,Low,LIC,Low,Yes,Yes,Low,Voted against,4.0,1.0
+worldbank2024_apsr,resp_00007,1,1,1,6.0,6.0,0.01860465109348297,High,Low,MIC,High,Yes,No,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,1,2,2,6.0,4.0,0.01860465109348297,Low,High,MIC,Low,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,2,1,3,6.0,6.0,0.01860465109348297,Low,Low,MIC,Low,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,2,2,4,5.0,4.0,0.01860465109348297,High,Low,MIC,Low,Yes,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,3,1,5,10.0,10.0,0.01860465109348297,Low,Low,LIC,Low,Yes,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,3,2,6,10.0,10.0,0.01860465109348297,Low,Low,MIC,Low,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,4,1,7,10.0,10.0,0.01860465109348297,Low,Low,MIC,Low,No,No,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00007,4,2,8,10.0,10.0,0.01860465109348297,High,Low,LIC,High,No,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,5,1,9,10.0,10.0,0.01860465109348297,Low,High,MIC,Low,Yes,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,5,2,10,10.0,10.0,0.01860465109348297,Low,High,MIC,Low,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00007,6,1,11,10.0,10.0,0.01860465109348297,Low,High,MIC,High,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00007,6,2,12,10.0,10.0,0.01860465109348297,Low,Low,LIC,High,No,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,7,1,13,10.0,10.0,0.01860465109348297,Low,High,LIC,Low,Yes,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00007,7,2,14,10.0,10.0,0.01860465109348297,High,Low,MIC,High,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00008,1,1,1,2.0,2.0,0.02150537632405758,Low,Low,LIC,Low,No,No,Low,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,1,2,2,6.0,7.0,0.02150537632405758,High,Low,LIC,High,No,No,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00008,2,1,3,4.0,3.0,0.02150537632405758,High,Low,MIC,Low,Yes,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,2,2,4,7.0,7.0,0.02150537632405758,High,High,LIC,Low,Yes,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00008,3,1,5,3.0,4.0,0.02150537632405758,Low,High,LIC,Low,Yes,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,3,2,6,6.0,7.0,0.02150537632405758,Low,High,MIC,Low,Yes,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00008,4,1,7,5.0,5.0,0.02150537632405758,High,Low,LIC,Low,Yes,Yes,Low,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,4,2,8,4.0,6.0,0.02150537632405758,High,High,MIC,High,Yes,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,5,1,9,6.0,6.0,0.02150537632405758,High,Low,MIC,Low,Yes,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,5,2,10,5.0,5.0,0.02150537632405758,Low,High,LIC,High,Yes,Yes,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00008,6,1,11,7.0,7.0,0.02150537632405758,Low,High,MIC,High,Yes,Yes,Low,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,6,2,12,6.0,5.0,0.02150537632405758,High,High,MIC,High,No,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00008,7,1,13,7.0,6.0,0.02150537632405758,High,Low,MIC,High,Yes,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00008,7,2,14,8.0,7.0,0.02150537632405758,Low,High,LIC,High,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,1,1,1,9.0,4.0,0.024856597185134888,Low,Low,LIC,Low,Yes,No,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,1,2,2,9.0,4.0,0.024856597185134888,High,High,MIC,High,Yes,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,2,1,3,8.0,5.0,0.024856597185134888,High,High,LIC,Low,Yes,Yes,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,2,2,4,8.0,5.0,0.024856597185134888,High,Low,MIC,Low,No,Yes,Low,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00009,3,1,5,8.0,5.0,0.024856597185134888,High,High,LIC,Low,No,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,3,2,6,8.0,5.0,0.024856597185134888,Low,High,MIC,High,Yes,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00009,4,1,7,8.0,5.0,0.024856597185134888,Low,High,LIC,Low,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,4,2,8,8.0,5.0,0.024856597185134888,Low,High,LIC,High,No,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00009,5,1,9,8.0,5.0,0.024856597185134888,High,Low,LIC,Low,Yes,Yes,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,5,2,10,8.0,5.0,0.024856597185134888,Low,High,LIC,High,No,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,6,1,11,8.0,5.0,0.024856597185134888,High,High,MIC,High,No,No,Low,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00009,6,2,12,8.0,5.0,0.024856597185134888,High,Low,LIC,High,Yes,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00009,7,1,13,8.0,5.0,0.024856597185134888,High,Low,MIC,High,Yes,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00009,7,2,14,8.0,5.0,0.024856597185134888,Low,High,MIC,Low,No,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00010,1,1,1,2.0,2.0,0.024856597185134888,Low,High,LIC,High,Yes,No,High,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,1,2,2,10.0,9.0,0.024856597185134888,High,Low,MIC,High,No,Yes,Low,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,2,1,3,9.0,6.0,0.024856597185134888,High,High,LIC,Low,Yes,Yes,Low,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,2,2,4,9.0,9.0,0.024856597185134888,High,High,LIC,Low,No,Yes,Low,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,3,1,5,8.0,7.0,0.024856597185134888,High,High,MIC,High,Yes,No,Low,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,3,2,6,2.0,4.0,0.024856597185134888,High,Low,LIC,Low,No,No,Low,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,4,1,7,9.0,5.0,0.024856597185134888,High,High,MIC,High,Yes,Yes,High,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,4,2,8,9.0,8.0,0.024856597185134888,Low,Low,LIC,High,Yes,No,Low,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,5,1,9,7.0,7.0,0.024856597185134888,High,Low,MIC,Low,Yes,No,Low,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,5,2,10,7.0,4.0,0.024856597185134888,Low,High,LIC,High,Yes,No,High,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,6,1,11,8.0,8.0,0.024856597185134888,High,Low,MIC,Low,Yes,Yes,High,Supported,3.0,1.0
+worldbank2024_apsr,resp_00010,6,2,12,4.0,4.0,0.024856597185134888,Low,High,LIC,Low,No,No,Low,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,7,1,13,7.0,6.0,0.024856597185134888,High,Low,MIC,Low,No,Yes,High,Voted against,3.0,1.0
+worldbank2024_apsr,resp_00010,7,2,14,5.0,5.0,0.024856597185134888,Low,Low,LIC,High,Yes,No,Low,Supported,3.0,1.0
+worldbank2024_apsr,resp_00011,1,1,1,9.0,7.0,0.024856597185134888,High,High,LIC,High,No,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,1,2,2,4.0,6.0,0.024856597185134888,Low,Low,LIC,High,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,2,1,3,3.0,3.0,0.024856597185134888,Low,High,LIC,Low,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,2,2,4,5.0,3.0,0.024856597185134888,High,Low,LIC,Low,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,3,1,5,6.0,5.0,0.024856597185134888,High,High,MIC,High,No,No,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,3,2,6,3.0,3.0,0.024856597185134888,High,Low,LIC,Low,No,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,4,1,7,4.0,3.0,0.024856597185134888,Low,High,LIC,Low,No,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00011,4,2,8,4.0,3.0,0.024856597185134888,Low,Low,MIC,High,No,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00011,5,1,9,7.0,6.0,0.024856597185134888,High,Low,LIC,High,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,5,2,10,1.0,2.0,0.024856597185134888,Low,Low,LIC,Low,No,No,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00011,6,1,11,3.0,3.0,0.024856597185134888,High,Low,MIC,Low,Yes,No,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,6,2,12,3.0,3.0,0.024856597185134888,Low,Low,MIC,Low,No,Yes,High,Supported,3.0,0.0
+worldbank2024_apsr,resp_00011,7,1,13,2.0,2.0,0.024856597185134888,Low,Low,LIC,Low,Yes,Yes,High,Voted against,3.0,0.0
+worldbank2024_apsr,resp_00011,7,2,14,4.0,5.0,0.024856597185134888,Low,Low,LIC,High,Yes,No,Low,Supported,3.0,0.0
+worldbank2024_apsr,resp_00012,1,1,1,5.0,3.0,0.024856597185134888,Low,High,MIC,Low,Yes,Yes,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,1,2,2,8.0,9.0,0.024856597185134888,High,High,LIC,High,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,2,1,3,4.0,5.0,0.024856597185134888,Low,High,LIC,Low,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,2,2,4,9.0,9.0,0.024856597185134888,Low,High,LIC,High,Yes,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,3,1,5,6.0,6.0,0.024856597185134888,High,Low,LIC,Low,Yes,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,3,2,6,8.0,6.0,0.024856597185134888,Low,Low,LIC,Low,No,No,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,4,1,7,8.0,6.0,0.024856597185134888,Low,High,MIC,High,No,No,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,4,2,8,8.0,9.0,0.024856597185134888,High,Low,LIC,Low,No,No,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,5,1,9,8.0,6.0,0.024856597185134888,Low,Low,LIC,High,No,No,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,5,2,10,4.0,7.0,0.024856597185134888,Low,High,LIC,Low,Yes,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,6,1,11,7.0,8.0,0.024856597185134888,High,Low,LIC,Low,Yes,Yes,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00012,6,2,12,7.0,8.0,0.024856597185134888,High,High,LIC,Low,Yes,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,7,1,13,8.0,8.0,0.024856597185134888,High,Low,LIC,High,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00012,7,2,14,6.0,5.0,0.024856597185134888,Low,Low,MIC,High,Yes,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00013,1,1,1,9.0,6.0,0.024856597185134888,High,Low,LIC,High,No,Yes,High,Voted against,2.0,0.0
+worldbank2024_apsr,resp_00013,1,2,2,7.0,9.0,0.024856597185134888,High,High,LIC,Low,Yes,Yes,Low,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,2,1,3,9.0,7.0,0.024856597185134888,High,Low,MIC,High,Yes,No,Low,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,2,2,4,8.0,9.0,0.024856597185134888,Low,Low,MIC,High,No,No,Low,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,3,1,5,7.0,7.0,0.024856597185134888,High,High,LIC,Low,Yes,Yes,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,3,2,6,10.0,10.0,0.024856597185134888,High,High,MIC,Low,Yes,No,Low,Voted against,2.0,0.0
+worldbank2024_apsr,resp_00013,4,1,7,10.0,10.0,0.024856597185134888,Low,High,LIC,Low,No,Yes,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,4,2,8,8.0,7.0,0.024856597185134888,Low,High,LIC,Low,Yes,No,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,5,1,9,9.0,8.0,0.024856597185134888,Low,Low,MIC,High,Yes,No,High,Voted against,2.0,0.0
+worldbank2024_apsr,resp_00013,5,2,10,7.0,9.0,0.024856597185134888,Low,High,LIC,Low,Yes,No,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,6,1,11,9.0,10.0,0.024856597185134888,High,High,LIC,High,Yes,Yes,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00013,6,2,12,8.0,8.0,0.024856597185134888,Low,Low,LIC,Low,No,Yes,Low,Voted against,2.0,0.0
+worldbank2024_apsr,resp_00013,7,1,13,8.0,7.0,0.024856597185134888,Low,High,LIC,High,Yes,Yes,Low,Voted against,2.0,0.0
+worldbank2024_apsr,resp_00013,7,2,14,9.0,9.0,0.024856597185134888,High,High,MIC,Low,No,Yes,High,Supported,2.0,0.0
+worldbank2024_apsr,resp_00014,1,1,1,8.0,7.0,0.024856597185134888,High,High,LIC,High,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,1,2,2,2.0,4.0,0.024856597185134888,High,High,MIC,Low,No,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,2,1,3,3.0,3.0,0.024856597185134888,High,High,LIC,Low,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,2,2,4,6.0,6.0,0.024856597185134888,Low,Low,LIC,Low,No,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,3,1,5,7.0,6.0,0.024856597185134888,Low,Low,LIC,High,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,3,2,6,3.0,3.0,0.024856597185134888,Low,Low,LIC,Low,No,No,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,4,1,7,6.0,6.0,0.024856597185134888,Low,Low,LIC,High,Yes,No,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,4,2,8,5.0,6.0,0.024856597185134888,Low,High,MIC,High,No,Yes,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,5,1,9,5.0,5.0,0.024856597185134888,Low,High,LIC,Low,No,Yes,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00014,5,2,10,5.0,5.0,0.024856597185134888,Low,High,LIC,Low,No,Yes,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00014,6,1,11,5.0,6.0,0.024856597185134888,Low,High,LIC,High,No,No,High,Supported,4.0,0.0
+worldbank2024_apsr,resp_00014,6,2,12,7.0,8.0,0.024856597185134888,High,Low,MIC,High,No,Yes,Low,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00014,7,1,13,9.0,9.0,0.024856597185134888,High,Low,MIC,High,No,No,Low,Supported,4.0,0.0
+worldbank2024_apsr,resp_00014,7,2,14,6.0,7.0,0.024856597185134888,High,Low,LIC,Low,Yes,No,High,Voted against,4.0,0.0
+worldbank2024_apsr,resp_00015,1,1,1,9.0,8.0,0.025132274255156517,High,Low,LIC,High,Yes,Yes,High,Voted against,2.0,1.0
+worldbank2024_apsr,resp_00015,1,2,2,9.0,8.0,0.025132274255156517,High,High,LIC,Low,No,No,Low,Supported,2.0,1.0
+worldbank2024_apsr,resp_00015,2,1,3,9.0,9.0,0.025132274255156517,High,High,MIC,Low,No,Yes,High,Supported,2.0,1.0
+worldbank2024_apsr,resp_00015,2,2,4,8.0,7.0,0.025132274255156517,High,Low,LIC,Low,Yes,Yes,High,Supported,2.0,1.0

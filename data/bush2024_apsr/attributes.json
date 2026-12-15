@@ -1,0 +1,96 @@
+{
+  "study_id": "bush2024_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent uniform randomization across 6 hypothetical country attributes (2 full-profile ties in 468 pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 468,
+    "full_profile_ties": 2,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_corruption": {
+      "label": "Level of corruption",
+      "baseline": "high",
+      "levels": [
+        "low"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "low": 0.5331,
+        "high": 0.4669
+      },
+      "restrictions": "none"
+    },
+    "attr_income": {
+      "label": "Income category",
+      "baseline": "least developed",
+      "levels": [
+        "middle income"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "least developed": 0.5246,
+        "middle income": 0.4754
+      },
+      "restrictions": "none"
+    },
+    "attr_opposition": {
+      "label": "Opposition parties",
+      "baseline": "more restrictive",
+      "levels": [
+        "less restrictive"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "more restrictive": 0.5053,
+        "less restrictive": 0.4947
+      },
+      "restrictions": "none"
+    },
+    "attr_quota": {
+      "label": "Gender quotas",
+      "baseline": "no quota",
+      "levels": [
+        "quota"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "quota": 0.5246,
+        "no quota": 0.4754
+      },
+      "restrictions": "none"
+    },
+    "attr_region": {
+      "label": "Region",
+      "baseline": "Africa",
+      "levels": [
+        "Asia",
+        "Middle East"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Africa": 0.344,
+        "Middle East": 0.3312,
+        "Asia": 0.3248
+      },
+      "restrictions": "none"
+    },
+    "attr_women_econ": {
+      "label": "Women's economic rights",
+      "baseline": "less egalitarian",
+      "levels": [
+        "more egalitarian"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "more egalitarian": 0.5064,
+        "less egalitarian": 0.4936
+      },
+      "restrictions": "none"
+    }
+  }
+}

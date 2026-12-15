@@ -1,0 +1,201 @@
+study_id,respondent,task,profile,round,outcome,outcome_secondary,weight,attr_fund_source,attr_govt_level,attr_money_use,attr_official_type,attr_sector,sample_stratum,mod_freefair,mod_polparty
+martin2021_jeps,resp_00001,1,1,1,1.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,1,2,2,0.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,2,1,3,1.0,5.0,1.0,Transfers,Central,Clientelism,Elected,Health_Care,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,2,2,4,0.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Appointed,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,3,1,5,1.0,5.0,1.0,Transfers,Local,Himself,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,3,2,6,0.0,5.0,1.0,Tax,Central,Patronage,Appointed,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,4,1,7,0.0,5.0,1.0,Tax,Central,Patronage,Elected,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00001,4,2,8,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Elected,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,1,1,1,0.0,4.0,1.0,Foreign_Aid,Local,Patronage,Elected,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,1,2,2,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,2,1,3,0.0,5.0,1.0,Transfers,Central,Patronage,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,2,2,4,1.0,5.0,1.0,Transfers,Central,Clientelism,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,3,1,5,0.0,5.0,1.0,Transfers,Local,Himself,Appointed,Health_Care,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,3,2,6,1.0,5.0,1.0,Tax,Central,Himself,Elected,Health_Care,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,4,1,7,1.0,5.0,1.0,Transfers,Central,Himself,Appointed,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00002,4,2,8,0.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,1,1,1,0.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,1,2,2,1.0,5.0,1.0,Transfers,Central,Patronage,Elected,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,2,1,3,1.0,5.0,1.0,Foreign_Aid,Local,Himself,Appointed,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,2,2,4,0.0,5.0,1.0,Transfers,Central,Patronage,Elected,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,3,1,5,1.0,4.0,1.0,Foreign_Aid,Local,Clientelism,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,3,2,6,0.0,3.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,4,1,7,1.0,5.0,1.0,Transfers,Central,Himself,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00003,4,2,8,0.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,1,1,1,1.0,5.0,1.0,Transfers,Central,Himself,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,1,2,2,0.0,5.0,1.0,Transfers,Central,Himself,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,2,1,3,0.0,4.0,1.0,Tax,Local,Himself,Appointed,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,2,2,4,1.0,5.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,3,1,5,0.0,5.0,1.0,Tax,Local,Himself,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,3,2,6,1.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,4,1,7,0.0,5.0,1.0,Foreign_Aid,Local,Himself,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00004,4,2,8,1.0,5.0,1.0,Tax,Local,Clientelism,Appointed,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00005,1,1,1,1.0,5.0,1.0,Transfers,Local,Himself,Elected,Water,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,1,2,2,0.0,4.0,1.0,Transfers,Central,Patronage,Appointed,Salaries,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,2,1,3,0.0,3.0,1.0,Tax,Central,Patronage,Appointed,Infrastructure,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,2,2,4,1.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Appointed,Water,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,3,1,5,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Education,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,3,2,6,0.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Infrastructure,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,4,1,7,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Salaries,Kalagi,1.0,0.0
+martin2021_jeps,resp_00005,4,2,8,0.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Salaries,Kalagi,1.0,0.0
+martin2021_jeps,resp_00006,1,1,1,0.0,5.0,1.0,Tax,Local,Clientelism,Appointed,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,1,2,2,1.0,5.0,1.0,Foreign_Aid,Local,Himself,Elected,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,2,1,3,1.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Health_Care,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,2,2,4,0.0,2.0,1.0,Transfers,Local,Clientelism,Appointed,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,3,1,5,1.0,5.0,1.0,Transfers,Local,Himself,Elected,Water,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,3,2,6,0.0,5.0,1.0,Foreign_Aid,Local,Himself,Elected,Salaries,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,4,1,7,1.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Education,Kalagi,0.0,0.0
+martin2021_jeps,resp_00006,4,2,8,0.0,3.0,1.0,Foreign_Aid,Central,Patronage,Elected,Infrastructure,Kalagi,0.0,0.0
+martin2021_jeps,resp_00007,1,1,1,0.0,2.0,1.0,Tax,Central,Himself,Elected,Salaries,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,1,2,2,1.0,5.0,1.0,Foreign_Aid,Local,Himself,Appointed,Education,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,2,1,3,1.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Infrastructure,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,2,2,4,0.0,3.0,1.0,Transfers,Central,Himself,Elected,Salaries,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,3,1,5,1.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Infrastructure,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,3,2,6,0.0,2.0,1.0,Transfers,Local,Himself,Appointed,Water,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,4,1,7,0.0,3.0,1.0,Tax,Central,Patronage,Appointed,Salaries,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00007,4,2,8,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Education,Jinja tc,0.0,0.0
+martin2021_jeps,resp_00008,1,1,1,1.0,5.0,1.0,Tax,Central,Himself,Elected,Infrastructure,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,1,2,2,0.0,3.0,1.0,Tax,Central,Himself,Elected,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,2,1,3,0.0,4.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,2,2,4,1.0,5.0,1.0,Tax,Local,Patronage,Appointed,Water,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,3,1,5,0.0,4.0,1.0,Transfers,Central,Himself,Elected,Education,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,3,2,6,1.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Appointed,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,4,1,7,1.0,5.0,1.0,Foreign_Aid,Local,Himself,Appointed,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00008,4,2,8,0.0,5.0,1.0,Transfers,Central,Clientelism,Elected,Education,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,1,1,1,0.0,4.0,1.0,Transfers,Local,Clientelism,Elected,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,1,2,2,1.0,5.0,1.0,Tax,Central,Himself,Appointed,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,2,1,3,0.0,4.0,1.0,Transfers,Central,Himself,Appointed,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,2,2,4,1.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Water,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,3,1,5,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Water,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,3,2,6,0.0,3.0,1.0,Transfers,Central,Himself,Elected,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,4,1,7,1.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Appointed,Education,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00009,4,2,8,0.0,4.0,1.0,Tax,Central,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00010,1,1,1,1.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,1,2,2,0.0,3.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,2,1,3,0.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,2,2,4,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Salaries,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,3,1,5,1.0,5.0,1.0,Tax,Local,Himself,Elected,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,3,2,6,0.0,2.0,1.0,Foreign_Aid,Central,Patronage,Elected,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,4,1,7,1.0,4.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00010,4,2,8,0.0,2.0,1.0,Transfers,Local,Patronage,Elected,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,1,1,1,1.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Appointed,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,1,2,2,0.0,2.0,1.0,Foreign_Aid,Local,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,2,1,3,1.0,5.0,1.0,Foreign_Aid,Central,Clientelism,Appointed,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,2,2,4,0.0,3.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,3,1,5,1.0,5.0,1.0,Tax,Central,Clientelism,Elected,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,3,2,6,0.0,3.0,1.0,Tax,Local,Clientelism,Elected,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,4,1,7,0.0,4.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Salaries,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00011,4,2,8,1.0,5.0,1.0,Transfers,Local,Clientelism,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00012,1,1,1,1.0,5.0,1.0,Transfers,Central,Clientelism,Appointed,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,1,2,2,0.0,4.0,1.0,Foreign_Aid,Local,Himself,Appointed,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,2,1,3,0.0,3.0,1.0,Transfers,Local,Patronage,Elected,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,2,2,4,1.0,5.0,1.0,Tax,Local,Himself,Elected,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,3,1,5,1.0,5.0,1.0,Tax,Central,Clientelism,Elected,Health_Care,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,3,2,6,0.0,2.0,1.0,Tax,Central,Clientelism,Elected,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,4,1,7,1.0,5.0,1.0,Foreign_Aid,Local,Patronage,Elected,Infrastructure,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00012,4,2,8,0.0,5.0,1.0,Tax,Central,Himself,Appointed,Salaries,Jinja Tc,0.0,1.0
+martin2021_jeps,resp_00013,1,1,1,0.0,5.0,1.0,Foreign_Aid,Central,Patronage,Elected,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,1,2,2,1.0,5.0,1.0,Foreign_Aid,Local,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,2,1,3,1.0,5.0,1.0,Tax,Central,Himself,Elected,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,2,2,4,0.0,3.0,1.0,Tax,Local,Patronage,Elected,Salaries,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,3,1,5,0.0,4.0,1.0,Tax,Central,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,3,2,6,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,4,1,7,1.0,5.0,1.0,Foreign_Aid,Central,Patronage,Elected,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00013,4,2,8,0.0,2.0,1.0,Transfers,Central,Himself,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,1,1,1,0.0,5.0,1.0,Tax,Central,Patronage,Appointed,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,1,2,2,1.0,5.0,1.0,Tax,Local,Himself,Elected,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,2,1,3,0.0,3.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,2,2,4,1.0,5.0,1.0,Transfers,Central,Himself,Elected,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,3,1,5,1.0,5.0,1.0,Foreign_Aid,Local,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,3,2,6,0.0,4.0,1.0,Transfers,Local,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,4,1,7,0.0,4.0,1.0,Transfers,Central,Patronage,Elected,Salaries,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00014,4,2,8,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,1,1,1,0.0,5.0,1.0,Tax,Local,Clientelism,Elected,Salaries,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,1,2,2,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,2,1,3,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,2,2,4,0.0,3.0,1.0,Tax,Local,Patronage,Appointed,Infrastructure,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,3,1,5,0.0,4.0,1.0,Foreign_Aid,Central,Clientelism,Appointed,Health_Care,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,3,2,6,1.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Education,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,4,1,7,1.0,5.0,1.0,Transfers,Central,Himself,Elected,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00015,4,2,8,0.0,2.0,1.0,Transfers,Local,Clientelism,Elected,Water,Jinja Tc,0.0,0.0
+martin2021_jeps,resp_00016,1,1,1,1.0,5.0,1.0,Tax,Local,Himself,Elected,Education,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,1,2,2,0.0,3.0,1.0,Tax,Local,Clientelism,Elected,Water,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,2,1,3,1.0,5.0,1.0,Tax,Local,Himself,Appointed,Salaries,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,2,2,4,0.0,5.0,1.0,Transfers,Central,Clientelism,Elected,Salaries,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,3,1,5,0.0,4.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Education,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,3,2,6,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Infrastructure,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,4,1,7,1.0,5.0,1.0,Tax,Local,Himself,Elected,Water,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00016,4,2,8,0.0,3.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Infrastructure,Jinja Tc,1.0,1.0
+martin2021_jeps,resp_00017,1,1,1,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,1,2,2,0.0,3.0,1.0,Transfers,Central,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,2,1,3,1.0,5.0,1.0,Foreign_Aid,Local,Patronage,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,2,2,4,0.0,2.0,1.0,Foreign_Aid,Central,Clientelism,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,3,1,5,1.0,5.0,1.0,Transfers,Central,Clientelism,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,3,2,6,0.0,3.0,1.0,Tax,Central,Himself,Elected,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,4,1,7,1.0,5.0,1.0,Transfers,Local,Himself,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00017,4,2,8,0.0,4.0,1.0,Transfers,Local,Clientelism,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,1,1,1,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,1,2,2,0.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,2,1,3,0.0,4.0,1.0,Transfers,Local,Clientelism,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,2,2,4,1.0,5.0,1.0,Transfers,Local,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,3,1,5,0.0,2.0,1.0,Foreign_Aid,Local,Patronage,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,3,2,6,1.0,5.0,1.0,Transfers,Central,Patronage,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,4,1,7,0.0,4.0,1.0,Foreign_Aid,Central,Himself,Appointed,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00018,4,2,8,1.0,5.0,1.0,Foreign_Aid,Central,Patronage,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,1,1,1,0.0,3.0,1.0,Transfers,Central,Patronage,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,1,2,2,1.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,2,1,3,0.0,4.0,1.0,Foreign_Aid,Central,Himself,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,2,2,4,1.0,5.0,1.0,Tax,Central,Clientelism,Elected,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,3,1,5,1.0,5.0,1.0,Tax,Central,Patronage,Elected,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,3,2,6,0.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,4,1,7,0.0,4.0,1.0,Transfers,Central,Patronage,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00019,4,2,8,1.0,5.0,1.0,Tax,Central,Clientelism,Elected,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,1,1,1,0.0,3.0,1.0,Transfers,Local,Patronage,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,1,2,2,1.0,5.0,1.0,Tax,Central,Himself,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,2,1,3,1.0,5.0,1.0,Tax,Local,Himself,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,2,2,4,0.0,2.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,3,1,5,0.0,4.0,1.0,Transfers,Central,Himself,Appointed,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,3,2,6,1.0,5.0,1.0,Foreign_Aid,Local,Himself,Appointed,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,4,1,7,0.0,4.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00020,4,2,8,1.0,5.0,1.0,Foreign_Aid,Local,Clientelism,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00021,1,1,1,0.0,1.0,1.0,Foreign_Aid,Local,Patronage,Elected,Salaries,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,1,2,2,1.0,2.0,1.0,Transfers,Local,Clientelism,Appointed,Education,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,2,1,3,0.0,2.0,1.0,Foreign_Aid,Central,Patronage,Appointed,Water,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,2,2,4,1.0,4.0,1.0,Transfers,Local,Himself,Elected,Infrastructure,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,3,1,5,0.0,3.0,1.0,Foreign_Aid,Local,Clientelism,Elected,Health_Care,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,3,2,6,1.0,4.0,1.0,Tax,Local,Himself,Appointed,Water,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,4,1,7,1.0,4.0,1.0,Foreign_Aid,Central,Patronage,Elected,Infrastructure,Bugembe,1.0,1.0
+martin2021_jeps,resp_00021,4,2,8,0.0,4.0,1.0,Transfers,Central,Patronage,Elected,Health_Care,Bugembe,1.0,1.0
+martin2021_jeps,resp_00022,1,1,1,1.0,5.0,1.0,Tax,Local,Clientelism,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,1,2,2,0.0,5.0,1.0,Foreign_Aid,Local,Patronage,Appointed,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,2,1,3,1.0,5.0,1.0,Tax,Central,Himself,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,2,2,4,0.0,3.0,1.0,Tax,Local,Patronage,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,3,1,5,0.0,4.0,1.0,Tax,Local,Clientelism,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,3,2,6,1.0,5.0,1.0,Transfers,Central,Himself,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,4,1,7,0.0,2.0,1.0,Tax,Local,Patronage,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00022,4,2,8,1.0,5.0,1.0,Transfers,Central,Clientelism,Elected,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,1,1,1,1.0,5.0,1.0,Foreign_Aid,Local,Patronage,Elected,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,1,2,2,0.0,2.0,1.0,Foreign_Aid,Central,Patronage,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,2,1,3,1.0,5.0,1.0,Tax,Local,Clientelism,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,2,2,4,0.0,5.0,1.0,Tax,Central,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,3,1,5,1.0,5.0,1.0,Foreign_Aid,Central,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,3,2,6,0.0,3.0,1.0,Tax,Local,Clientelism,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,4,1,7,1.0,5.0,1.0,Foreign_Aid,Central,Patronage,Elected,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00023,4,2,8,0.0,4.0,1.0,Tax,Local,Patronage,Appointed,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,1,1,1,1.0,5.0,1.0,Transfers,Central,Clientelism,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,1,2,2,0.0,2.0,1.0,Transfers,Central,Patronage,Appointed,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,2,1,3,0.0,5.0,1.0,Transfers,Central,Patronage,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,2,2,4,1.0,5.0,1.0,Transfers,Central,Himself,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,3,1,5,1.0,5.0,1.0,Tax,Central,Clientelism,Appointed,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,3,2,6,0.0,3.0,1.0,Transfers,Local,Himself,Elected,Salaries,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,4,1,7,1.0,5.0,1.0,Transfers,Local,Clientelism,Elected,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00024,4,2,8,0.0,3.0,1.0,Transfers,Local,Patronage,Elected,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,1,1,1,1.0,5.0,1.0,Tax,Central,Patronage,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,1,2,2,0.0,4.0,1.0,Foreign_Aid,Local,Himself,Elected,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,2,1,3,1.0,5.0,1.0,Tax,Local,Clientelism,Appointed,Health_Care,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,2,2,4,0.0,3.0,1.0,Transfers,Central,Clientelism,Elected,Water,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,3,1,5,1.0,4.0,1.0,Foreign_Aid,Central,Himself,Appointed,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,3,2,6,0.0,2.0,1.0,Foreign_Aid,Central,Himself,Appointed,Education,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,4,1,7,1.0,4.0,1.0,Transfers,Central,Patronage,Appointed,Infrastructure,Bugembe,0.0,0.0
+martin2021_jeps,resp_00025,4,2,8,0.0,2.0,1.0,Transfers,Local,Clientelism,Appointed,Water,Bugembe,0.0,0.0

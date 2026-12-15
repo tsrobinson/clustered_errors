@@ -1,0 +1,120 @@
+{
+  "study_id": "worldbank2024_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_rating",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Independent uniform randomization across 8 binary World Bank project attributes rated on a 1\u201310 approval scale (6 full-profile ties across 1246 pairs).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 1246,
+    "full_profile_ties": 6,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_amount": {
+      "label": "Project amount",
+      "baseline": "Low",
+      "levels": [
+        "High"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "High": 0.5217,
+        "Low": 0.4783
+      },
+      "restrictions": "none"
+    },
+    "attr_conditionality": {
+      "label": "Conditionality",
+      "baseline": "Low",
+      "levels": [
+        "High"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "High": 0.5128,
+        "Low": 0.4872
+      },
+      "restrictions": "none"
+    },
+    "attr_country_income": {
+      "label": "Borrower country income group",
+      "baseline": "LIC",
+      "levels": [
+        "MIC"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "LIC": 0.5185,
+        "MIC": 0.4815
+      },
+      "restrictions": "none"
+    },
+    "attr_cpia": {
+      "label": "Country CPIA rating",
+      "baseline": "Low",
+      "levels": [
+        "High"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Low": 0.5056,
+        "High": 0.4944
+      },
+      "restrictions": "none"
+    },
+    "attr_env_soc_risk": {
+      "label": "Environmental and social risk",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "No": 0.5064,
+        "Yes": 0.4936
+      },
+      "restrictions": "none"
+    },
+    "attr_gender_targets": {
+      "label": "Gender-disaggregated targets",
+      "baseline": "No",
+      "levels": [
+        "Yes"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Yes": 0.5076,
+        "No": 0.4924
+      },
+      "restrictions": "none"
+    },
+    "attr_macro_risk": {
+      "label": "Macroeconomic risk",
+      "baseline": "Low",
+      "levels": [
+        "High"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Low": 0.5108,
+        "High": 0.4892
+      },
+      "restrictions": "none"
+    },
+    "attr_us_board": {
+      "label": "US Executive Board vote",
+      "baseline": "Supported",
+      "levels": [
+        "Voted against"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Voted against": 0.5056,
+        "Supported": 0.4944
+      },
+      "restrictions": "none"
+    }
+  }
+}

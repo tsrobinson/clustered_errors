@@ -1,0 +1,96 @@
+{
+  "study_id": "mbozi2025_jeps",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice_and_rating",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "non_uniform_and_no_tie_profiles",
+  "randomization_notes": "Paired forced-choice tally-sheet conjoint in Kenya and Malawi (up to 3 pairs x 2 profiles). Authors drop identical-treatment pairs in Main_Analyses_and_Appendicies__v2.R (yielding N_obs = 2,298 across 390 respondents); cross-out error attributes occur with ~40% probability.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 1149,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_observer": {
+      "label": "Independent election observers",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "1": 0.507,
+        "0": 0.493
+      },
+      "restrictions": "none"
+    },
+    "attr_party1": {
+      "label": "Incumbent party agent (Jubilee/DPP)",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "0": 0.5083,
+        "1": 0.4917
+      },
+      "restrictions": "none"
+    },
+    "attr_party1_cros": {
+      "label": "Incumbent vote count cross-out error",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "0": 0.5983,
+        "1": 0.4017
+      },
+      "restrictions": "Binary error indicator (~40% present, ~60% absent)",
+      "assignment_probability_note": "Empirical marginal deviates by 9.8 pp from uniform (1/2=0.500); observed shares: 0:0.598, 1:0.402."
+    },
+    "attr_party2": {
+      "label": "Opposition party agent (ODM/MCP)",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "0": 0.5026,
+        "1": 0.4974
+      },
+      "restrictions": "none"
+    },
+    "attr_party2_cros": {
+      "label": "Opposition vote count cross-out error",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "0": 0.5862,
+        "1": 0.4138
+      },
+      "restrictions": "Binary error indicator (~40% present, ~60% absent)",
+      "assignment_probability_note": "Empirical marginal deviates by 8.6 pp from uniform (1/2=0.500); observed shares: 0:0.586, 1:0.414."
+    },
+    "attr_presiding": {
+      "label": "Presiding officer signature",
+      "baseline": "0",
+      "levels": [
+        "1"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "1": 0.5035,
+        "0": 0.4965
+      },
+      "restrictions": "none"
+    }
+  }
+}

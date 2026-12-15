@@ -1,0 +1,119 @@
+{
+  "study_id": "driscoll2022_jop",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice_and_rating",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "general_vs_primary_party_and_court_type_cycle",
+  "randomization_notes": "Paired forced-choice & rating conjoint (15 tasks x 2 profiles = 30 rounds; trials 1-10 are general-election opposite-party matchups, trials 11-15 are primary-election same-party matchups; court-curbing proposal type cycles deterministically across 5 types). Queue key is Dataverse DOI doi:10.7910/dvn/jgst70; published JOP article DOI is 10.1086/723021.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 12000,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": [
+      "attr_china",
+      "attr_court",
+      "attr_educ",
+      "attr_gun",
+      "attr_lgbt"
+    ]
+  },
+  "attributes": {
+    "attr_china": {
+      "label": "China tariff stance",
+      "baseline": "NoTariff",
+      "levels": [
+        "ChinaTariff"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "NoTariff": 0.5,
+        "ChinaTariff": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_court": {
+      "label": "Court-curbing proposal stance",
+      "baseline": "DoNotCurb",
+      "levels": [
+        "CurbCourt"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "CurbCourt": 0.5,
+        "DoNotCurb": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_court_type": {
+      "label": "Court-curbing proposal type",
+      "baseline": "JudicialReview",
+      "levels": [
+        "JudicialElections",
+        "TermLimits",
+        "ExpandCourt",
+        "JurisdictionStripping"
+      ],
+      "assignment_probabilities": "restricted_uniform",
+      "empirical_shares": {
+        "JudicialElections": 0.2014,
+        "JurisdictionStripping": 0.2014,
+        "TermLimits": 0.2008,
+        "JudicialReview": 0.1983,
+        "ExpandCourt": 0.1981
+      },
+      "restrictions": "Deterministic cycle across 5 court-curbing proposals (identical for both profiles within a task)"
+    },
+    "attr_educ": {
+      "label": "College funding stance",
+      "baseline": "NoHelpPay",
+      "levels": [
+        "HelpPayCollege"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "HelpPayCollege": 0.5,
+        "NoHelpPay": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_gun": {
+      "label": "Gun background check stance",
+      "baseline": "NoCheck",
+      "levels": [
+        "BackgroundCheck"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "NoCheck": 0.5,
+        "BackgroundCheck": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_lgbt": {
+      "label": "LGBT anti-discrimination stance",
+      "baseline": "NoLGBTLaw",
+      "levels": [
+        "ProtectLGBT"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "NoLGBTLaw": 0.5,
+        "ProtectLGBT": 0.5
+      },
+      "restrictions": "none"
+    },
+    "attr_pid": {
+      "label": "Candidate party",
+      "baseline": "Republican",
+      "levels": [
+        "Democratic"
+      ],
+      "assignment_probabilities": "restricted_uniform",
+      "empirical_shares": {
+        "Democratic": 0.5251,
+        "Republican": 0.4749
+      },
+      "restrictions": "Opposite parties in general-election tasks (trials 1-10); same party as respondent in primary tasks (trials 11-15)"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "study_id": "cordell2026_ajps",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "non_uniform_probs",
+  "randomization_notes": "Paired forced-choice and rating human-rights violation conjoint (5 tasks x 2 profiles = 10 obs/respondent, 10 randomized attributes). Non-uniform marginal probabilities on agent, target religion, target citizenship, and justification frame.",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 16000,
+    "full_profile_ties": 0,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_agent": {
+      "label": "Implementing agent",
+      "baseline": "a civilian militia group",
+      "levels": [
+        "a private militia group",
+        "the military",
+        "the national guard",
+        "the police"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "a private militia group": 0.2522,
+        "the national guard": 0.2517,
+        "a civilian militia group": 0.2502,
+        "the military": 0.1243,
+        "the police": 0.1216
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 7.8 pp from uniform (1/5=0.200); observed shares: a private militia group:0.252, the national guard:0.252, a civilian militia group:0.250, the military:0.124."
+    },
+    "attr_elite_cue": {
+      "label": "Condemning elite/NGO cue",
+      "baseline": "A Democrat member of Congress",
+      "levels": [
+        "A Republican member of Congress",
+        "Amnesty International, an international nonprofit organization,",
+        "The American Civil Liberties Union, an American nonprofit organization,"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "A Democrat member of Congress": 0.2535,
+        "The American Civil Liberties Union, an American nonprofit organization,": 0.2504,
+        "Amnesty International, an international nonprofit organization,": 0.2481,
+        "A Republican member of Congress": 0.248
+      },
+      "restrictions": "none"
+    },
+    "attr_frame": {
+      "label": "Justification frame",
+      "baseline": "none",
+      "levels": [
+        "personal",
+        "violent"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "none": 0.4198,
+        "personal": 0.4123,
+        "violent": 0.168
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 16.5 pp from uniform (1/3=0.333); observed shares: none:0.420, personal:0.412, violent:0.168."
+    },
+    "attr_perpetrator": {
+      "label": "Perpetrator political actor",
+      "baseline": "A Democrat governor",
+      "levels": [
+        "A Republican governor",
+        "The Democrat president",
+        "The Republican president"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "The Democrat president": 0.2544,
+        "A Republican governor": 0.2536,
+        "A Democrat governor": 0.2475,
+        "The Republican president": 0.2445
+      },
+      "restrictions": "none"
+    },
+    "attr_scope": {
+      "label": "Number of victims",
+      "baseline": "six",
+      "levels": [
+        "twelve",
+        "twenty",
+        "two"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "twelve": 0.2521,
+        "two": 0.2504,
+        "twenty": 0.2501,
+        "six": 0.2474
+      },
+      "restrictions": "none"
+    },
+    "attr_target_citizenship": {
+      "label": "Target citizenship status",
+      "baseline": "American citizens",
+      "levels": [
+        "immigrants with legal status",
+        "immigrants without legal status",
+        "naturalized American citizens"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "American citizens": 0.2692,
+        "immigrants with legal status": 0.2662,
+        "naturalized American citizens": 0.2646,
+        "immigrants without legal status": 0.2
+      },
+      "restrictions": "none"
+    },
+    "attr_target_race": {
+      "label": "Target race/ethnicity",
+      "baseline": "asian",
+      "levels": [
+        "black",
+        "hispanic",
+        "middle eastern",
+        "white"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "hispanic": 0.2044,
+        "white": 0.2035,
+        "asian": 0.2,
+        "middle eastern": 0.1962,
+        "black": 0.1959
+      },
+      "restrictions": "none"
+    },
+    "attr_target_religion": {
+      "label": "Target religion",
+      "baseline": "buddhist",
+      "levels": [
+        "christian",
+        "hindu",
+        "jewish",
+        "muslim"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "christian": 0.4843,
+        "muslim": 0.2174,
+        "jewish": 0.1337,
+        "buddhist": 0.1151,
+        "hindu": 0.0495
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Empirical marginal deviates by 28.4 pp from uniform (1/5=0.200); observed shares: christian:0.484, muslim:0.217, jewish:0.134, buddhist:0.115."
+    },
+    "attr_target_role": {
+      "label": "Target civilian role",
+      "baseline": "civilians",
+      "levels": [
+        "criminals",
+        "journalists",
+        "protesters",
+        "suspected terrorists"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "protesters": 0.2025,
+        "suspected terrorists": 0.2024,
+        "criminals": 0.1998,
+        "journalists": 0.1989,
+        "civilians": 0.1964
+      },
+      "restrictions": "none"
+    },
+    "attr_violation_type": {
+      "label": "Violation type",
+      "baseline": "arbitrary arrest",
+      "levels": [
+        "disappearance",
+        "extrajudicial killing",
+        "torture"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "extrajudicial killing": 0.2522,
+        "disappearance": 0.2496,
+        "arbitrary arrest": 0.2495,
+        "torture": 0.2487
+      },
+      "restrictions": "none"
+    }
+  }
+}

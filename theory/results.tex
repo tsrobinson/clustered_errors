@@ -1,0 +1,1170 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\plim}{\operatorname*{plim}}
+\newcommand{\ind}{\mathbb{I}}
+
+\title{Finite-Population Design-Based Theory for the Clustered--Robust Variance Gap in Repeated-Measures Survey Experiments}
+\author{A2 --- Theory Working Document (\texttt{clustered\_errors})}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a finite-population, design-based theory for the difference $C = \hat{V}_{\mathrm{CR0}} - \hat{V}_{\mathrm{HC0}}$ between unadjusted respondent-clustered and heteroskedasticity-robust variance estimators in repeated-measures survey experiments with round-level within-respondent randomization. Under simple random sampling of $N$ respondents from a finite target population of $M$ respondents ($q = N/M$, anchored at SATE $q = 1$ and PATE $q \to 0$) and independent round-level $\mathrm{Bernoulli}(p)$ assignment without carryover, we establish four core results: (C1) the exact finite-sample expectation and $O(N^{-2})$ remainder of $C$ for general $p \in (0, 1)$ and unequal round counts $J_i$; (C2) the exact finite-population variance of the pooled difference-in-means estimator $\hat{\tau}$ as a function of $q$, reconciled term-by-term with Abadie, Athey, Imbens, and Wooldridge (2022); (C3) finite-sample non-negativity, asymptotic conservativeness, tightness conditions, and truncation bias of the sharper variance bound $\hat{V}_{\mathrm{sharp}}(q)$; and (C4) consistency, influence-function asymptotic normality, and boundary behavior at $\sigma_\tau^2 = 0$ of $\hat{\sigma}_\tau^2$ and the one-sided heterogeneity test. We then extend the theory to multi-level factorial specifications, forced-choice paired profiles (where naive profile-level $C$ is biased even under constant effects and cross-task products restore identification), round and order effects, respondent fixed effects and covariates (including the small-$J$ boundary dropout probability $p^J + (1-p)^J$ and fixed-$J$ incidental-parameter bias), CR2 small-sample corrections, survey weights, and first-order carryover breakdown.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ===========================================================================
+% SECTION 1: Verbatim inclusion of frozen theory/assumptions.tex
+% ===========================================================================
+\input{theory/assumptions.tex}
+
+% ===========================================================================
+% SECTION 2: Core Theoretical Results (Claims C1--C4)
+% ===========================================================================
+\section{Core Theoretical Results (Claims C1--C4)}\label{sec:core}
+
+Throughout this section we maintain Assumptions~\ref{ass:sutva}--\ref{ass:assignment}, invoking Assumption~\ref{ass:balanced} (balanced round counts) and Assumption~\ref{ass:asymptotics} (asymptotic regularity) explicitly where required.
+
+\subsection{Exact Score Representation and Finite-Population ANOVA Identities}\label{subsec:prelim}
+
+We begin with two elementary algebraic identities used across the proofs of C1--C4.
+
+\begin{lemma}[Score Simplification and Finite-Population Effect Decomposition]\label{lem:prelim}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] \emph{Exact score simplification.} On the event $\mathcal{E}_1$, let $w_{ij} = u_{ij} / S_{DD}$. Then for every $(i, j)$ with $i \in \mathcal{S}$ and $j \in \{1, \dots, J_i\}$,
+  \begin{equation}\label{eq:wij}
+    w_{ij} = \frac{D_{ij}}{N_1}\big(Y_{ij}(1) - \bar{Y}_1\big) - \frac{1 - D_{ij}}{N_0}\big(Y_{ij}(0) - \bar{Y}_0\big),
+  \end{equation}
+  and
+  \begin{equation}\label{eq:C_wij}
+    \hat{V}_{\mathrm{HC0}} = \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} w_{ij}^2,
+    \qquad
+    \hat{V}_{\mathrm{CR0}} = \sum_{i \in \mathcal{S}} \Big(\sum_{j=1}^{J_i} w_{ij}\Big)^2,
+    \qquad
+    C = \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \sum_{\substack{k=1 \\ k \neq j}}^{J_i} w_{ij} w_{ik}.
+  \end{equation}
+  \item[(b)] \emph{Finite-population effect variance decomposition.} Under Assumption~\ref{ass:balanced} ($J_i = J \ge 2$), define the target-population moments
+  \[
+    V_{\mathrm{total}} = \frac{1}{MJ} \sum_{i=1}^M \sum_{j=1}^J (\tau_{ij} - \tau_{\mathrm{PATE}})^2,
+    \qquad
+    V_{\bar{\tau}} = \frac{1}{M} \sum_{i=1}^M (\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 = \frac{M - 1}{M}\,S^2_{\bar{\tau}},
+    \qquad
+    \bar{s}_\tau^2 = \frac{1}{M} \sum_{i=1}^M s^2_{\tau, i}.
+  \]
+  Then the following exact identities hold:
+  \begin{equation}\label{eq:anova}
+    V_{\mathrm{total}} = V_{\bar{\tau}} + \frac{J - 1}{J}\,\bar{s}_\tau^2,
+    \qquad
+    \sigma_\tau^2 = V_{\bar{\tau}} - \frac{1}{J}\,\bar{s}_\tau^2,
+    \qquad
+    V_{\mathrm{total}} = \sigma_\tau^2 + \bar{s}_\tau^2.
+  \end{equation}
+  Identical relations hold on the sample $\mathcal{S}$ with $(V_{\mathrm{total},\mathcal{S}}, V_{\bar{\tau},\mathcal{S}}, \bar{s}_{\tau,\mathcal{S}}^2, \sigma_{\tau,\mathcal{S}}^2)$ defined analogously around $\tau_{\mathrm{SATE}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~(a), since $D_{ij} \in \{0, 1\}$, $\bar{D} = N_1 / n_S$, and $S_{DD} = N_1 N_0 / n_S$, we have $(D_{ij} - \bar{D})/S_{DD} = (N_0/n_S)/(N_1 N_0/n_S) = 1/N_1$ when $D_{ij} = 1$, and $(D_{ij} - \bar{D})/S_{DD} = -(N_1/n_S)/(N_1 N_0/n_S) = -1/N_0$ when $D_{ij} = 0$. Substituting $\hat{e}_{ij} = D_{ij}(Y_{ij}(1) - \bar{Y}_1) + (1 - D_{ij})(Y_{ij}(0) - \bar{Y}_0)$ yields \eqref{eq:wij}, and \eqref{eq:C_wij} follows immediately from Definition~\ref{def:varstats}.
+
+For part~(b), write $\tilde{\tau}_{ij} = \tau_{ij} - \tau_{\mathrm{PATE}} = (\bar{\tau}_i - \tau_{\mathrm{PATE}}) + (\tau_{ij} - \bar{\tau}_i)$. Because $\sum_{j=1}^J (\tau_{ij} - \bar{\tau}_i) = 0$ for each $i$, squaring and summing over $j$ gives
+\[
+  \sum_{j=1}^J \tilde{\tau}_{ij}^2 = J(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 + (J - 1)s^2_{\tau, i}.
+\]
+Averaging over $i = 1, \dots, M$ and dividing by $J$ yields the first identity in \eqref{eq:anova}. For the second identity,
+\begin{align*}
+  \sum_{j=1}^J \sum_{k \neq j} \tilde{\tau}_{ij}\tilde{\tau}_{ik}
+  &= \Big(\sum_{j=1}^J \tilde{\tau}_{ij}\Big)^2 - \sum_{j=1}^J \tilde{\tau}_{ij}^2 \\
+  &= J^2(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 - J(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 - (J - 1)s^2_{\tau, i}
+  = J(J - 1)\!\left[(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 - \frac{1}{J}s^2_{\tau, i}\right].
+\end{align*}
+Dividing by $M J(J - 1)$ and summing over $i$ gives $\sigma_\tau^2 = V_{\bar{\tau}} - J^{-1}\bar{s}_\tau^2$. Subtracting this from $V_{\mathrm{total}} = V_{\bar{\tau}} + \frac{J - 1}{J}\bar{s}_\tau^2$ gives $V_{\mathrm{total}} - \sigma_\tau^2 = \bar{s}_\tau^2$.
+\end{proof}
+
+\subsection{Claim C1: Exact Finite-Sample Expectation and Remainder of $C$}\label{subsec:C1}
+
+To state the exact finite-sample expectation of $C$ for arbitrary unequal round counts $J_i$ and general $p \in (0, 1)$, define the sample-centered potential outcomes $\tilde{Y}_{ij}(d) = Y_{ij}(d) - \bar{Y}_{\mathcal{S}}(d)$ for $d \in \{0, 1\}$ (so $\sum_{i \in \mathcal{S}}\sum_{j=1}^{J_i} \tilde{Y}_{ij}(d) = 0$ and $\tilde{Y}_{ij}(1) - \tilde{Y}_{ij}(0) = \tau_{ij} - \tau_{\mathrm{SATE}}$), together with the sample quadratic sums:
+\begin{align*}
+  B_d &= \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \sum_{k \neq j} \tilde{Y}_{ij}(d)\tilde{Y}_{ik}(d),
+  &
+  B_{10} &= \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \sum_{k \neq j} \tilde{Y}_{ij}(1)\tilde{Y}_{ik}(0), \\
+  W_d &= \sum_{i \in \mathcal{S}} (J_i - 1)\sum_{j=1}^{J_i} \tilde{Y}_{ij}(d)^2,
+  &
+  W_{10} &= \sum_{i \in \mathcal{S}} (J_i - 1)\sum_{j=1}^{J_i} \tilde{Y}_{ij}(1)\tilde{Y}_{ij}(0), \\
+  S_d &= \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \tilde{Y}_{ij}(d)^2,
+  &
+  S_{10} &= \sum_{i \in \mathcal{S}} \sum_{j=1}^{J_i} \tilde{Y}_{ij}(1)\tilde{Y}_{ij}(0),
+\end{align*}
+for $d \in \{0, 1\}$. Notice that $B_1 + B_0 - 2 B_{10} = P_S\,\sigma_{\tau,\mathcal{S}}^2$. Also define the $p$-weighted baseline potential-outcome residual
+\begin{equation}\label{eq:Z_tilde}
+  \tilde{Z}_{ij} = \sqrt{\frac{1 - p}{p}}\,\tilde{Y}_{ij}(1) + \sqrt{\frac{p}{1 - p}}\,\tilde{Y}_{ij}(0).
+\end{equation}
+
+\begin{proposition}[Claim C1 --- Exact Finite-Sample Expectation and Remainder of $C$]\label{prop:C1}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:assignment} (without Assumption~\ref{ass:balanced}), and let $\mathcal{S}$ be any realized sample with $n_S \ge 4$ and $P_S > 0$.
+\begin{enumerate}
+  \item[(a)] \emph{Exact conditional expectation given $N_1 = m$.} For every $m \in \{1, \dots, n_S - 1\}$, writing $n = n_S$ and $m_0 = n - m$,
+  \begin{equation}\label{eq:C1_exact_m}
+    \begin{split}
+    \E[C \mid \mathcal{S}, N_1 = m]
+    &= \kappa_{B1} B_1 + \kappa_{B0} B_0 + \kappa_{B10} B_{10}
+      + \kappa_{W1} W_1 + \kappa_{W0} W_0 + \kappa_{W10} W_{10} \\
+    &\quad + P_S\big(\kappa_{S1} S_1 + \kappa_{S0} S_0 + \kappa_{S10} S_{10}\big),
+    \end{split}
+  \end{equation}
+  where, letting $\Delta_n = n(n - 1)(n - 2)(n - 3)$, the exact coefficients are
+  \begin{align*}
+    \kappa_{B1}(n, m) &= \frac{(m - 1)\big[m^2(n - 1)(n - 2) - 2m(n^2 - n - 1) + 2n(n - 1)\big]}{m^3 \Delta_n}, \\
+    \kappa_{B0}(n, m) &= \kappa_{B1}(n, m_0), \qquad
+    \kappa_{B10}(n, m) = -\frac{2(m - 1)(m_0 - 1)}{m m_0 n(n - 3)}, \\
+    \kappa_{W1}(n, m) &= -\frac{2(m - 1) m_0 (m n - m - n - 1)}{m^3 \Delta_n}, \qquad
+    \kappa_{W0}(n, m) = \kappa_{W1}(n, m_0), \\
+    \kappa_{W10}(n, m) &= -\frac{4(m - 1)(m_0 - 1)}{m m_0 n(n - 2)(n - 3)}, \\
+    \kappa_{S1}(n, m) &= \frac{(m - 1)(m - 2) m_0}{m^3 \Delta_n}, \qquad
+    \kappa_{S0}(n, m) = \kappa_{S1}(n, m_0), \\
+    \kappa_{S10}(n, m) &= \frac{2(m - 1)(m_0 - 1)}{m m_0 \Delta_n}.
+  \end{align*}
+  Averaging \eqref{eq:C1_exact_m} over $N_1 \sim \mathrm{Binomial}(n_S, p)$ conditioned on $\mathcal{E}_1$ gives the exact conditional expectation $\E[C \mid \mathcal{S}, \mathcal{E}_1]$.
+
+  \item[(b)] \emph{Explicit $O(n_S^{-2})$ finite-sample remainder.} Under Assumption~\ref{ass:asymptotics}(a),(c), as $n_S \to \infty$ with $p \in (0, 1)$ fixed,
+  \begin{equation}\label{eq:C1_asymp}
+    \E[C \mid \mathcal{S}, \mathcal{E}_1] = \frac{P_S}{n_S^2}\,\sigma_{\tau,\mathcal{S}}^2 + R_C(\mathcal{S}) + O(n_S^{-3}),
+  \end{equation}
+  where the leading $O(n_S^{-2})$ finite-sample bias is
+  \begin{equation}\label{eq:C1_remainder}
+    R_C(\mathcal{S})
+    = \frac{1}{n_S^3}\!\left[
+        -3 \sum_{i \in \mathcal{S}} \sum_{j \neq k} \tilde{Z}_{ij}\tilde{Z}_{ik}
+        + \frac{2}{p(1 - p)} B_{10}
+        - 2 \sum_{i \in \mathcal{S}} (J_i - 1)\sum_{j=1}^{J_i} \tilde{Z}_{ij}^2
+        + \frac{P_S}{n_S}\sum_{i \in \mathcal{S}}\sum_{j=1}^{J_i} \tilde{Z}_{ij}^2
+      \right].
+  \end{equation}
+
+  \item[(c)] \emph{Balanced specialization and constant-effect finite-sample bias.} Under Assumption~\ref{ass:balanced} ($J_i = J \ge 2$), $P_S / n_S^2 = (J - 1)/(NJ)$, and averaging over SRSWOR sampling (Assumption~\ref{ass:sampling}) yields
+  \begin{equation}\label{eq:C1_uncond}
+    \E[C \mid \mathcal{E}_1] = \frac{J - 1}{NJ}\,\sigma_\tau^2 + O(N^{-2}).
+  \end{equation}
+  Moreover, under constant treatment effects ($\tau_{ij} \equiv \tau$, so $\sigma_\tau^2 = 0$, $\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) = \tilde{Y}_{ij}$, $S_1 = S_0 = S_{10} = (NJ - 1)S^2_{\mathcal{S}}(0)$, and intraclass correlation $\rho_{\varepsilon,\mathcal{S}} = \frac{B_0}{(J - 1)S_0}$), the leading finite-sample bias \eqref{eq:C1_remainder} simplifies to
+  \begin{equation}\label{eq:C1_const_bias}
+    \E[C \mid \mathcal{S}, \mathcal{E}_1] = -\frac{J - 1}{N^2 J^2 p(1 - p)}\,(1 + \rho_{\varepsilon,\mathcal{S}})\,S^2_{\mathcal{S}}(0) + O(N^{-3}) \le 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (a).} Conditional on $\mathcal{S}$ and $N_1 = m \in \{1, \dots, n - 1\}$, by Assumption~\ref{ass:assignment} the treatment vector $\mathbf{D}_{\mathcal{S}}$ is uniformly distributed over all $\binom{n}{m}$ binary vectors with $m$ ones and $m_0 = n - m$ zeros. By Lemma~\ref{lem:prelim}(a), write
+\[
+  w_{ij} = \frac{D_{ij}}{m}\big(\tilde{Y}_{ij}(1) - \Delta_1\big) - \frac{1 - D_{ij}}{m_0}\big(\tilde{Y}_{ij}(0) - \Delta_0\big),
+\]
+where $\Delta_1 = m^{-1}\sum_{r} D_r \tilde{Y}_r(1)$ and $\Delta_0 = m_0^{-1}\sum_r (1 - D_r)\tilde{Y}_r(0)$ (indexing all $n$ observations $(i,j)$ by a single index $r$). Fix any ordered within-respondent pair $(a, b)$ with $a \neq b$. Expanding $w_a w_b$ produces four mutually exclusive assignment events for $(D_a, D_b)$:
+\[
+  \E[w_a w_b \mid \mathcal{S}, N_1 = m] = T_{11}(a, b) + T_{00}(a, b) + T_{10}(a, b) + T_{01}(a, b).
+\]
+For $T_{11}(a, b) = \E[D_a D_b (\tilde{Y}_a(1) - \Delta_1)(\tilde{Y}_b(1) - \Delta_1) \mid \mathcal{S}, N_1 = m] / m^2$, note that $\Pr(D_a = D_b = 1 \mid N_1 = m) = \frac{m(m - 1)}{n(n - 1)}$ (which is zero if $m = 1$, consistent with the factor $(m - 1)$ in $\kappa_{B1}, \kappa_{W1}, \kappa_{S1}$). Conditional on $D_a = D_b = 1$, the remaining $m - 2$ treated units are drawn by SRSWOR from the remaining $n - 2$ units, whose centered values sum to $U_1 = -(\tilde{Y}_a(1) + \tilde{Y}_b(1))$ and have sum of squares $Q_1 = S_1 - \tilde{Y}_a(1)^2 - \tilde{Y}_b(1)^2$. Letting $Z_1 = \sum_{r \neq a, b} D_r \tilde{Y}_r(1)$, standard SRSWOR first and second moments give
+\[
+  \E[Z_1 \mid D_a = D_b = 1] = \frac{m - 2}{n - 2}\,U_1,
+  \qquad
+  \E[Z_1^2 \mid D_a = D_b = 1] = \frac{m - 2}{n - 2}\,Q_1 + \frac{(m - 2)(m - 3)}{(n - 2)(n - 3)}\,(U_1^2 - Q_1).
+\]
+Substituting $\Delta_1 = (\tilde{Y}_a(1) + \tilde{Y}_b(1) + Z_1)/m$ into $\tilde{Y}_a(1)\tilde{Y}_b(1) - (\tilde{Y}_a(1)+\tilde{Y}_b(1))\Delta_1 + \Delta_1^2$ and collecting coefficients of $\tilde{Y}_a(1)\tilde{Y}_b(1)$, $\tilde{Y}_a(1)^2 + \tilde{Y}_b(1)^2$, and $S_1$ yields $\kappa_{B1}(n, m)$, $\frac{1}{2}\kappa_{W1}(n, m)$, and $\kappa_{S1}(n, m)$, respectively. By symmetry under swapping $(D, m, Y(1)) \leftrightarrow (1 - D, m_0, Y(0))$, $T_{00}(a, b)$ yields $\kappa_{B0}, \frac{1}{2}\kappa_{W0}, \kappa_{S0}$.
+
+For $T_{10}(a, b) = -\E[D_a(1 - D_b)(\tilde{Y}_a(1) - \Delta_1)(\tilde{Y}_b(0) - \Delta_0) \mid \mathcal{S}, N_1 = m] / (m m_0)$, we have $\Pr(D_a = 1, D_b = 0 \mid N_1 = m) = \frac{m m_0}{n(n - 1)}$. Conditional on $D_a = 1, D_b = 0$, the remaining $n - 2$ units contain $m - 1$ treated and $m_0 - 1$ control units by SRSWOR. Defining $Z_1 = \sum_{r \neq a, b} D_r \tilde{Y}_r(1)$ and $Z_0 = \sum_{r \neq a, b} (1 - D_r)\tilde{Y}_r(0)$, since $D_r(1 - D_r) = 0$ identically and $\Pr(D_r = 1, D_s = 0 \mid D_a = 1, D_b = 0) = \frac{(m - 1)(m_0 - 1)}{(n - 2)(n - 3)}$ for distinct $r, s \notin \{a, b\}$, we obtain
+\[
+  \E[Z_1 \mid D_a = 1, D_b = 0] = \frac{m - 1}{n - 2}\,U_1, \qquad
+  \E[Z_0 \mid D_a = 1, D_b = 0] = \frac{m_0 - 1}{n - 2}\,U_0,
+\]
+\[
+  \E[Z_1 Z_0 \mid D_a = 1, D_b = 0] = \frac{(m - 1)(m_0 - 1)}{(n - 2)(n - 3)}\big(U_1 U_0 - Q_{10}\big),
+\]
+where $U_d = -(\tilde{Y}_a(d) + \tilde{Y}_b(d))$ and $Q_{10} = S_{10} - \tilde{Y}_a(1)\tilde{Y}_a(0) - \tilde{Y}_b(1)\tilde{Y}_b(0)$. Expanding $T_{10}(a, b) + T_{01}(a, b)$ and summing over all $P_S$ ordered pairs $(a, b)$ (noting $\sum_{i \in \mathcal{S}}\sum_{j \neq k} (\tilde{Y}_{ij}(d)^2 + \tilde{Y}_{ik}(d)^2) = 2 W_d$ and $\sum_{i \in \mathcal{S}}\sum_{j \neq k} (\tilde{Y}_{ij}(1)\tilde{Y}_{ij}(0) + \tilde{Y}_{ik}(1)\tilde{Y}_{ik}(0)) = 2 W_{10}$) gives \eqref{eq:C1_exact_m}.
+
+\emph{Part (b).} Substitute $m = p n + O_p(n^{1/2})$ into the exact rational coefficients in \eqref{eq:C1_exact_m}. Because $N_1 \mid \mathcal{E}_1$ has $\E[(N_1/n - p)] = O(e^{-c n})$ and $\E[(N_1/n - p)^2] = \frac{p(1-p)}{n} + O(e^{-cn})$, a second-order Taylor expansion in $m/n$ around $p$ affects $\kappa_{B1}, \kappa_{B0}, \kappa_{B10}$ only at order $O(n^{-4})$ (since their leading $O(n^{-2})$ term is independent of $m/n$!) and affects the $O(n^{-3})$ terms only at $O(n^{-4})$. Expanding each coefficient at $m = p n$ to two orders in $n^{-1}$ gives:
+\begin{align*}
+  \kappa_{B1} &= \frac{1}{n^2} - \frac{3(1 - p)}{n^3 p} + O(n^{-4}), &
+  \kappa_{B0} &= \frac{1}{n^2} - \frac{3p}{n^3(1 - p)} + O(n^{-4}), \\
+  \kappa_{B10} &= -\frac{2}{n^2} + \frac{2}{n^3}\!\left(\frac{1}{p(1 - p)} - 3\right) + O(n^{-4}), &
+  \kappa_{W1} &= -\frac{2(1 - p)}{n^3 p} + O(n^{-4}), \\
+  \kappa_{W0} &= -\frac{2p}{n^3(1 - p)} + O(n^{-4}), &
+  \kappa_{W10} &= -\frac{4}{n^3} + O(n^{-4}), \\
+  \kappa_{S1} &= \frac{1 - p}{n^4 p} + O(n^{-5}), &
+  \kappa_{S0} &= \frac{p}{n^4(1 - p)} + O(n^{-5}), &
+  \kappa_{S10} &= \frac{2}{n^4} + O(n^{-5}).
+\end{align*}
+Using $B_1, B_0, B_{10}, W_1, W_0, W_{10}, S_1, S_0, S_{10}, P_S = O(n_S)$ under Assumption~\ref{ass:asymptotics}(a),(c), the leading $O(n_S^{-1})$ term is $(B_1 + B_0 - 2 B_{10})/n_S^2 = P_S \sigma_{\tau,\mathcal{S}}^2 / n_S^2$. Grouping the $O(n_S^{-2})$ terms using
+\[
+  \tilde{Z}_{ij}\tilde{Z}_{ik} = \frac{1 - p}{p}\tilde{Y}_{ij}(1)\tilde{Y}_{ik}(1) + \frac{p}{1 - p}\tilde{Y}_{ij}(0)\tilde{Y}_{ik}(0) + \tilde{Y}_{ij}(1)\tilde{Y}_{ik}(0) + \tilde{Y}_{ij}(0)\tilde{Y}_{ik}(1)
+\]
+produces \eqref{eq:C1_remainder} identically.
+
+\emph{Part (c).} Under Assumption~\ref{ass:balanced}, $P_S / n_S^2 = (J - 1)/(NJ)$, and by Lemma~\ref{lem:prelim}(b), $\sigma_{\tau,\mathcal{S}}^2 = V_{\bar{\tau},\mathcal{S}} - J^{-1}\bar{s}_{\tau,\mathcal{S}}^2$. Under SRSWOR (Assumption~\ref{ass:sampling}), $\E_{\mathbf{R}}[\bar{s}_{\tau,\mathcal{S}}^2] = \bar{s}_\tau^2$ and $\E_{\mathbf{R}}[V_{\bar{\tau},\mathcal{S}}] = \frac{N - 1}{N}\frac{M}{M - 1}V_{\bar{\tau}} = V_{\bar{\tau}} + O(N^{-1})$, so $\E_{\mathbf{R}}[\sigma_{\tau,\mathcal{S}}^2] = \sigma_\tau^2 + O(N^{-1})$, giving \eqref{eq:C1_uncond}. Under constant treatment effects ($\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) = \tilde{Y}_{ij}$), $\tilde{Z}_{ij} = \tilde{Y}_{ij}/\sqrt{p(1 - p)}$, $W_0 = (J - 1)S_0$, $P_S / n_S = J - 1$, and $B_0 = (J - 1)\rho_{\varepsilon,\mathcal{S}} S_0$; substituting into \eqref{eq:C1_remainder} yields $\frac{1}{n_S^3 p(1 - p)}[(-3 + 2)B_0 - 2(J - 1)S_0 + (J - 1)S_0] = -\frac{(J - 1)(1 + \rho_{\varepsilon,\mathcal{S}})S_0}{n_S^3 p(1 - p)}$, which equals \eqref{eq:C1_const_bias} up to $O(N^{-3})$.
+\end{proof}
+
+\begin{remark}[Unequal $J_i$ Under Unconditional Sampling]\label{rem:unequal_J}
+When $J_i$ varies across respondents (dropping Assumption~\ref{ass:balanced}), \eqref{eq:C1_exact_m} and \eqref{eq:C1_asymp} hold verbatim conditional on $\mathcal{S}$. Unconditionally over SRSWOR sampling $\mathbf{R}$, $n_S = \sum_{i \in \mathcal{S}} J_i$ and $P_S = \sum_{i \in \mathcal{S}} J_i(J_i - 1)$ are random, so $\tau_{\mathrm{SATE}}$ and $\frac{P_S}{n_S^2}\sigma_{\tau,\mathcal{S}}^2$ are ratios of sample sums with $O(N^{-1})$ ratio bias relative to $\tau_{\mathrm{PATE}}$ and $\frac{P_M}{n_M^2}\frac{M}{N}\sigma_\tau^2$; both remain consistent as $N \to \infty$ under Assumption~\ref{ass:asymptotics}(a),(c).
+\end{remark}
+
+\subsection{Claim C2: Variance by Target Population Share $q$ and Reconciliation with Abadie et al.\ (2022)}\label{subsec:C2}
+
+\begin{proposition}[Claim C2 --- Exact Finite-Population Variance of $\hat{\tau}$ and Conservativeness of $\hat{V}(q)$]\label{prop:C2}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:balanced}.
+\begin{enumerate}
+  \item[(a)] \emph{Exact finite-population unbiasedness and variance.} For any $q = N/M \in (0, 1]$, $\E[\hat{\tau} \mid \mathcal{S}, \mathcal{E}_1] = \tau_{\mathrm{SATE}}$ and $\E[\hat{\tau} \mid \mathcal{E}_1] = \tau_{\mathrm{PATE}}$ (and identically conditional on $\mathcal{E}_2$). Its exact design-based variance is
+  \begin{equation}\label{eq:exact_var_tau}
+    \Var(\hat{\tau} \mid \mathcal{E}_1)
+    = \E\!\left[\frac{1}{N_1}\;\middle|\;\mathcal{E}_1\right]\E_{\mathbf{R}}\big[S^2_{\mathcal{S}}(1)\big]
+      + \E\!\left[\frac{1}{NJ - N_1}\;\middle|\;\mathcal{E}_1\right]\E_{\mathbf{R}}\big[S^2_{\mathcal{S}}(0)\big]
+      - \frac{1}{NJ}\E_{\mathbf{R}}\big[S^2_{\mathcal{S}}(\tau)\big]
+      + \frac{1 - q}{N}\,S^2_{\bar{\tau}},
+  \end{equation}
+  where $S^2_{\mathcal{S}}(\tau) = \frac{1}{NJ - 1}\sum_{i \in \mathcal{S}}\sum_{j=1}^J (\tau_{ij} - \tau_{\mathrm{SATE}})^2$. The same identity holds conditional on $\mathcal{E}_2$ with $\mathcal{E}_2$ replacing $\mathcal{E}_1$.
+
+  \item[(b)] \emph{Normalized large-$N$ variance and SATE/PATE limits.} Under Assumption~\ref{ass:asymptotics}, letting $\sigma_d^2 = \lim_{m \to \infty} S^2_{\mathcal{U}_m}(d)$ and denoting by $(V_{\mathrm{total}}, V_{\bar{\tau}}, \bar{s}_\tau^2, \sigma_\tau^2)$ the limiting population effect moments,
+  \begin{equation}\label{eq:v_q_limit}
+    v(q_\infty) := \lim_{m \to \infty} N_m J\,\Var(\hat{\tau} \mid \mathcal{E}_2)
+    = \underbrace{\left(\frac{\sigma_1^2}{p} + \frac{\sigma_0^2}{1 - p}\right)}_{v_{\mathrm{HC2}}}
+      + \big((1 - q_\infty)(J - 1) - q_\infty\big)\,\sigma_\tau^2
+      - q_\infty\,\bar{s}_\tau^2.
+  \end{equation}
+  In particular:
+  \begin{itemize}
+    \item \emph{SATE limit ($q_\infty = 1$):} $v(1) = v_{\mathrm{HC2}} - V_{\mathrm{total}} = v_{\mathrm{HC2}} - \sigma_\tau^2 - \bar{s}_\tau^2$.
+    \item \emph{PATE limit ($q_\infty = 0$):} $v(0) = v_{\mathrm{HC2}} + (J - 1)\sigma_\tau^2 = v_{\mathrm{CR0}}$, where $v_{\mathrm{CR0}} = \plim (N_m J\,\hat{V}_{\mathrm{CR0}})$.
+  \end{itemize}
+  Furthermore, $v(q_\infty)$ is the exact convex combination
+  \begin{equation}\label{eq:convex_comb}
+    v(q_\infty) = q_\infty\,v(1) + (1 - q_\infty)\,v_{\mathrm{CR0}}.
+  \end{equation}
+
+  \item[(c)] \emph{Asymptotic conservativeness of $\hat{V}(q)$.} Under Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics}, $\hat{V}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q) C$ satisfies
+  \begin{equation}\label{eq:C2_bias}
+    N_m J\,\hat{V}(q_m) - v(q_\infty) \xrightarrow{p} q_\infty\,V_{\mathrm{total}} = q_\infty(\sigma_\tau^2 + \bar{s}_\tau^2) \ge 0.
+  \end{equation}
+  Hence $\hat{V}(q)$ is asymptotically conservative for every $q_\infty \in [0, 1]$ and arbitrary finite-population potential outcomes (including $\sigma_\tau^2 < 0$), asymptotically exact at the PATE limit ($q_\infty = 0$) or under constant treatment effects ($V_{\mathrm{total}} = 0$), and coincides with the Neyman variance estimator $\hat{V}_{\mathrm{HC2}}$ at the SATE endpoint ($q = 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (a).} By the law of total expectation and law of total variance,
+\[
+  \Var(\hat{\tau} \mid \mathcal{E}_1) = \E_{\mathbf{R}}\big[\Var_{\mathbf{D}}(\hat{\tau} \mid \mathcal{S}, \mathcal{E}_1)\big] + \Var_{\mathbf{R}}\big(\E_{\mathbf{D}}[\hat{\tau} \mid \mathcal{S}, \mathcal{E}_1]\big).
+\]
+Conditional on $\mathcal{S}$ and $N_1 = m \in \{1, \dots, NJ - 1\}$, $\mathbf{D}_{\mathcal{S}}$ is a completely randomized assignment of $m$ treated and $NJ - m$ control units among the $NJ$ respondent-round observations in $\mathcal{S}$. By Neyman's (1923) exact finite-population identity, $\E_{\mathbf{D}}[\hat{\tau} \mid \mathcal{S}, N_1 = m] = \tau_{\mathrm{SATE}}$ (independent of $m$) and
+\[
+  \Var_{\mathbf{D}}(\hat{\tau} \mid \mathcal{S}, N_1 = m) = \frac{S^2_{\mathcal{S}}(1)}{m} + \frac{S^2_{\mathcal{S}}(0)}{NJ - m} - \frac{S^2_{\mathcal{S}}(\tau)}{NJ}.
+\]
+Averaging over $N_1 \mid \mathcal{E}_1$ (whose distribution depends only on $NJ$ and $p$, not on $\mathcal{S}$ under Assumption~\ref{ass:balanced}) yields the first three terms of \eqref{eq:exact_var_tau}, and the identical argument applies conditional on $\mathcal{E}_2$. Because $\E_{\mathbf{D}}[\hat{\tau} \mid \mathcal{S}, \mathcal{E}_1] = \tau_{\mathrm{SATE}} = \frac{1}{N}\sum_{i \in \mathcal{S}} \bar{\tau}_i$ and $\mathcal{S}$ is an SRSWOR sample of size $N$ from $M$ respondents (Assumption~\ref{ass:sampling}), $\E_{\mathbf{R}}[\tau_{\mathrm{SATE}}] = \tau_{\mathrm{PATE}}$ and $\Var_{\mathbf{R}}(\tau_{\mathrm{SATE}}) = \frac{1 - N/M}{N} S^2_{\bar{\tau}} = \frac{1 - q}{N} S^2_{\bar{\tau}}$, completing \eqref{eq:exact_var_tau}.
+
+\emph{Part (b).} Under Assumption~\ref{ass:asymptotics}, $N_1 / (N_m J) \xrightarrow{p} p$, and by exponential concentration of the Binomial distribution, $N_m J\,\E[N_1^{-1} \mid \mathcal{E}_2] \to p^{-1}$ and $N_m J\,\E[(N_m J - N_1)^{-1} \mid \mathcal{E}_2] \to (1 - p)^{-1}$. Furthermore, $\E_{\mathbf{R}}[S^2_{\mathcal{S}}(d)] \to \sigma_d^2$ and $\E_{\mathbf{R}}[S^2_{\mathcal{S}}(\tau)] \to V_{\mathrm{total}}$. Multiplying \eqref{eq:exact_var_tau} by $N_m J$ and taking limits gives
+\[
+  v(q_\infty) = \frac{\sigma_1^2}{p} + \frac{\sigma_0^2}{1 - p} - V_{\mathrm{total}} + (1 - q_\infty) J\,V_{\bar{\tau}}.
+\]
+Substituting $V_{\bar{\tau}} = \sigma_\tau^2 + J^{-1}\bar{s}_\tau^2$ and $V_{\mathrm{total}} = \sigma_\tau^2 + \bar{s}_\tau^2$ from Lemma~\ref{lem:prelim}(b),
+\begin{align*}
+  (1 - q_\infty) J V_{\bar{\tau}} - V_{\mathrm{total}}
+  &= (1 - q_\infty) J \sigma_\tau^2 + (1 - q_\infty)\bar{s}_\tau^2 - \sigma_\tau^2 - \bar{s}_\tau^2 \\
+  &= \big((1 - q_\infty)(J - 1) - q_\infty\big)\sigma_\tau^2 - q_\infty \bar{s}_\tau^2,
+\end{align*}
+which proves \eqref{eq:v_q_limit}. Since $v_{\mathrm{CR0}} = v_{\mathrm{HC2}} + (J - 1)\sigma_\tau^2$ (as $N_m J\,\hat{V}_{\mathrm{HC0}} \xrightarrow{p} v_{\mathrm{HC2}}$ and $N_m J\,C \xrightarrow{p} (J - 1)\sigma_\tau^2$ by Proposition~\ref{prop:C1} and the LLN in Proposition~\ref{prop:C4}(a)), setting $q_\infty = 0$ and $q_\infty = 1$ immediately yields \eqref{eq:convex_comb}.
+
+\emph{Part (c).} Because $s_d^2 \xrightarrow{p} \sigma_d^2$ and $N_1 / (N_m J) \xrightarrow{p} p$, we have $N_m J\,\hat{V}_{\mathrm{HC2}} \xrightarrow{p} v_{\mathrm{HC2}}$, while $N_m J\,C \xrightarrow{p} (J - 1)\sigma_\tau^2$. Therefore
+\[
+  N_m J\,\hat{V}(q_m) \xrightarrow{p} v_{\mathrm{HC2}} + (1 - q_\infty)(J - 1)\sigma_\tau^2.
+\]
+Subtracting \eqref{eq:v_q_limit} yields $q_\infty\sigma_\tau^2 + q_\infty\bar{s}_\tau^2 = q_\infty V_{\mathrm{total}} \ge 0$.
+\end{proof}
+
+\subsubsection*{Term-by-Term Reconciliation with Abadie, Athey, Imbens, and Wooldridge (2022)}
+
+We reconcile Proposition~\ref{prop:C2} directly against the published equations of Abadie, Athey, Imbens, and Wooldridge (2022, \emph{Quarterly Journal of Economics} 138(1):1--35), verified directly from \texttt{readings/qjac038.pdf} (pp.~9--21) and cross-checked against \texttt{lit/statements.md} (Section~1).
+
+In Abadie et al.'s two-stage sampling and two-stage assignment framework (Sections~II.A--II.C, pp.~9--11), the $k$-th population contains $n_k$ units partitioned into $m_k$ clusters of sizes $n_{k,m}$. Clusters are sampled with probability $q_k \in (0, 1]$, and units within sampled clusters are sampled with probability $p_k \in (0, 1]$; cluster-specific assignment probabilities $A_{k,m}$ have mean $\mu_k$ and variance $\sigma_k^2$. Our repeated-measures survey experiment maps onto Abadie et al.\ via the exact specialization:
+\[
+  m_k \leftrightarrow M, \quad
+  n_{k,m} \leftrightarrow J_i\ (= J), \quad
+  n_k \leftrightarrow n_M\ (= MJ), \quad
+  q_k \leftrightarrow q, \quad
+  p_k \equiv 1, \quad
+  \mu_k \leftrightarrow p, \quad
+  \sigma_k^2 \equiv 0,
+\]
+because every sampled respondent completes all $J$ of their rounds ($p_k = 1$, no within-cluster subsampling of rounds) and treatment is randomized independently at the round level with common probability $p$ ($\sigma_k^2 = 0$, no clustered assignment). Moreover, their potential-outcome residuals $u_{k,i}(1) = y_{k,i}(1) - (\alpha_k + \tau_k)$ and $u_{k,i}(0) = y_{k,i}(0) - \alpha_k$ satisfy $u_{k,i}(1) - u_{k,i}(0) = \tau_{ij} - \tau_{\mathrm{PATE}}$. Table~\ref{tab:aaiw_reconcile} presents the exact term-by-term correspondence with Abadie et al.\ (2022) Equations~(2)--(7), Section~IV.B, and Equation~(14).
+
+\begin{table}[htbp]
+\centering
+\caption{Term-by-term reconciliation of Proposition~\ref{prop:C2} with Abadie, Athey, Imbens, and Wooldridge (2022, \emph{QJE} 138(1):1--35), evaluated at $p_k = 1$, $\sigma_k^2 = 0$, $n_{k,m} = J$, $\mu_k = p$, $q_k = q$.}
+\label{tab:aaiw_reconcile}
+\small
+\begin{tabular}{@{}p{0.26\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Component & Abadie et al.\ (2022) expression (ref.) & Repeated-measures counterpart \\
+\midrule
+Normalized robust term (Term~1 of Eq.~2) &
+$\frac{1}{n_k}\sum_i \big(\frac{u_{k,i}^2(1)}{\mu_k} + \frac{u_{k,i}^2(0)}{1-\mu_k}\big) = v_k^{\mathrm{robust}}$ (pp.~12, 14) &
+$v_{\mathrm{HC2}} = \frac{\sigma_1^2}{p} + \frac{\sigma_0^2}{1 - p}$ \\[6pt]
+Neyman finite-sample term (Term~2 of Eq.~2) &
+$-p_k \frac{1}{n_k}\sum_i (u_{k,i}(1) - u_{k,i}(0))^2$ (p.~12) &
+$-V_{\mathrm{total}} = -(\sigma_\tau^2 + \bar{s}_\tau^2)$ \\[6pt]
+Clustered-assignment terms (Terms~3 \& 5 of Eq.~2) &
+$-p_k\sigma_k^2(\cdots) + p_k\sigma_k^2(\cdots)$ (p.~12; Eq.~6, p.~16) &
+Identically $0$ (since $\sigma_k^2 = 0$ under round-level randomization) \\[6pt]
+Clustered-sampling term (Term~4 of Eq.~2) &
+$p_k(1 - q_k)\frac{1}{n_k}\sum_m n_{k,m}^2 (\tau_{k,m} - \tau_k)^2$ (pp.~12--13) &
+$(1 - q) J\,V_{\bar{\tau}} = (1 - q)(J\sigma_\tau^2 + \bar{s}_\tau^2)$ \\[6pt]
+Cluster variance limit ($v_k^{\mathrm{cluster}}$) &
+$v_k^{\mathrm{robust}} - p_k V_{\mathrm{total}} + p_k J V_{\bar{\tau}}$ (p.~15) &
+$v_{\mathrm{CR0}} = v_{\mathrm{HC2}} + (J - 1)\sigma_\tau^2$ \\[6pt]
+Cluster-minus-robust gap &
+$v_k^{\mathrm{cluster}} - v_k^{\mathrm{robust}}$ (Eq.~5 at $q_k = 0$, p.~15) &
+$(J - 1)\sigma_\tau^2 = \plim(NJ \cdot C)$ \\[6pt]
+Cluster conservativeness &
+$v_k^{\mathrm{cluster}} - v_k(q_k) = q_k J V_{\bar{\tau}}$ (Eq.~7, p.~16) &
+$q(J\sigma_\tau^2 + \bar{s}_\tau^2)$ \\[6pt]
+Convex combination &
+$v_k(q_k) = q_k v_k(1) + (1 - q_k) v_k^{\mathrm{cluster}}$ (Sec.~IV.B, p.~20; Eq.~14, p.~21) &
+$v(q) = q v(1) + (1 - q) v_{\mathrm{CR0}}$ \eqref{eq:convex_comb} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, while Abadie et al.\ (2022, Section~IV.A--IV.B, Eqs.~13--14, pp.~17--21) estimate $v_k(1)$ using a sample-splitting Causal Cluster Variance (CCV) estimator that requires estimating cluster-specific treatment effects $\hat{\tau}_{k,m}^*$ within each cluster, they explicitly caution (p.~17) both against directly estimating the bias term in Eq.~(7) to subtract from $\hat{V}^{\mathrm{cluster}}$ and that CCV requires ``a substantial number of both treated and control observations per cluster.'' In repeated-measures survey experiments with small $J$ (e.g., $J \in \{2, \dots, 10\}$), within-respondent sample splitting fails outright (at $J = 2$ or $3$, half-splits cannot form treated and control arms within respondents). Our C2 estimator $\hat{V}(q)$ replaces $v_k(1)$ by its Neyman bound $\hat{V}_{\mathrm{HC2}}$, and our C3 estimator $\hat{V}_{\mathrm{sharp}}(q)$ tightens the $q v(1)$ component via the cross-round gap $C$ without ever estimating any individual respondent's effect $\tau_i$, remaining valid down to $J = 2$.
+
+\subsection{Claim C3: Sharper Bound $\hat{V}_{\mathrm{sharp}}(q)$, Tightness, and Truncation Analysis}\label{subsec:C3}
+
+\begin{proposition}[Claim C3 --- Non-Negativity, Conservativeness, Tightness, Truncation, and Unequal-$J_i$ Sharpening]\label{prop:C3}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:balanced} for Parts~(a)--(c); for Part~(d), drop Assumption~\ref{ass:balanced} and allow arbitrary deterministic round counts $1 \le J_i \le \bar{J}$ with $\bar{P}_\infty = \lim_{m \to \infty} M_m^{-1}\sum_{i=1}^{M_m} J_i(J_i - 1) > 0$.
+\begin{enumerate}
+  \item[(a)] \emph{Deterministic finite-sample bounds and non-negativity.} On every realization in $\mathcal{E}_1$, the gap statistic $C$ satisfies
+  \begin{equation}\label{eq:C_CS_bounds}
+    -\hat{V}_{\mathrm{HC0}} \;\le\; C \;\le\; (J - 1)\,\hat{V}_{\mathrm{HC0}}.
+  \end{equation}
+  Consequently, on every realization in $\mathcal{E}_2$ and for every $q \in [0, 1]$, both $\hat{V}(q)$ and $\hat{V}_{\mathrm{sharp}}(q)$ are deterministically non-negative (and strictly positive whenever $\hat{V}_{\mathrm{HC0}} > 0$):
+  \begin{equation}\label{eq:nonneg}
+    \hat{V}_{\mathrm{sharp}}(q) \;\ge\; \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \;\ge\; 0,
+    \qquad
+    \hat{V}(q) \;\ge\; \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \;\ge\; 0.
+  \end{equation}
+  Moreover, $\hat{V}_{\mathrm{sharp}}(q) \le \hat{V}(q)$ holds everywhere, with strict inequality whenever $q > 0$ and $C > 0$; at $q = 1$, $\hat{V}_{\mathrm{sharp}}(1) \le \hat{V}_{\mathrm{HC2}}$.
+
+  \item[(b)] \emph{Asymptotic conservativeness and tightness.} Under Assumption~\ref{ass:asymptotics},
+  \begin{equation}\label{eq:C3_bias}
+    N_m J\,\hat{V}_{\mathrm{sharp}}(q_m) - v(q_\infty)
+    \xrightarrow{p}
+    \begin{cases}
+      q_\infty\,\bar{s}_\tau^2 \ge 0, & \text{if } \sigma_\tau^2 \ge 0, \\
+      q_\infty\,V_{\mathrm{total}} = q_\infty(\sigma_\tau^2 + \bar{s}_\tau^2) \ge 0, & \text{if } \sigma_\tau^2 < 0.
+    \end{cases}
+  \end{equation}
+  Thus $\hat{V}_{\mathrm{sharp}}(q)$ is asymptotically conservative for all $q_\infty \in [0, 1]$ and all finite-population potential outcomes. The bound is asymptotically tight ($N_m J\,\hat{V}_{\mathrm{sharp}}(q_m) - v(q_\infty) \xrightarrow{p} 0$) if and only if either $q_\infty = 0$ (PATE limit) or $\bar{s}_\tau^2 = 0$ (constant within-respondent treatment effects, $\tau_{ij} = \bar{\tau}_i$ for all $j$, with arbitrary between-respondent heterogeneity $V_{\bar{\tau}} \ge 0$). At $q = 1$ (SATE), $\hat{V}_{\mathrm{sharp}}(1)$ strictly improves upon Neyman's $\hat{V}_{\mathrm{HC2}}$ whenever $\sigma_\tau^2 > 0$, removing the entire cross-round covariance component $\sigma_\tau^2$ from Neyman's upward bias $V_{\mathrm{total}} = \sigma_\tau^2 + \bar{s}_\tau^2$.
+
+  \item[(c)] \emph{Behavior when $C < 0$ and finite-sample truncation bias.} When $C < 0$, $\max(C, 0) = 0$ disables the $-\frac{q}{J - 1}$ sharpening term so that $\hat{V}_{\mathrm{sharp}}(q) = \hat{V}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q) C$. At the boundary $\sigma_\tau^2 = 0$ (in particular, under constant effects $\tau_{ij} \equiv \tau$), $C = O_p(N^{-3/2})$ with $\sqrt{N}\cdot NJ\,C \xrightarrow{d} \mathcal{N}(0, \omega_0^2)$, where
+  \[
+    \omega_0^2 = \lim_{m \to \infty} \frac{2}{M_m J^2 p^2(1 - p)^2}\sum_{i=1}^{M_m}\sum_{j \neq k}
+    \Big[(1 - p)\tilde{Y}_{ij}(1)^2 + p\tilde{Y}_{ij}(0)^2\Big]\Big[(1 - p)\tilde{Y}_{ik}(1)^2 + p\tilde{Y}_{ik}(0)^2\Big].
+  \]
+  Hence truncating via $\max(C, 0)$ induces a negative finite-sample bias of exact order $O(N^{-3/2})$:
+  \begin{equation}\label{eq:trunc_bias}
+    \E\!\left[-\frac{q}{J - 1}\max(C, 0)\;\middle|\;\mathcal{E}_2\right]
+    = -\frac{q\,\omega_0}{(J - 1)\sqrt{2\pi}\,N^{3/2} J} + O(N^{-2})
+    = o(N^{-1}),
+  \end{equation}
+  whose relative size compared to $\Var(\hat{\tau})$ under homoskedastic constant effects ($\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) = \tilde{Y}_{ij}$ with variance $\sigma_Y^2$) is
+  \[
+    -\frac{q\sqrt{\eta_4}}{\sqrt{\pi J(J - 1) N}},
+    \qquad
+    \text{where } \eta_4 := \frac{1}{\sigma_Y^4}\lim_{m \to \infty}\frac{1}{M_m J(J - 1)}\sum_{i=1}^{M_m}\sum_{j \neq k} \tilde{Y}_{ij}^2 \tilde{Y}_{ik}^2
+  \]
+  ($\eta_4 = 1$ under cross-round fourth-moment independence; $\eta_4 = 1 + 2\rho_\varepsilon^2$ under equicorrelated Gaussian baseline errors with correlation $\rho_\varepsilon$, giving relative bias $-\frac{q\sqrt{1 + 2\rho_\varepsilon^2}}{\sqrt{\pi J(J - 1) N}}$). By contrast, the untruncated linear combination
+  \[
+    \hat{V}_{\mathrm{lin}}(q) = \hat{V}_{\mathrm{HC2}} + \left(1 - q - \frac{q}{J - 1}\right)C = \hat{V}_{\mathrm{HC2}} + \frac{J - 1 - qJ}{J - 1}\,C
+  \]
+  eliminates the $O(N^{-3/2})$ truncation bias at $\sigma_\tau^2 = 0$, satisfies $\hat{V}_{\mathrm{lin}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$ everywhere, and obeys $N_m J\,\hat{V}_{\mathrm{lin}}(q_m) - v(q_\infty) \xrightarrow{p} q_\infty \bar{s}_\tau^2 \ge 0$ for \emph{all} $\sigma_\tau^2 \in \mathbb{R}$ (including $\sigma_\tau^2 < 0$), at the cost of allowing $\hat{V}_{\mathrm{lin}}(1) > \hat{V}_{\mathrm{HC2}}$ on draws with $C < 0$.
+
+  \item[(d)] \emph{Unequal round counts $J_i \ge 1$ and respondent-scaled sharpening.} Write $C_i = S_{DD}^{-2} c_i = \sum_{j \neq k} w_{ij} w_{ik}$ (with $C_i = 0$ for $J_i = 1$) and define the respondent-scaled sharpening statistic
+  \begin{equation}\label{eq:C_sharp_un}
+    C_{\mathrm{sharp}} := \sum_{i \in \mathcal{S}:\, J_i \ge 2} \frac{C_i}{J_i - 1}
+    = \frac{1}{S_{DD}^2}\sum_{i \in \mathcal{S}:\, J_i \ge 2} \frac{c_i}{J_i - 1},
+  \end{equation}
+  together with the unequal-$J_i$ sharper and linear variance estimators
+  \begin{equation}\label{eq:V_sharp_un}
+    \hat{V}_{\mathrm{sharp}}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C - q\max(C_{\mathrm{sharp}}, 0),
+    \qquad
+    \hat{V}_{\mathrm{lin}}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C - q\,C_{\mathrm{sharp}},
+  \end{equation}
+  both of which reduce identically to Parts~(a)--(c) when $J_i \equiv J \ge 2$. Then:
+  \begin{enumerate}
+    \item[(i)] \emph{Deterministic non-negativity without flooring:} On every realization in $\mathcal{E}_2$ and every $q \in [0, 1]$, both $\hat{V}_{\mathrm{sharp}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$ and $\hat{V}_{\mathrm{lin}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$ hold deterministically (even on draws where $C < 0$ and $C_{\mathrm{sharp}} > 0$ simultaneously).
+    \item[(ii)] \emph{Asymptotic conservativeness and tightness:} Under Assumption~\ref{ass:asymptotics} adapted to bounded unequal $J_i$, $n_S C_{\mathrm{sharp}} \xrightarrow{p} \sigma_{\tau, \mathrm{obs}}^2 := \lim_{m \to \infty}\frac{1}{n_{M_m}}\sum_{i:\, J_i \ge 2} J_i\sigma_{\tau, i}^2$, where $\sigma_{\tau, i}^2 = \frac{1}{J_i(J_i - 1)}\sum_{j \neq k} \tilde{\tau}_{ij}\tilde{\tau}_{ik}$. Writing $v_{\mathrm{un}}(q_\infty) = \lim_{m \to \infty} n_{S_m}\Var(\hat{\tau} \mid q_m)$,
+    \begin{align*}
+      n_S \hat{V}_{\mathrm{lin}}(q_m) - v_{\mathrm{un}}(q_\infty)
+      &\xrightarrow{p} q_\infty\lim_{m \to \infty}\frac{1}{n_{M_m}}\!\left(\sum_{i:\, J_i \ge 2} J_i s_{\tau, i}^2 + \sum_{i:\, J_i = 1} \tilde{\tau}_{i1}^2\right) \;\ge\; 0, \\
+      n_S \hat{V}_{\mathrm{sharp}}(q_m) - v_{\mathrm{un}}(q_\infty)
+      &\xrightarrow{p} q_\infty\big(\sigma_{\tau, \mathrm{obs}}^2 - \max(\sigma_{\tau, \mathrm{obs}}^2, 0)\big)
+        + q_\infty\lim_{m \to \infty}\frac{1}{n_{M_m}}\!\left(\sum_{i:\, J_i \ge 2} J_i s_{\tau, i}^2 + \sum_{i:\, J_i = 1} \tilde{\tau}_{i1}^2\right) \;\ge\; 0,
+    \end{align*}
+    so both $\hat{V}_{\mathrm{sharp}}(q)$ and $\hat{V}_{\mathrm{lin}}(q)$ are asymptotically conservative for all distributions of $(J_i, \tau_{ij})$, and tight whenever $q_\infty = 0$ or ($s_{\tau, i}^2 \equiv 0$ with $J_i \ge 2$ for all $i$). By contrast, subtracting the naive global-ratio term $\frac{q n_S}{P_S}\max(C, 0)$ over-weights large-$J_i$ respondents by $(J_i - 1)/(P_M / n_M)$ and is strictly anti-conservative whenever $J_i$ correlates positively with $\sigma_{\tau, i}^2$ and within-respondent noise $s_{\tau, i}^2$ is small.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (a).} For each respondent $i \in \mathcal{S}$, by Cauchy--Schwarz,
+\[
+  0 \;\le\; \Big(\sum_{j=1}^J w_{ij}\Big)^2 \;\le\; J \sum_{j=1}^J w_{ij}^2.
+\]
+Subtracting $\sum_{j=1}^J w_{ij}^2$ from all three sides and summing over $i \in \mathcal{S}$ gives $-\hat{V}_{\mathrm{HC0}} \le C \le (J - 1)\hat{V}_{\mathrm{HC0}}$, proving \eqref{eq:C_CS_bounds}. Now consider $\hat{V}_{\mathrm{sharp}}(q)$ on $\mathcal{E}_2$:
+\begin{itemize}
+  \item If $C \ge 0$: since $q \in [0, 1]$, we have $1 - q - \frac{q}{J - 1} = 1 - \frac{qJ}{J - 1} \ge -\frac{1}{J - 1}$, so $\hat{V}_{\mathrm{sharp}}(q) \ge \hat{V}_{\mathrm{HC2}} - \frac{1}{J - 1}C \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}}$.
+  \item If $C < 0$: $\hat{V}_{\mathrm{sharp}}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C \ge \hat{V}_{\mathrm{HC2}} + C \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}}$.
+\end{itemize}
+Because $h_{ij} = D_{ij}/N_1 + (1 - D_{ij})/N_0 \in (0, 1)$ on $\mathcal{E}_2$, $(1 - h_{ij})^{-1} > 1$, so $\hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} = \sum_{i,j} \frac{h_{ij}}{1 - h_{ij}} w_{ij}^2 \ge 0$ (strictly positive whenever $\hat{V}_{\mathrm{HC0}} > 0$). The same lower bound holds for $\hat{V}(q) \ge \hat{V}_{\mathrm{sharp}}(q)$ and for $\hat{V}_{\mathrm{lin}}(q)$ (since $\frac{J-1-qJ}{J-1} \in [-\frac{1}{J-1}, 1]$ for $q \in [0, 1]$).
+
+\emph{Part (b).} By Proposition~\ref{prop:C4}(a) below, $N_m J\,C \xrightarrow{p} (J - 1)\sigma_\tau^2$. By the continuous mapping theorem, $N_m J\,\max(C, 0) \xrightarrow{p} (J - 1)\max(\sigma_\tau^2, 0)$. Hence
+\[
+  N_m J\,\hat{V}_{\mathrm{sharp}}(q_m) \xrightarrow{p} v_{\mathrm{HC2}} + (1 - q_\infty)(J - 1)\sigma_\tau^2 - q_\infty\max(\sigma_\tau^2, 0).
+\]
+Subtracting $v(q_\infty) = v_{\mathrm{HC2}} + ((1 - q_\infty)(J - 1) - q_\infty)\sigma_\tau^2 - q_\infty \bar{s}_\tau^2$ from \eqref{eq:v_q_limit} gives
+\[
+  q_\infty\big(\sigma_\tau^2 - \max(\sigma_\tau^2, 0)\big) + q_\infty \bar{s}_\tau^2
+  = \begin{cases}
+      q_\infty \bar{s}_\tau^2, & \sigma_\tau^2 \ge 0, \\
+      q_\infty(\sigma_\tau^2 + \bar{s}_\tau^2) = q_\infty V_{\mathrm{total}}, & \sigma_\tau^2 < 0.
+    \end{cases}
+\]
+Because $V_{\mathrm{total}} = \sigma_\tau^2 + \bar{s}_\tau^2 \ge 0$ (and if $\sigma_\tau^2 < 0$, necessarily $\bar{s}_\tau^2 > |\sigma_\tau^2| > 0$, while $V_{\mathrm{total}} > 0$ since $\tau_{ij}$ cannot be constant), the limit is zero if and only if $q_\infty = 0$ or $\bar{s}_\tau^2 = 0$ (which implies $\sigma_\tau^2 = V_{\bar{\tau}} \ge 0$).
+
+\emph{Part (c).} When $\sigma_\tau^2 = 0$ under constant effects, Proposition~\ref{prop:C4}(c) establishes $\sqrt{N_m}(N_m J\,C) \xrightarrow{d} \mathcal{N}(0, \omega_0^2)$ with uniform integrability guaranteed by Assumption~\ref{ass:asymptotics}(c). Because $\E[\max(Z, 0)] = \sigma/\sqrt{2\pi}$ for $Z \sim \mathcal{N}(0, \sigma^2)$, multiplying by $-\frac{q}{(J - 1)N^{3/2}J}$ gives \eqref{eq:trunc_bias}. Under homoskedastic constant effects ($\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) = \tilde{Y}_{ij}$ with variance $\sigma_Y^2$), $\omega_0^2 = \frac{2(J - 1)\eta_4}{J p^2(1 - p)^2}\sigma_Y^4$ and $v(q) = \frac{\sigma_Y^2}{p(1 - p)}$, so the relative bias is $-\frac{q\sqrt{2(J - 1)\eta_4}}{(J - 1)\sqrt{2\pi J N}} = -\frac{q\sqrt{\eta_4}}{\sqrt{\pi J(J - 1)N}}$ (equaling $-\frac{q\sqrt{1 + 2\rho_\varepsilon^2}}{\sqrt{\pi J(J - 1)N}}$ under equicorrelated Gaussian baseline errors). Finally, for $\hat{V}_{\mathrm{lin}}(q)$, $N_m J\,\hat{V}_{\mathrm{lin}}(q_m) - v(q_\infty) \xrightarrow{p} q_\infty \bar{s}_\tau^2 \ge 0$ holds uniformly over all $\sigma_\tau^2 \in \mathbb{R}$.
+
+\emph{Part (d).} For~(i), apply Cauchy--Schwarz respondent-by-respondent to obtain $-\sum_{j=1}^{J_i} w_{ij}^2 \le C_i \le (J_i - 1)\sum_{j=1}^{J_i} w_{ij}^2$ for every $i \in \mathcal{S}$ (trivially $C_i = 0$ for $J_i = 1$). Write $\hat{V}_{\mathrm{lin}}(q) = \hat{V}_{\mathrm{HC2}} + \sum_{i:\, J_i \ge 2} \alpha_i(q) C_i$, where $\alpha_i(q) = 1 - q - \frac{q}{J_i - 1}$. For every $q \in [0, 1]$ and $J_i \ge 2$, $\alpha_i(q) \in \big[-\frac{1}{J_i - 1},\, 1\big]$. If $C_i \ge 0$, then $\alpha_i(q) C_i \ge -\frac{1}{J_i - 1} C_i \ge -\sum_{j=1}^{J_i} w_{ij}^2$; if $C_i < 0$, then $\alpha_i(q) C_i \ge 1 \cdot C_i \ge -\sum_{j=1}^{J_i} w_{ij}^2$. Summing over $i \in \mathcal{S}$ (and adding $0 \ge -w_{i1}^2$ for $J_i = 1$) yields $\hat{V}_{\mathrm{lin}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$ on $\mathcal{E}_2$. For $\hat{V}_{\mathrm{sharp}}(q)$, if $C_{\mathrm{sharp}} \ge 0$ then $\hat{V}_{\mathrm{sharp}}(q) = \hat{V}_{\mathrm{lin}}(q) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$, whereas if $C_{\mathrm{sharp}} < 0$ then $\hat{V}_{\mathrm{sharp}}(q) = \hat{V}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C \ge \hat{V}_{\mathrm{HC2}} + \sum_i \min(0, C_i) \ge \hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} \ge 0$, regardless of the sign of $C$.
+
+For~(ii), by Proposition~\ref{prop:C1}(a), $\E_{\mathbf{D}}[c_i^*] = J_i(J_i - 1) p^2(1 - p)^2 \sigma_{\tau, i}^2$ for $J_i \ge 2$ (and $0$ for $J_i = 1$). Because $n_S / S_{DD}^2 = n_S^{-1}(\bar{D}(1 - \bar{D}))^{-2} = (N\bar{J}_M)^{-1}p^{-2}(1 - p)^{-2}(1 + o_p(1))$, the WLLN gives
+\[
+  n_S C \xrightarrow{p} \lim_{m \to \infty}\frac{1}{n_{M_m}}\sum_{i:\, J_i \ge 2} J_i(J_i - 1)\sigma_{\tau, i}^2,
+  \qquad
+  n_S C_{\mathrm{sharp}} \xrightarrow{p} \lim_{m \to \infty}\frac{1}{n_{M_m}}\sum_{i:\, J_i \ge 2} J_i \sigma_{\tau, i}^2 =: \sigma_{\tau, \mathrm{obs}}^2.
+\]
+From Abadie et al.\ (2022, Eq.~2, p.~12) evaluated at $p_k = 1$, $\sigma_k^2 = 0$, $n_{k, m} = J_i$, the unequal-$J_i$ finite-population variance limit is $v_{\mathrm{un}}(q_\infty) = \lim_{m \to \infty}\big[v_{\mathrm{HC2}, m} + \frac{1 - q_\infty}{n_{M_m}}\sum_{i=1}^{M_m} J_i^2 \bar{\tilde{\tau}}_i^2 - \frac{1}{n_{M_m}}\sum_{i=1}^{M_m}\sum_{j=1}^{J_i}\tilde{\tau}_{ij}^2\big]$. For every respondent $i$ with $J_i \ge 2$, the respondent-level identities $J_i^2\bar{\tilde{\tau}}_i^2 = J_i(J_i - 1)\sigma_{\tau, i}^2 + \sum_{j=1}^{J_i}\tilde{\tau}_{ij}^2$ and $\sum_{j=1}^{J_i}\tilde{\tau}_{ij}^2 = J_i(\sigma_{\tau, i}^2 + s_{\tau, i}^2)$ give
+\[
+  (1 - q_\infty)J_i^2\bar{\tilde{\tau}}_i^2 - \sum_{j=1}^{J_i}\tilde{\tau}_{ij}^2
+  = (1 - q_\infty)J_i(J_i - 1)\sigma_{\tau, i}^2 - q_\infty J_i(\sigma_{\tau, i}^2 + s_{\tau, i}^2),
+\]
+while for $J_i = 1$, $(1 - q_\infty)\tilde{\tau}_{i1}^2 - \tilde{\tau}_{i1}^2 = -q_\infty \tilde{\tau}_{i1}^2$. Subtracting $v_{\mathrm{un}}(q_\infty)$ from the probability limits of $n_S \hat{V}_{\mathrm{lin}}(q_m)$ and $n_S \hat{V}_{\mathrm{sharp}}(q_m)$ yields the stated limits; non-negativity when $\sigma_{\tau, \mathrm{obs}}^2 < 0$ holds because $\sigma_{\tau, \mathrm{obs}}^2 + \lim n_{M_m}^{-1}\sum_{i:\, J_i \ge 2} J_i s_{\tau, i}^2 = \lim n_{M_m}^{-1}\sum_{i:\, J_i \ge 2}\sum_{j=1}^{J_i}\tilde{\tau}_{ij}^2 \ge 0$. Finally, subtracting $\frac{q n_S}{P_S}\max(C, 0)$ subtracts $q_\infty \frac{n_M}{P_M}\cdot\frac{1}{n_M}\sum_{i:\, J_i \ge 2} J_i(J_i - 1)\sigma_{\tau, i}^2$, which exceeds $\sigma_{\tau, \mathrm{obs}}^2$ whenever $\sum_{i:\, J_i \ge 2} J_i\big(\frac{J_i - 1}{P_M / n_M} - 1\big)\sigma_{\tau, i}^2 > 0$, producing strictly negative asymptotic bias when $s_{\tau, i}^2$ is small (e.g., $s_{\tau, i}^2 = 0$, $J_i \in \{2, 10\}$ with $\tau_i = \pm 3$ on $J_i = 10$ and $0$ on $J_i = 2$).
+\end{proof}
+
+\subsection{Claim C4: Large-Sample Distribution of $\hat{\sigma}_\tau^2$ and the Heterogeneity Test $T$}\label{subsec:C4}
+
+Let $\kappa_p = J(J - 1) p^2 (1 - p)^2$ and define the population score and cross-product quantities
+\[
+  u_{ij}^* = (D_{ij} - p)\big(D_{ij}(Y_{ij}(1) - \mu_1) + (1 - D_{ij})(Y_{ij}(0) - \mu_0)\big),
+  \qquad
+  c_i^* = \sum_{j=1}^J \sum_{k \neq j} u_{ij}^* u_{ik}^*.
+\]
+Define also the treated-share sensitivity parameter
+\begin{equation}\label{eq:Gamma_D}
+  \Gamma_D = -2 p(1 - p)\,\lim_{m \to \infty}\frac{1}{M_m}\sum_{i=1}^{M_m}\sum_{j=1}^J\sum_{k \neq j}
+  \Big[p\big(Y_{ij}(1) - \mu_1\big) + (1 - p)\big(Y_{ij}(0) - \mu_0\big)\Big]\big(\tau_{ik} - \tau_{\mathrm{PATE}}\big),
+\end{equation}
+the scalar coefficient $\gamma_D = \frac{\Gamma_D}{\kappa_p} - \frac{2(1 - 2p)}{p(1 - p)}\sigma_\tau^2$, and the respondent-level influence variable
+\begin{equation}\label{eq:psi_i}
+  \psi_i = \frac{c_i^*}{\kappa_p} + \gamma_D(\bar{D}_i - p),
+  \qquad
+  \text{where } \bar{D}_i = \frac{1}{J}\sum_{j=1}^J D_{ij}.
+\end{equation}
+Note that $\E_{\mathbf{D}}[\psi_i] = \frac{1}{J(J-1)}\sum_{j \neq k} (\tau_{ij} - \tau_{\mathrm{PATE}})(\tau_{ik} - \tau_{\mathrm{PATE}}) =: \sigma_{\tau, i}^2$, so $\frac{1}{M_m}\sum_{i=1}^{M_m}\E_{\mathbf{D}}[\psi_i] = \sigma_\tau^2$. Define the empirical plug-in counterparts:
+\begin{equation}\label{eq:psi_hat}
+  \hat{\kappa} = J(J - 1)\bar{D}^2(1 - \bar{D})^2,
+  \qquad
+  \hat{\Gamma}_D = -\frac{2}{N}\sum_{i \in \mathcal{S}}\!\left[\Big(\sum_{j=1}^J \hat{e}_{ij}\Big)\Big(\sum_{j=1}^J u_{ij}\Big) - \sum_{j=1}^J \hat{e}_{ij} u_{ij}\right],
+\end{equation}
+\[
+  \hat{\gamma}_D = \frac{\hat{\Gamma}_D}{\hat{\kappa}} - \frac{2(1 - 2\bar{D})}{\bar{D}(1 - \bar{D})}\,\hat{\sigma}_\tau^2,
+  \qquad
+  \hat{\psi}_i = \frac{c_i}{\hat{\kappa}} + \hat{\gamma}_D(\bar{D}_i - \bar{D}),
+  \qquad
+  s_\psi^2 = \frac{1}{N - 1}\sum_{i \in \mathcal{S}} (\hat{\psi}_i - \bar{\hat{\psi}})^2.
+\]
+Under homoskedastic constant effects ($\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) =: \tilde{Y}_{ij}$ with finite-population variance $\sigma_Y^2 > 0$), define the cross-round fourth-moment correlation factor
+\[
+  \eta_4 := \frac{1}{\sigma_Y^4}\lim_{m \to \infty}\frac{1}{M_m J(J - 1)}\sum_{i=1}^{M_m}\sum_{j=1}^J\sum_{k \neq j} \tilde{Y}_{ij}^2 \tilde{Y}_{ik}^2.
+\]
+Under cross-round fourth-moment independence, $\eta_4 = 1$; under equicorrelated Gaussian baseline errors with within-respondent correlation $\rho_\varepsilon \in [0, 1)$, Isserlis' theorem gives $\E[\tilde{Y}_{ij}^2 \tilde{Y}_{ik}^2] = \sigma_Y^4(1 + 2\rho_\varepsilon^2)$, so $\eta_4 = 1 + 2\rho_\varepsilon^2 \in [1, 3)$.
+
+\begin{proposition}[Claim C4 --- Consistency, Asymptotic Normality, Boundary Behavior, and Unequal-$J_i$ Influence Function]\label{prop:C4}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics} for Parts~(a)--(c); for Part~(d), drop Assumption~\ref{ass:balanced} and allow arbitrary deterministic round counts $1 \le J_i \le \bar{J}$ with $\bar{P}_M = M_m^{-1}\sum_{i=1}^{M_m} J_i(J_i - 1) \to \bar{P}_\infty > 0$ and $\bar{J}_M = M_m^{-1}\sum_{i=1}^{M_m} J_i \to \bar{J}_\infty \ge 1$.
+\begin{enumerate}
+  \item[(a)] \emph{Consistency.} $\hat{\sigma}_\tau^2 = \frac{N_m J}{J - 1} C \xrightarrow{p} \sigma_\tau^2$ as $m \to \infty$ (with $J$ fixed).
+
+  \item[(b)] \emph{Influence-function asymptotic normality of $\hat{\sigma}_\tau^2$.} As $m \to \infty$,
+  \begin{equation}\label{eq:C4_clt}
+    \sqrt{N_m}\,(\hat{\sigma}_\tau^2 - \sigma_\tau^2)
+    = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}} (\psi_i - \sigma_\tau^2) + o_p(1)
+    \xrightarrow{d} \mathcal{N}\!\big(0,\ \Omega_\sigma(q_\infty)\big),
+  \end{equation}
+  where
+  \begin{equation}\label{eq:Omega_sigma}
+    \Omega_\sigma(q_\infty)
+    = \lim_{m \to \infty}\!\left[\frac{1}{M_m}\sum_{i=1}^{M_m}\Var_{\mathbf{D}}(\psi_i)
+      + (1 - q_\infty)\frac{1}{M_m - 1}\sum_{i=1}^{M_m}\big(\sigma_{\tau, i}^2 - \sigma_\tau^2\big)^2\right] \in (0, \infty).
+  \end{equation}
+  Moreover, $s_\psi^2 \xrightarrow{p} \Omega_\sigma(0) = \Omega_\sigma(q_\infty) + q_\infty \lim_{m \to \infty}\frac{1}{M_m - 1}\sum_{i=1}^{M_m}(\sigma_{\tau, i}^2 - \sigma_\tau^2)^2 \ge \Omega_\sigma(q_\infty)$. Thus the confidence interval $\hat{\sigma}_\tau^2 \pm z_{1 - \alpha/2}\,s_\psi / \sqrt{N}$ has asymptotic coverage equal to $1 - \alpha$ at $q_\infty = 0$ (PATE) and at least $1 - \alpha$ for all $q_\infty \in (0, 1]$.
+
+  \item[(c)] \emph{Boundary behavior at $\sigma_\tau^2 = 0$ and the one-sided test.}
+  \begin{itemize}
+    \item \emph{Sharp constant-effect null ($H_0^{\mathrm{const}}: \tau_{ij} \equiv \tau$).} Under $H_0^{\mathrm{const}}$, $\Gamma_D = 0$, $\gamma_D = 0$, and $\sigma_{\tau, i}^2 \equiv 0$, so both the simple test statistic $T = \sqrt{N}\bar{c}/s_c$ and the influence-function studentized statistic $T_{\mathrm{IF}} = \sqrt{N}\hat{\sigma}_\tau^2 / s_\psi$ satisfy
+    \begin{equation}\label{eq:T_null}
+      T \xrightarrow{d} \mathcal{N}(0, 1),
+      \qquad
+      T_{\mathrm{IF}} \xrightarrow{d} \mathcal{N}(0, 1)
+      \qquad\text{for all } q_\infty \in [0, 1] \text{ and all } p \in (0, 1).
+    \end{equation}
+    In particular, because $C$ is an unconstrained cross-product moment statistic rather than a boundary-constrained variance MLE, the limit distribution is standard normal with no half-chi-squared boundary degeneracy, and the upper-tail test $\ind(T > z_{1 - \alpha})$ has exact asymptotic size $\alpha$.
+    \item \emph{Composite boundary ($\sigma_\tau^2 = 0$ with heterogeneous $\tau_{ij}$, i.e., $V_{\bar{\tau}} = J^{-1}\bar{s}_\tau^2 > 0$).} At a composite null point with $\sigma_\tau^2 \le 0$ and $\Gamma_D \neq 0$, estimating $\bar{D}$ contributes $\Gamma_D\sqrt{N}(\bar{D} - p)$ to $\sqrt{N}\bar{c}$; $T_{\mathrm{IF}}$ accounts for this via $\hat{\gamma}_D$ and satisfies $\limsup_{m \to \infty}\Pr(T_{\mathrm{IF}} > z_{1 - \alpha}) \le \alpha$ for all $q_\infty \in [0, 1]$, whereas $T$ is asymptotically exact whenever $\Gamma_D = 0$ (which holds under $H_0^{\mathrm{const}}$, or whenever $p = 1/2$ and respondent baseline means are uncorrelated with respondent effects).
+    \item \emph{Consistency and local power.} Under any fixed alternative $\sigma_\tau^2 > 0$, $T \xrightarrow{p} +\infty$ and $T_{\mathrm{IF}} \xrightarrow{p} +\infty$ (power $\to 1$). Along a local alternative sequence $\sigma_{\tau, m}^2 = h / \sqrt{N_m}$ ($h > 0$) with homoskedastic residual variance $\sigma_Y^2$ and cross-round fourth-moment factor $\eta_4$ around constant effects, both tests have local asymptotic power
+    \begin{equation}\label{eq:local_power}
+      \lim_{m \to \infty}\Pr(T > z_{1 - \alpha})
+      = 1 - \Phi\!\left(z_{1 - \alpha} - h\,p(1 - p)\sqrt{\frac{J(J - 1)}{2\eta_4}}\,\frac{1}{\sigma_Y^2}\right),
+    \end{equation}
+    which specializes under equicorrelated Gaussian baseline errors ($\eta_4 = 1 + 2\rho_\varepsilon^2$) to non-centrality parameter $h\,p(1 - p)\sqrt{\frac{J(J - 1)}{2(1 + 2\rho_\varepsilon^2)}} / \sigma_Y^2$.
+  \end{itemize}
+
+  \item[(d)] \emph{General unequal-$J_i$ influence function.} Let $P_i = J_i(J_i - 1)$, $P_S = \sum_{i \in \mathcal{S}} P_i$, $\bar{P} = P_S / N$, $\hat{\kappa}_{\mathrm{un}} = \bar{P}\,\bar{D}^2(1 - \bar{D})^2$, $\kappa_{\mathrm{un}} = \bar{P}_\infty p^2(1 - p)^2$, and $\hat{\sigma}_\tau^2 = \frac{n_S^2}{P_S}C = \bar{c}/\hat{\kappa}_{\mathrm{un}}$ (with $c_i = 0$ when $J_i = 1$). Define the unequal-$J_i$ nuisance-derivative limits
+  \[
+    \Gamma_D^{\mathrm{un}} = -2p(1 - p)\lim_{m \to \infty}\frac{1}{M_m}\sum_{i=1}^{M_m}\sum_{j \neq k}\big(p\tilde{Y}_{ij}(1) + (1 - p)\tilde{Y}_{ij}(0)\big)(\tau_{ik} - \tau_{\mathrm{PATE}}),
+  \]
+  \[
+    G_1 = -2p^2(1 - p)^2\lim_{m \to \infty}\frac{1}{M_m}\sum_{i=1}^{M_m} P_i(\bar{\tau}_i - \tau_{\mathrm{PATE}}),
+    \qquad
+    G_0 = -G_1,
+    \qquad
+    \gamma_D^{\mathrm{un}} = \frac{\Gamma_D^{\mathrm{un}}}{\kappa_{\mathrm{un}}} - \frac{2(1 - 2p)}{p(1 - p)}\sigma_\tau^2.
+  \]
+  Then $\hat{\sigma}_\tau^2 \xrightarrow{p} \sigma_\tau^2$ and $\sqrt{N_m}(\hat{\sigma}_\tau^2 - \sigma_\tau^2) = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}} (\psi_i^{\mathrm{un}} - \sigma_\tau^2) + o_p(1) \xrightarrow{d} \mathcal{N}(0, \Omega_\sigma^{\mathrm{un}}(q_\infty))$, where the respondent-level influence variable is
+  \begin{equation}\label{eq:psi_un}
+    \psi_i^{\mathrm{un}}
+    = \frac{c_i^*}{\kappa_{\mathrm{un}}}
+      - \frac{P_i - \bar{P}_M}{\bar{P}_M}\sigma_\tau^2
+      + \gamma_D^{\mathrm{un}}\frac{J_i(\bar{D}_i - p)}{\bar{J}_M}
+      + \frac{G_1}{\kappa_{\mathrm{un}}}\frac{1}{p\bar{J}_M}\sum_{j=1}^{J_i} D_{ij}\tilde{Y}_{ij}(1)
+      + \frac{G_0}{\kappa_{\mathrm{un}}}\frac{1}{(1 - p)\bar{J}_M}\sum_{j=1}^{J_i} (1 - D_{ij})\tilde{Y}_{ij}(0),
+  \end{equation}
+  with $\E_{\mathbf{D}}[\psi_i^{\mathrm{un}}] = \frac{P_i}{\bar{P}_M}\sigma_{\tau, i}^2 - \frac{P_i - \bar{P}_M}{\bar{P}_M}\sigma_\tau^2 =: \mu_{\psi, i}^{\mathrm{un}}$ (averaging to $\sigma_\tau^2$ over $i \in \mathcal{U}_m$) and $\Omega_\sigma^{\mathrm{un}}(q_\infty) = \lim_{m \to \infty}\big[\frac{1}{M_m}\sum_i \Var_{\mathbf{D}}(\psi_i^{\mathrm{un}}) + (1 - q_\infty)\frac{1}{M_m - 1}\sum_i (\mu_{\psi, i}^{\mathrm{un}} - \sigma_\tau^2)^2\big]$. Defining $K_i = \sum_{j=1}^{J_i} D_{ij}$, $U_i = \sum_{j=1}^{J_i} u_{ij}$, and the exact plug-in score derivatives
+  \begin{equation}\label{eq:G1_G0_hat}
+    \hat{G}_1 = -\frac{2(1 - \bar{D})}{N}\sum_{i \in \mathcal{S}} K_i U_i,
+    \qquad
+    \hat{G}_0 = \frac{2\bar{D}}{N}\sum_{i \in \mathcal{S}} (J_i - K_i) U_i,
+  \end{equation}
+  along with $\hat{\Gamma}_D^{\mathrm{un}} = -\frac{2}{N}\sum_{i \in \mathcal{S}}\big[(\sum_{j=1}^{J_i}\hat{e}_{ij}) U_i - \sum_{j=1}^{J_i}\hat{e}_{ij} u_{ij}\big]$ and $\hat{\gamma}_D^{\mathrm{un}} = \frac{\hat{\Gamma}_D^{\mathrm{un}}}{\hat{\kappa}_{\mathrm{un}}} - \frac{2(1 - 2\bar{D})}{\bar{D}(1 - \bar{D})}\hat{\sigma}_\tau^2$, the empirical influence function
+  \begin{equation}\label{eq:psi_un_hat}
+    \hat{\psi}_i^{\mathrm{un}}
+    = \frac{c_i}{\hat{\kappa}_{\mathrm{un}}}
+      - \frac{P_i - \bar{P}}{\bar{P}}\hat{\sigma}_\tau^2
+      + \hat{\gamma}_D^{\mathrm{un}}\frac{J_i(\bar{D}_i - \bar{D})}{n_S / N}
+      + \frac{\hat{G}_1}{\hat{\kappa}_{\mathrm{un}}}\frac{N}{N_1}\sum_{j=1}^{J_i} D_{ij}\hat{e}_{ij}
+      + \frac{\hat{G}_0}{\hat{\kappa}_{\mathrm{un}}}\frac{N}{N_0}\sum_{j=1}^{J_i} (1 - D_{ij})\hat{e}_{ij}
+  \end{equation}
+  satisfies $s_{\psi^{\mathrm{un}}}^2 = \frac{1}{N - 1}\sum_{i \in \mathcal{S}}(\hat{\psi}_i^{\mathrm{un}} - \bar{\hat{\psi}}^{\mathrm{un}})^2 \xrightarrow{p} \Omega_\sigma^{\mathrm{un}}(0) \ge \Omega_\sigma^{\mathrm{un}}(q_\infty)$, yielding asymptotically exact coverage at $q_\infty = 0$ and conservative coverage for all $q_\infty \in (0, 1]$. When $J_i \equiv J$, $P_i \equiv \bar{P}$ and $G_1 = G_0 = 0$ identically, recovering \eqref{eq:psi_i}--\eqref{eq:psi_hat}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $\hat{\sigma}_\tau^2 = \frac{\bar{c}}{J(J - 1)\bar{D}^2(1 - \bar{D})^2}$. Parameterize $u_{ij}(\theta) = (D_{ij} - \theta_D)\big(D_{ij}(Y_{ij}(1) - \theta_1) + (1 - D_{ij})(Y_{ij}(0) - \theta_0)\big)$ at $\theta = (\theta_D, \theta_1, \theta_0)$, with true parameter $\theta_0 = (p, \mu_1, \mu_0)$ and estimate $\hat{\theta} = (\bar{D}, \bar{Y}_1, \bar{Y}_0)$, so $u_{ij} = u_{ij}(\hat{\theta})$ and $u_{ij}^* = u_{ij}(\theta_0)$. Under Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics}, $\hat{\theta} - \theta_0 = O_p(N^{-1/2})$.
+
+Expanding $c_i(\hat{\theta}) = \sum_{j \neq k} u_{ij}(\hat{\theta}) u_{ik}(\hat{\theta})$ around $\theta_0$ gives
+\[
+  \bar{c} - \bar{c}^*
+  = \left(\frac{1}{N}\sum_{i \in \mathcal{S}} \nabla_\theta c_i(\theta_0)\right)^\top (\hat{\theta} - \theta_0) + O_p(N^{-1}),
+\]
+where $\bar{c}^* = \frac{1}{N}\sum_{i \in \mathcal{S}} c_i^*$. For any $(i, j)$,
+\[
+  \frac{\partial u_{ij}}{\partial \theta_D}\Big|_{\theta_0} = -\big(D_{ij}\tilde{Y}_{ij}(1) + (1 - D_{ij})\tilde{Y}_{ij}(0)\big),
+  \quad
+  \frac{\partial u_{ij}}{\partial \theta_1}\Big|_{\theta_0} = -(1 - p)D_{ij},
+  \quad
+  \frac{\partial u_{ij}}{\partial \theta_0}\Big|_{\theta_0} = p(1 - D_{ij}),
+\]
+where $\tilde{Y}_{ij}(d) = Y_{ij}(d) - \mu_d$. Because $D_{ij} \perp D_{ik}$ for $j \neq k$ and $\E_{\mathbf{D}}[u_{ik}^*] = p(1 - p)(\tau_{ik} - \tau_{\mathrm{PATE}})$, taking expectations over $\mathbf{D}$ and averaging over $i \in \mathcal{U}_m$ yields (for general $J_i$):
+\begin{align*}
+  \frac{1}{M_m}\sum_{i=1}^{M_m}\E_{\mathbf{D}}\!\left[\frac{\partial c_i}{\partial \theta_1}\right]
+  &= -2 p^2(1 - p)^2\frac{1}{M_m}\sum_{i=1}^{M_m}(J_i - 1)\sum_{k=1}^{J_i} (\tau_{ik} - \tau_{\mathrm{PATE}})
+   = -2 p^2(1 - p)^2\frac{1}{M_m}\sum_{i=1}^{M_m} P_i(\bar{\tau}_i - \tau_{\mathrm{PATE}}), \\
+  \frac{1}{M_m}\sum_{i=1}^{M_m}\E_{\mathbf{D}}\!\left[\frac{\partial c_i}{\partial \theta_0}\right]
+  &= +2 p^2(1 - p)^2\frac{1}{M_m}\sum_{i=1}^{M_m}(J_i - 1)\sum_{k=1}^{J_i} (\tau_{ik} - \tau_{\mathrm{PATE}})
+   = +2 p^2(1 - p)^2\frac{1}{M_m}\sum_{i=1}^{M_m} P_i(\bar{\tau}_i - \tau_{\mathrm{PATE}}), \\
+  \frac{1}{M_m}\sum_{i=1}^{M_m}\E_{\mathbf{D}}\!\left[\frac{\partial c_i}{\partial \theta_D}\right]
+  &= -2 p(1 - p)\frac{1}{M_m}\sum_{i=1}^{M_m}\sum_{j \neq k} \big(p\tilde{Y}_{ij}(1) + (1 - p)\tilde{Y}_{ij}(0)\big)(\tau_{ik} - \tau_{\mathrm{PATE}}).
+\end{align*}
+Under Assumption~\ref{ass:balanced} ($J_i \equiv J$), $(J_i - 1) = (J - 1)$ factors out of the first two sums, and $\sum_{i=1}^{M_m}\sum_{k=1}^J (\tau_{ik} - \tau_{\mathrm{PATE}}) = 0$ identically; hence estimation of $\bar{Y}_1$ and $\bar{Y}_0$ contributes only $O_p(N^{-1})$ to $\bar{c} - \bar{c}^*$, whereas estimation of $\bar{D}$ contributes $\Gamma_D(\bar{D} - p) + O_p(N^{-1})$. By the weak law of large numbers for SRSWOR plus independent Bernoulli assignment under Assumption~\ref{ass:asymptotics}(c), $\bar{c}^* \xrightarrow{p} \kappa_p \sigma_\tau^2$ and $\bar{D} \xrightarrow{p} p$, proving Part~(a).
+
+For Part~(b), applying the delta method to $\hat{\sigma}_\tau^2 = \frac{\bar{c}}{J(J-1)\bar{D}^2(1 - \bar{D})^2}$ with $\frac{\partial}{\partial \bar{D}}[\bar{D}^{-2}(1 - \bar{D})^{-2}]|_{\bar{D}=p} = -\frac{2(1 - 2p)}{p^3(1 - p)^3}$ gives
+\[
+  \sqrt{N_m}(\hat{\sigma}_\tau^2 - \sigma_\tau^2)
+  = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}}\!\left[\frac{c_i^* - \kappa_p\sigma_\tau^2}{\kappa_p} + \gamma_D(\bar{D}_i - p)\right] + o_p(1)
+  = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}} (\psi_i - \sigma_\tau^2) + o_p(1),
+\]
+using $\bar{D} - p = \frac{1}{N_m}\sum_{i \in \mathcal{S}}(\bar{D}_i - p)$. Decompose $\frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}}(\psi_i - \sigma_\tau^2) = Z_1 + Z_2$, where $Z_1 = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}}(\psi_i - \sigma_{\tau, i}^2)$ has conditional mean zero given $\mathcal{S}$ and independent summands across $i \in \mathcal{S}$, and $Z_2 = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}}(\sigma_{\tau, i}^2 - \sigma_\tau^2)$ is a finite-population SRSWOR sum independent of $\mathbf{D}$. Thus $\Cov(Z_1, Z_2) = 0$ and $\Var(Z_1 + Z_2) = \E_{\mathbf{R}}[\Var_{\mathbf{D}}(Z_1 \mid \mathcal{S})] + \Var_{\mathbf{R}}(Z_2) \to \Omega_\sigma(q_\infty)$. Under Assumption~\ref{ass:asymptotics}(c), $\psi_i$ has uniformly bounded $(2 + \delta/2)$-th moments, and Assumption~\ref{ass:asymptotics}(d) guarantees $\Omega_\sigma(q_\infty) > 0$. Applying the finite-population SRSWOR CLT (Hájek 1960 / Li and Ding 2017) to $Z_2$ and the conditional Lyapunov CLT to $Z_1 \mid \mathcal{S}$ yields \eqref{eq:C4_clt}. Consistency of $\hat{\Gamma}_D \xrightarrow{p} \Gamma_D$ follows because $\E_{\mathbf{D}}[-\hat{e}_{ij}^* u_{ik}^*] = -\big(p\tilde{Y}_{ij}(1) + (1 - p)\tilde{Y}_{ij}(0)\big)p(1 - p)(\tau_{ik} - \tau_{\mathrm{PATE}})$ for $j \neq k$, and by the WLLN under $(4+\delta)$ moments, $s_\psi^2 \xrightarrow{p} \lim \frac{1}{M_m}\sum_{i=1}^{M_m}\E_{\mathbf{D}}[(\psi_i - \sigma_\tau^2)^2] = \Omega_\sigma(0) \ge \Omega_\sigma(q_\infty)$.
+
+For Part~(c), under $H_0^{\mathrm{const}}$ ($\tau_{ij} \equiv \tau$), $\Gamma_D = 0$, $\gamma_D = 0$, $\sigma_{\tau, i}^2 \equiv 0$, and $\hat{\gamma}_D = O_p(N^{-1/2})$, so $\Omega_\sigma(q_\infty) = \Omega_\sigma(0) = \kappa_p^{-2}\lim \frac{1}{M_m}\sum_i \Var_{\mathbf{D}}(c_i^*) > 0$ for all $q_\infty \in [0, 1]$, yielding \eqref{eq:T_null} by Slutsky's theorem. Under $H_0: \sigma_\tau^2 \le 0$ generally, $s_\psi^2 \xrightarrow{p} \Omega_\sigma(0) \ge \Omega_\sigma(q_\infty)$, so $\limsup \Pr(T_{\mathrm{IF}} > z_{1 - \alpha}) \le \alpha$. For local power \eqref{eq:local_power}, under homoskedastic constant effects ($\tilde{Y}_{ij}(1) = \tilde{Y}_{ij}(0) = \tilde{Y}_{ij}$ with variance $\sigma_Y^2$), $\E_{\mathbf{D}}[u_{ij}^*] = 0$ and $\E_{\mathbf{D}}[(u_{ij}^*)^2] = p(1 - p)\tilde{Y}_{ij}^2$. Because $D_{ij} \perp D_{ik}$ for $j \neq k$, all cross-pair covariances in $\Var_{\mathbf{D}}(c_i^*)$ vanish except identical unordered pairs $\{j, k\}$, giving
+\[
+  \frac{1}{M_m}\sum_{i=1}^{M_m}\Var_{\mathbf{D}}(c_i^*)
+  = 2p^2(1 - p)^2\,\frac{1}{M_m}\sum_{i=1}^{M_m}\sum_{j \neq k} \tilde{Y}_{ij}^2 \tilde{Y}_{ik}^2
+  \longrightarrow 2 J(J - 1) p^2(1 - p)^2 \eta_4 \sigma_Y^4.
+\]
+Dividing by $\kappa_p^2 = J^2(J - 1)^2 p^4(1 - p)^4$ gives $\Omega_\sigma(0) = \frac{2\eta_4 \sigma_Y^4}{J(J - 1) p^2(1 - p)^2}$; shifting the mean by $h/\sqrt{N}$ yields non-centrality parameter $h / \sqrt{\Omega_\sigma(0)} = h\,p(1 - p)\sqrt{\frac{J(J - 1)}{2\eta_4}} / \sigma_Y^2$.
+
+For Part~(d), write $\hat{\sigma}_\tau^2 = \frac{\bar{c}}{\bar{P}\,\bar{D}^2(1 - \bar{D})^2}$. Expanding around $(\bar{c}^*, \bar{P}_M, p, \mu_1, \mu_0)$ gives
+\begin{align*}
+  \hat{\sigma}_\tau^2 - \sigma_\tau^2
+  &= \frac{\bar{c}^* - \kappa_{\mathrm{un}}\sigma_\tau^2}{\kappa_{\mathrm{un}}}
+     - \frac{\bar{P} - \bar{P}_M}{\bar{P}_M}\sigma_\tau^2
+     + \gamma_D^{\mathrm{un}}(\bar{D} - p)
+     + \frac{G_1}{\kappa_{\mathrm{un}}}(\bar{Y}_1 - \mu_1)
+     + \frac{G_0}{\kappa_{\mathrm{un}}}(\bar{Y}_0 - \mu_0) + O_p(N^{-1}).
+\end{align*}
+Unlike the balanced case, $G_1 = -G_0$ is generally nonzero whenever $P_i = J_i(J_i - 1)$ covaries with $\bar{\tau}_i - \tau_{\mathrm{PATE}}$, and $\bar{P} - \bar{P}_M = \frac{1}{N}\sum_{i \in \mathcal{S}}(P_i - \bar{P}_M)$ is non-degenerate under SRSWOR ($q_\infty < 1$). Substituting the linearizations
+\[
+  \bar{D} - p = \frac{1}{N}\sum_{i \in \mathcal{S}}\frac{J_i(\bar{D}_i - p)}{\bar{J}_M} + O_p(N^{-1}),
+  \qquad
+  \bar{Y}_1 - \mu_1 = \frac{1}{N}\sum_{i \in \mathcal{S}}\frac{1}{p\bar{J}_M}\sum_{j=1}^{J_i} D_{ij}\tilde{Y}_{ij}(1) + O_p(N^{-1}),
+\]
+and $\bar{Y}_0 - \mu_0 = \frac{1}{N}\sum_{i \in \mathcal{S}}\frac{1}{(1 - p)\bar{J}_M}\sum_{j=1}^{J_i}(1 - D_{ij})\tilde{Y}_{ij}(0) + O_p(N^{-1})$ (using $n_S / N = \bar{J}_M + O_p(N^{-1/2})$, $N_1 / N = p\bar{J}_M + O_p(N^{-1/2})$, and $N_0 / N = (1 - p)\bar{J}_M + O_p(N^{-1/2})$) yields $\sqrt{N_m}(\hat{\sigma}_\tau^2 - \sigma_\tau^2) = \frac{1}{\sqrt{N_m}}\sum_{i \in \mathcal{S}}(\psi_i^{\mathrm{un}} - \sigma_\tau^2) + o_p(1)$ with $\psi_i^{\mathrm{un}}$ in \eqref{eq:psi_un}. The CLT follows identically to Part~(b) by orthogonal decomposition into $\psi_i^{\mathrm{un}} - \mu_{\psi, i}^{\mathrm{un}}$ and $\mu_{\psi, i}^{\mathrm{un}} - \sigma_\tau^2$. Finally, to verify the compact formulas \eqref{eq:G1_G0_hat}, evaluate the sample derivatives directly:
+\[
+  \frac{1}{N}\sum_{i \in \mathcal{S}}\frac{\partial c_i}{\partial \theta_1}\Big|_{\hat{\theta}}
+  = -\frac{2(1 - \bar{D})}{N}\sum_{i \in \mathcal{S}}\sum_{j \neq k} D_{ij} u_{ik}
+  = -\frac{2(1 - \bar{D})}{N}\sum_{i \in \mathcal{S}}\!\left(K_i U_i - \sum_{j=1}^{J_i} D_{ij} u_{ij}\right).
+\]
+By the OLS normal equations, $\sum_{i \in \mathcal{S}}\sum_{j=1}^{J_i} D_{ij} u_{ij} = (1 - \bar{D})\sum_{i,j} D_{ij}\hat{e}_{ij} \equiv 0$ identically, leaving $\hat{G}_1 = -\frac{2(1 - \bar{D})}{N}\sum_{i \in \mathcal{S}} K_i U_i$. Analogously, $\sum_{i,j}(1 - D_{ij})u_{ij} = -\bar{D}\sum_{i,j}(1 - D_{ij})\hat{e}_{ij} \equiv 0$, leaving $\hat{G}_0 = \frac{2\bar{D}}{N}\sum_{i \in \mathcal{S}}(J_i - K_i) U_i$. By the WLLN, $\hat{G}_1 \xrightarrow{p} G_1$, $\hat{G}_0 \xrightarrow{p} G_0$, $\hat{\Gamma}_D^{\mathrm{un}} \xrightarrow{p} \Gamma_D^{\mathrm{un}}$, and $s_{\psi^{\mathrm{un}}}^2 \xrightarrow{p} \Omega_\sigma^{\mathrm{un}}(0) \ge \Omega_\sigma^{\mathrm{un}}(q_\infty)$.
+\end{proof}
+
+\begin{remark}[Explaining Low Power at Small $N$ and $J$ and Attenuation under Baseline Correlation]\label{rem:power}
+Equation~\eqref{eq:local_power} shows why the heterogeneity test has modest power at typical small survey sizes (e.g., $N = 500, J = 5$): the signal-to-noise ratio scales as $\sigma_\tau^2 / \sigma_Y^2$ (quadratic in the standardized effect SD $\sigma_\tau / \sigma_Y$) multiplied by $p(1 - p)\sqrt{N J(J - 1) / (2\eta_4)}$. Doubling the number of rounds $J$ increases the non-centrality parameter roughly linearly in $J$ (a $2\times$ gain, equivalent to quadrupling $N$), whereas doubling $N$ yields only a $\sqrt{2}$ gain. Moreover, strong within-respondent baseline correlation $\rho_\varepsilon$ inflates the null variance of $C$ by $\eta_4 = 1 + 2\rho_\varepsilon^2$ under Gaussian errors, attenuating the non-centrality parameter by $1/\sqrt{1 + 2\rho_\varepsilon^2}$ (up to $\sqrt{3} \approx 1.73\times$ smaller as $\rho_\varepsilon \to 1$, e.g., $1/\sqrt{2.28} \approx 0.66$ at $\rho_\varepsilon = 0.8$).
+\end{remark}
+
+\begin{remark}[Balanced-Design Orthogonal-Projection Conservatism of Naive $s_c^2 / \hat{\kappa}^2$]\label{rem:orthog_conservatism}
+Under balanced round counts ($J_i \equiv J$), estimating the known randomization probability $p$ by the sample treated share $\bar{D}$ strictly reduces—never inflates—the asymptotic variance of $\hat{\sigma}_\tau^2$. To see this, write $\bar{D}_i - p = J^{-1}\sum_{\ell=1}^J (D_{i\ell} - p)$ and compute the within-respondent design covariance $\Cov_{\mathbf{D}}(c_i^*/\kappa_p,\, \bar{D}_i - p) = \kappa_p^{-1}\E_{\mathbf{D}}[c_i^*(\bar{D}_i - p)]$. For each ordered pair $(j, k)$ with $j \neq k$, independence across rounds leaves only $\ell \in \{j, k\}$ nonzero, and using
+\[
+  \E_{\mathbf{D}}\big[(D_{ij} - p) u_{ij}^*\big]
+  = p(1 - p)\big[(1 - p)\tilde{Y}_{ij}(1) + p\tilde{Y}_{ij}(0)\big]
+  = p(1 - p)\Big[\big(p\tilde{Y}_{ij}(1) + (1 - p)\tilde{Y}_{ij}(0)\big) + (1 - 2p)(\tau_{ij} - \tau_{\mathrm{PATE}})\Big]
+\]
+together with $\E_{\mathbf{D}}[u_{ik}^*] = p(1 - p)(\tau_{ik} - \tau_{\mathrm{PATE}})$ yields the exact respondent-level projection identity
+\[
+  \Cov_{\mathbf{D}}\!\left(\frac{c_i^*}{\kappa_p},\ \bar{D}_i - p\right)
+  = -\gamma_{D, i}\,\frac{p(1 - p)}{J}
+  = -\gamma_{D, i}\,\Var_{\mathbf{D}}(\bar{D}_i - p),
+\]
+where $\gamma_{D, i} = \frac{\Gamma_{D, i}}{\kappa_p} - \frac{2(1 - 2p)}{p(1 - p)}\sigma_{\tau, i}^2$ averages to $\gamma_D$ across $i = 1, \dots, M_m$. Averaging $\Var_{\mathbf{D}}(\psi_i) = \Var_{\mathbf{D}}(c_i^*/\kappa_p) + 2\gamma_D\Cov_{\mathbf{D}}(c_i^*/\kappa_p,\, \bar{D}_i - p) + \gamma_D^2\Var_{\mathbf{D}}(\bar{D}_i - p)$ over $i \in \mathcal{U}_m$ produces the Pythagorean reduction
+\[
+  \Omega_\sigma(q_\infty)
+  = \Omega_{\mathrm{naive}}(q_\infty) - \gamma_D^2\,\frac{p(1 - p)}{J}
+  \;\le\; \Omega_{\mathrm{naive}}(q_\infty)
+  \qquad\text{for all } q_\infty \in [0, 1],
+\]
+where $\Omega_{\mathrm{naive}}(0) = \plim(s_c^2 / \hat{\kappa}^2)$ is the limit of the naive sample variance of $c_i / \hat{\kappa}$. Consequently, under balanced $J_i \equiv J$, naive $\mathrm{SE}_{\mathrm{naive}} = s_c / (\sqrt{N}\hat{\kappa})$ is always asymptotically conservative for $\hat{\sigma}_\tau^2$ (strictly conservative whenever $\gamma_D \neq 0$, e.g., $p \neq 1/2$ with $\sigma_\tau^2 > 0$ or nonzero $\Gamma_D$), while $\mathrm{SE}_{\mathrm{IF}} = s_\psi / \sqrt{N}$ captures this exact projection efficiency gain and achieves exact nominal coverage at $q_\infty = 0$. Under \emph{unequal} $J_i$, however, the additional random-denominator term $-\frac{P_i - \bar{P}_M}{\bar{P}_M}\sigma_\tau^2$ and nonzero $(G_1, G_0)$ arm-mean derivatives in \eqref{eq:psi_un} break this Pythagorean sign guarantee, so naive $s_c^2 / \hat{\kappa}_{\mathrm{un}}^2$ can be strictly anti-conservative; using the full unequal-$J_i$ influence function \eqref{eq:psi_un_hat} is therefore essential whenever $J_i$ varies across respondents.
+\end{remark}
+
+\subsubsection*{Reconciliation with MacKinnon, Nielsen, and Webb (2023b) and Deeb and de Chaisemartin (2022)}
+
+Two prior contributions study contrasts closely related to $C = \hat{V}_{\mathrm{CR0}} - \hat{V}_{\mathrm{HC0}}$; we reconcile Proposition~\ref{prop:C4} against their exact formal statements (verified against \texttt{lit/statements.md}, Sections~2 and~5A).
+
+\paragraph{MacKinnon, Nielsen, and Webb (2023b).}
+In a model-based superpopulation linear regression with nested coarse clusters ($g = 1, \dots, G$) and fine clusters ($h = 1, \dots, M_g$, sizes $N_{gh}$), MacKinnon, Nielsen, and Webb (2023b, \emph{Journal of Econometrics} 235(2):2027--2056; \texttt{arXiv:2301.04522v2}, Section~3.1, Eqs.~14--20, pp.~8--9) test $H_0: \lim \Sigma_f \Sigma_c^{-1} = I$ via the score-variance contrast $\hat{\theta} = \hat{\sigma}_c^2 - \hat{\sigma}_f^2$ (Eq.~14, with population analogue $\theta = \sum_{g=1}^G\sum_{h_1 \neq h_2} s_{gh_1} s_{gh_2}$ in Eq.~16) and studentized statistic $\tau_\sigma = \hat{\theta} / \sqrt{\widehat{\Var}(\hat{\theta})}$ (Eq.~20, Remark~6, Theorem~1, p.~18). Specializing to fine clusters of size $N_{gh} = 1$ (no clustering vs.\ respondent clustering; Remarks~1 and~4, Eq.~13, pp.~5--8) produces an algebraically identical numerator $\sum_{i \in \mathcal{S}} c_i$ and one-sided upper-tail $\mathcal{N}(0, 1)$ test as $G \to \infty$ with bounded $N_g$ (Assumption~5 and Remark~14, pp.~16--18). Four substantive differences separate Proposition~\ref{prop:C4} from MacKinnon, Nielsen, and Webb (2023b):
+\begin{enumerate}
+  \item \emph{Design-based causal estimand vs.\ model-based nuisance clustering:} Their framework is explicitly model-based superpopulation regression (Remark~2, p.~5 sets aside Abadie et al.'s finite-population design-based setting) testing nuisance score correlation to select a clustering level, rather than identifying a causal heterogeneity parameter under independent round-level randomization.
+  \item \emph{Point estimation of $\sigma_\tau^2$:} They neither connect $\hat{\theta}$ to cross-round treatment-effect covariance $\sigma_\tau^2 = \Cov(\tau_{ij}, \tau_{ik})$ nor derive the finite-population rescaling $\hat{\sigma}_\tau^2 = \frac{n_S^2}{P_S} C$.
+  \item \emph{Variance estimation under $H_0$ vs.\ $H_1$:} Their studentizer uses the null-imposed score variance $\widehat{\Var}(\hat{\theta}) = 2\sum_{g=1}^G\big[(\sum_{h=1}^{M_g} \hat{s}_{gh}^2)^2 - \sum_{h=1}^{M_g} \hat{s}_{gh}^4\big]$ (Eq.~19, p.~9), which imposes within-cluster independence of scores under $H_0$. Under $H_0^{\mathrm{const}}$, Eq.~(19) is consistent for $\Var(\hat{\theta})$ (matching $\E[c_i^{*2}] = 2\sum_{j \neq k}\E[u_{ij}^{*2} u_{ik}^{*2}]$), so $\tau_\sigma$, $T$, and $T_{\mathrm{IF}}$ share the same $\mathcal{N}(0, 1)$ null limit and local power \eqref{eq:local_power}. Under $H_1$ ($\sigma_\tau^2 > 0$) or composite nulls ($\sigma_\tau^2 = 0$, $\Gamma_D \neq 0$), however, Eq.~(19) omits cross-round score correlation, between-respondent dispersion $\Var(\sigma_{\tau, i}^2)$, and nuisance-estimation influence terms, so it is \emph{inconsistent} for $\Var(\hat{\sigma}_\tau^2)$ and cannot construct valid confidence intervals for $\sigma_\tau^2$. By contrast, our influence-function variance $s_\psi^2$ (and $s_{\psi^{\mathrm{un}}}^2$ in Part~(d)) is consistent for $\Omega_\sigma(0) \ge \Omega_\sigma(q_\infty)$ under both $H_0$ and $H_1$, providing valid confidence intervals alongside $T_{\mathrm{IF}}$.
+  \item \emph{No $q$-indexed variance or sharper bound:} Their framework has no finite-population share $q = N/M$, no $\hat{V}(q)$, and no sharper bound $\hat{V}_{\mathrm{sharp}}(q)$.
+\end{enumerate}
+
+\paragraph{Deeb and de Chaisemartin (2022).}
+In a fixed-$K$ villages RCT with stochastic village shocks $\eta_k(d)$ and stratified complete randomization requiring $n_{1k}, n_{0k} \ge 2$ per cluster (Assumptions~1--4, pp.~9--13; Theorems~1--2, pp.~13--15 of \texttt{arXiv:1912.01052v7}), Deeb and de Chaisemartin (2022, Corollary~1, p.~16) show for equal cluster sizes $n_k = \bar{n}$ that
+\begin{align*}
+  \E\big[K\hat{V}_{\mathrm{clu}}(\widehat{\mathrm{ATE}})\big] - \E\big[K\hat{V}_{\mathrm{rob}}(\widehat{\mathrm{ATE}})\big]
+  &= \frac{1}{K}\sum_{k=1}^K \Var\big(\eta_k(1) - \eta_k(0)\big)
+    + \frac{1}{K - 1}\sum_{k=1}^K \Big(\E[\widehat{\mathrm{ATE}}_k] - \frac{1}{K}\sum_{k'=1}^K \E[\widehat{\mathrm{ATE}}_{k'}]\Big)^2 \\
+  &\quad - \frac{1}{\bar{n} K}\sum_{k=1}^K S_{y(1) - y(0), k}^2,
+\end{align*}
+and note in a single unformalized sentence (p.~16) that under homogeneous deterministic household effects ($y_{ik}(1) - y_{ik}(0) = \tau$), one could test for village-level treatment-effect shocks by testing whether $\hat{V}_{\mathrm{clu}}$ and $\hat{V}_{\mathrm{rob}}$ differ. Proposition~\ref{prop:C4} (and Propositions~\ref{prop:C1}--\ref{prop:C3}) differ in four essential respects: (i) Deeb and de Chaisemartin's stratified within-cluster $\widehat{\mathrm{ATE}}_k$ and $\hat{V}_{\mathrm{rob}}$ require $n_{1k}, n_{0k} \ge 2$ in every cluster and are undefined under round-level Bernoulli randomization with small fixed $J$ (where respondents draw all-treated, all-control, or singleton arms with non-negligible probability); (ii) our pooled OLS gap $C$ carries exact cross-round scaling $\frac{J - 1}{NJ}\sigma_\tau^2$ rather than Corollary~1's stratified within-cluster subtraction $-\frac{1}{\bar{n}}\overline{S^2_{y(1)-y(0)}}$; (iii) their target is conditional vs.\ unconditional inference over village shocks in fixed $K$ villages without finite-population share $q = N/M$ or a sharper bound beating Neyman; and (iv) they derive no point estimator $\hat{\sigma}_\tau^2$, no test statistic, no influence-function standard error, no asymptotic distribution, and no confidence interval.
+
+% ===========================================================================
+% SECTION 3: Extensions (Priority Order 6a--6f)
+% ===========================================================================
+\section{Extensions}\label{sec:extensions}
+
+We now extend Propositions~\ref{prop:C1}--\ref{prop:C4} in the exact priority order specified in the project plan. Throughout, Assumption~\ref{ass:balanced} is maintained unless noted otherwise.
+
+\subsection{Extension 6a: Multiple Multi-Level Attributes in One Regression}\label{subsec:ext_multi}
+
+Consider a multi-attribute factorial or conjoint design in which respondent $i$ in round $j \in \{1, \dots, J_i\}$ receives a profile $\mathbf{A}_{ij} = (A_{ij}^{(1)}, \dots, A_{ij}^{(L)})$ of $L$ categorical attributes, where attribute $\ell$ has $m_\ell \ge 2$ levels $\{0, 1, \dots, m_\ell - 1\}$ assigned with marginal probabilities $\pi_{\ell, r} > 0$ ($\sum_{r=0}^{m_\ell - 1}\pi_{\ell, r} = 1$), independently across respondents $i$, rounds $j$, and attributes $\ell$. Encode $\mathbf{A}_{ij}$ via dummy indicators $\mathbf{X}_{ij} \in \{0, 1\}^{K_X}$ ($K_X = \sum_{\ell=1}^L (m_\ell - 1)$, omitting level $0$ per attribute) and let $\mathbf{W}_{ij} = (1, \mathbf{X}_{ij}^\top)^\top \in \mathbb{R}^{1 + K_X}$. Under no interference and no carryover across rounds ($Y_{ij}(\mathbf{A}) = Y_{ij}(\mathbf{A}_{ij})$), respondent $i$'s round-$j$ Average Marginal Component Effect (AMCE) for attribute $\ell$, level $r \ge 1$ relative to level $0$ is
+\[
+  \tau_{\ell r, ij} = \E_{\mathbf{A}_{ij}^{(-\ell)}}\!\Big[Y_{ij}\big(r, \mathbf{A}_{ij}^{(-\ell)}\big) - Y_{ij}\big(0, \mathbf{A}_{ij}^{(-\ell)}\big)\Big],
+\]
+with population AMCE $\tau_{\ell r, \mathrm{PATE}} = \frac{1}{n_M}\sum_{i=1}^M\sum_{j=1}^{J_i} \tau_{\ell r, ij}$ and cross-round AMCE covariance matrix $\boldsymbol{\Sigma}_\tau \in \mathbb{R}^{K_X \times K_X}$ having entries
+\[
+  (\boldsymbol{\Sigma}_\tau)_{\ell r, \ell' r'} = \frac{1}{P_M}\sum_{i=1}^M\sum_{j=1}^{J_i}\sum_{k \neq j} (\tau_{\ell r, ij} - \tau_{\ell r, \mathrm{PATE}})(\tau_{\ell' r', ik} - \tau_{\ell' r', \mathrm{PATE}}),
+\]
+where $n_M = \sum_{i=1}^M J_i$ and $P_M = \sum_{i=1}^M J_i(J_i - 1)$ (reducing to $MJ$ and $MJ(J - 1)$ when $J_i \equiv J$). Let $\hat{\boldsymbol{\beta}} = (\mathbf{W}^\top \mathbf{W})^{-1}\mathbf{W}^\top \mathbf{Y}$ be the joint OLS estimator with residuals $\hat{e}_{ij} = Y_{ij} - \mathbf{W}_{ij}^\top \hat{\boldsymbol{\beta}}$, bread matrix $\mathbf{H} = (\mathbf{W}^\top \mathbf{W})^{-1}$, score vectors $\mathbf{u}_{ij} = \mathbf{W}_{ij}\hat{e}_{ij}$, transformed scores $\tilde{\mathbf{u}}_{ij} = \mathbf{H}\mathbf{u}_{ij}$, and matrix-valued gap
+\[
+  \mathbf{C} = \mathbf{H}\!\left[\sum_{i \in \mathcal{S}}\!\left(\Big(\sum_{j=1}^{J_i} \mathbf{u}_{ij}\Big)\Big(\sum_{j=1}^{J_i} \mathbf{u}_{ij}\Big)^\top - \sum_{j=1}^{J_i} \mathbf{u}_{ij}\mathbf{u}_{ij}^\top\right)\right]\mathbf{H}
+  = \widehat{\mathbf{V}}_{\mathrm{CR0}} - \widehat{\mathbf{V}}_{\mathrm{HC0}}.
+\]
+Let $\mathbf{C}_{[-0]}$ and $\widehat{\mathbf{V}}_{\mathrm{HC2}, [-0]}$ denote the $K_X \times K_X$ submatrices excluding the intercept. For each non-intercept coordinate $k = (\ell, r)$, define respondent $i$'s transformed cross-product $c_{i,k}^{\mathrm{trans}} = (\sum_{j=1}^{J_i} \tilde{u}_{ij,k})^2 - \sum_{j=1}^{J_i} \tilde{u}_{ij,k}^2$ (so $C_{kk} = \sum_{i \in \mathcal{S}} c_{i,k}^{\mathrm{trans}}$) and respondent-scaled sharpening term $C_{\mathrm{sharp}, k} = \sum_{i \in \mathcal{S}:\, J_i \ge 2} \frac{c_{i,k}^{\mathrm{trans}}}{J_i - 1}$ (reducing to $C_{kk}/(J - 1)$ under balanced $J_i \equiv J$).
+
+\begin{proposition}[Multi-Level Factorial / Conjoint Regression]\label{prop:multi}
+Under independent attribute and round randomization without carryover and under the moment regularity of Assumption~\ref{ass:asymptotics} (for equal or unequal $J_i \ge 1$ with $P_M / M \to \bar{P} > 0$):
+\begin{enumerate}
+  \item[(a)] $\hat{\boldsymbol{\beta}}_{[-0]} \xrightarrow{p} \boldsymbol{\tau}_{\mathrm{PATE}}$ and
+  \begin{equation}\label{eq:multi_C}
+    \frac{n_S^2}{P_S}\,\mathbf{C}_{[-0]} \xrightarrow{p} \boldsymbol{\Sigma}_\tau
+    \qquad \left(\frac{n_S^2}{P_S} = \frac{NJ}{J - 1} \text{ for balanced } J_i \equiv J\right).
+  \end{equation}
+  In particular, the $k = (\ell, r)$-th diagonal entry $\hat{\sigma}_{\tau, k}^2 = \frac{n_S^2}{P_S} C_{kk}$ is consistent for the cross-round AMCE covariance $\sigma_{\tau, k}^2$, and off-diagonal entries estimate cross-attribute respondent effect covariances.
+  \item[(b)] For every coordinate $k = (\ell, r)$, the estimators $\hat{V}_k(q) = (\widehat{\mathbf{V}}_{\mathrm{HC2}})_{kk} + (1 - q)C_{kk}$ and $\hat{V}_{\mathrm{sharp}, k}(q) = \hat{V}_k(q) - q\max(C_{\mathrm{sharp}, k}, 0)$ satisfy Propositions~\ref{prop:C2}--\ref{prop:C3} verbatim---including deterministic non-negativity $\hat{V}_{\mathrm{sharp}, k}(q) \ge (\widehat{\mathbf{V}}_{\mathrm{HC2}})_{kk} - (\widehat{\mathbf{V}}_{\mathrm{HC0}})_{kk} \ge 0$ without flooring and asymptotic conservativeness under arbitrary unequal $J_i \ge 1$---and $\widehat{\mathbf{V}}(q) = \widehat{\mathbf{V}}_{\mathrm{HC2}} + (1 - q)\mathbf{C}$ is asymptotically conservative in the Loewner positive-semidefinite order for the joint covariance matrix of $\hat{\boldsymbol{\beta}}_{[-0]}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\mathbf{Q} = \E[\mathbf{W}_{ij}\mathbf{W}_{ij}^\top]$. Because attributes are randomized independently across $\ell = 1, \dots, L$, the centered covariance matrix $\Var(\mathbf{X}_{ij})$ is block-diagonal across attributes, where block $\ell$ is $\mathrm{diag}(\boldsymbol{\pi}_\ell) - \boldsymbol{\pi}_\ell\boldsymbol{\pi}_\ell^\top$ with $\boldsymbol{\pi}_\ell = (\pi_{\ell, 1}, \dots, \pi_{\ell, m_\ell - 1})^\top$. By Sherman--Morrison, the inverse of block $\ell$ is $\mathrm{diag}(\boldsymbol{\pi}_\ell)^{-1} + \pi_{\ell, 0}^{-1}\mathbf{1}\mathbf{1}^\top$. Consequently, letting $\mathbf{e}_{\ell r}$ select coordinate $(\ell, r)$, the linear functional $\mathbf{e}_{\ell r}^\top \mathbf{Q}^{-1}\mathbf{W}_{ij}$ simplifies identically to the centered contrast weight
+\[
+  \mathbf{e}_{\ell r}^\top \mathbf{Q}^{-1}\mathbf{W}_{ij} = \frac{\ind(A_{ij}^{(\ell)} = r)}{\pi_{\ell, r}} - \frac{\ind(A_{ij}^{(\ell)} = 0)}{\pi_{\ell, 0}}.
+\]
+Letting $\tilde{e}_{ij} = Y_{ij}(\mathbf{A}_{ij}) - \mathbf{W}_{ij}^\top \boldsymbol{\beta}_{\mathrm{PATE}}$, taking expectation over $\mathbf{A}_{ij}$ for fixed $(i, j)$ gives
+\[
+  \E_{\mathbf{A}_{ij}}\!\Big[\big(\mathbf{e}_{\ell r}^\top \mathbf{Q}^{-1}\mathbf{W}_{ij}\big)\tilde{e}_{ij}\Big]
+  = \E_{-\ell}\big[Y_{ij}(r, \mathbf{A}_{ij}^{(-\ell)}) - Y_{ij}(0, \mathbf{A}_{ij}^{(-\ell)})\big] - \tau_{\ell r, \mathrm{PATE}}
+  = \tau_{\ell r, ij} - \tau_{\ell r, \mathrm{PATE}},
+\]
+because the intercept and all other attributes $\ell' \neq \ell$ cancel identically across $A_{ij}^{(\ell)} = r$ and $A_{ij}^{(\ell)} = 0$. Independence of $\mathbf{A}_{ij}$ and $\mathbf{A}_{ik}$ for $j \neq k$ then implies
+\[
+  \E_{\mathbf{A}}\!\Big[\big(\mathbf{Q}^{-1}\mathbf{u}_{ij}^*\big)_{[-0]}\big(\mathbf{Q}^{-1}\mathbf{u}_{ik}^*\big)_{[-0]}^\top\Big]
+  = (\boldsymbol{\tau}_{ij} - \boldsymbol{\tau}_{\mathrm{PATE}})(\boldsymbol{\tau}_{ik} - \boldsymbol{\tau}_{\mathrm{PATE}})^\top.
+\]
+Replacing $\mathbf{H}$ by $n_S^{-1}\mathbf{Q}^{-1} + O_p(N^{-3/2})$ yields \eqref{eq:multi_C}, and applying the respondent-level Cauchy--Schwarz and unequal-$J_i$ conservativeness arguments of Proposition~\ref{prop:C3}(a),(d) coordinate-wise to $\tilde{u}_{ij, k}$ proves part~(b).
+\end{proof}
+
+\begin{remark}[Randomization Restrictions in Conjoint Designs]\label{rem:restrictions}
+When a conjoint design imposes cross-attribute randomization restrictions, $\Var(\mathbf{X}_{ij})$ is no longer block-diagonal across restricted attributes, so unweighted pooled OLS identifies OLS-weighted conditional contrasts rather than unweighted AMCEs (Hainmueller, Hopkins, and Yamamoto 2014). Two exact remedies preserve Proposition~\ref{prop:multi}:
+\begin{enumerate}
+  \item[(i)] \emph{Profile-level IPW WLS (non-uniform joint probabilities $\pi(\mathbf{A}_{ij}) > 0$ on the full support of a target product distribution $\pi^*(\mathbf{A}_{ij}) = \prod_{\ell=1}^L \pi_\ell^*(A_{ij}^{(\ell)})$):} Assign observation-level weights $w_{ij}^{\mathrm{IPW}} = \pi^*(\mathbf{A}_{ij})/\pi(\mathbf{A}_{ij}) > 0$, compute weighted bread $\mathbf{H}_w = (\mathbf{W}^\top \boldsymbol{\Omega}_w \mathbf{W})^{-1}$ ($\boldsymbol{\Omega}_w = \mathrm{diag}(w_{ij}^{\mathrm{IPW}})$), WLS coefficients $\hat{\boldsymbol{\beta}}_w = \mathbf{H}_w \mathbf{W}^\top \boldsymbol{\Omega}_w \mathbf{Y}$, and weighted scores $\mathbf{u}_{ij}^w = w_{ij}^{\mathrm{IPW}}\mathbf{W}_{ij}(Y_{ij} - \mathbf{W}_{ij}^\top \hat{\boldsymbol{\beta}}_w)$. Because $\E_\pi[w_{ij}^{\mathrm{IPW}}\mathbf{W}_{ij}\mathbf{W}_{ij}^\top] = \E_{\pi^*}[\mathbf{W}_{ij}\mathbf{W}_{ij}^\top] = \mathbf{Q}^*$ is block-diagonal under $\pi^*$ and $\E_\pi[w_{ij}^{\mathrm{IPW}}(\mathbf{e}_{\ell r}^\top (\mathbf{Q}^*)^{-1}\mathbf{W}_{ij})\tilde{e}_{ij}^*] = \tau_{\ell r, ij}^* - \tau_{\ell r, \mathrm{PATE}}^*$, plugging $(\mathbf{H}_w, \mathbf{u}_{ij}^w)$ with WLS leverages $h_{ij}^w = w_{ij}^{\mathrm{IPW}}\mathbf{W}_{ij}^\top \mathbf{H}_w \mathbf{W}_{ij}$ directly into Proposition~\ref{prop:multi} yields $\frac{n_S^2}{P_S}\mathbf{C}_{w, [-0]} \xrightarrow{p} \boldsymbol{\Sigma}_\tau^*$ and valid $\hat{V}_k^w(q), \hat{V}_{\mathrm{sharp}, k}^w(q)$ without extra weight rescaling.
+  \item[(ii)] \emph{Stratum-conditional combined-score estimation (strictly prohibited combinations $\pi(\mathbf{a}) = 0$):} Partition the conditioning attribute(s) into common-support strata $s \in \mathcal{R}_0$ where both level $r$ and baseline $0$ of attribute $\ell$ have positive probability and are randomized independently within stratum $s$, with target stratum weights $\omega_s > 0$ ($\sum_{s \in \mathcal{R}_0}\omega_s = 1$). Fitting OLS separately within each stratum $s$ gives $\hat{\beta}_k^{(s)}$ and transformed scores $\tilde{u}_{ij, k}^{(s)} = (\mathbf{H}^{(s)}\mathbf{u}_{ij}^{(s)})_k$. Defining $\hat{\beta}_k^{\mathrm{strat}} = \sum_{s \in \mathcal{R}_0}\omega_s \hat{\beta}_k^{(s)}$ and the combined round score $\tilde{u}_{ij, k}^{\mathrm{strat}} = \sum_{s \in \mathcal{R}_0}\omega_s \ind(S_{ij} = s)\tilde{u}_{ij, k}^{(s)}$ (zero outside $\mathcal{R}_0$), the stratum occurrence probability $p_s = \Pr(S_{ij} = s)$ cancels identically in $\E[\tilde{u}_{ij, k}^{\mathrm{strat}}] = \sum_{s \in \mathcal{R}_0} p_s \cdot \omega_s (\tau_{k, ij}^{(s)} - \tau_{k, \mathrm{PATE}}^{(s)}) / (n_S p_s) = n_S^{-1}(\tau_{k, ij}^{\mathrm{strat}} - \tau_{k, \mathrm{PATE}}^{\mathrm{strat}})$. Consequently, computing $c_{i,k}^{\mathrm{strat}} = (\sum_{j=1}^{J_i}\tilde{u}_{ij,k}^{\mathrm{strat}})^2 - \sum_{j=1}^{J_i}(\tilde{u}_{ij,k}^{\mathrm{strat}})^2$, $C_k^{\mathrm{strat}} = \sum_i c_{i,k}^{\mathrm{strat}}$, $C_{\mathrm{sharp}, k}^{\mathrm{strat}} = \sum_{i:\, J_i \ge 2} c_{i,k}^{\mathrm{strat}}/(J_i - 1)$, and $\hat{V}_{\mathrm{HC2}, k}^{\mathrm{strat}} = \sum_{s \in \mathcal{R}_0} \omega_s^2 (\widehat{\mathbf{V}}_{\mathrm{HC2}}^{(s)})_{kk}$ identifies the cross-round covariance of the stratum-averaged AMCE $\tau_{k, ij}^{\mathrm{strat}} = \sum_{s \in \mathcal{R}_0}\omega_s \tau_{k, ij}^{(s)}$ while preserving all cross-stratum within-respondent covariances across rounds.
+\end{enumerate}
+\end{remark}
+
+\subsection{Extension 6b: Forced-Choice $K$-Profile Tasks ($K \ge 2$)}\label{subsec:ext_fc}
+
+In a forced-choice conjoint experiment with $K \ge 2$ profiles per task ($K = 2$ for standard paired profiles), each respondent $i \in \mathcal{U}$ completes $T_i \ge 1$ independent choice tasks $t \in \{1, \dots, T_i\}$ (with $n_T = \sum_{i \in \mathcal{S}} T_i$, $P_T = \sum_{i \in \mathcal{S}} T_i(T_i - 1) > 0$, and balanced specialization $T_i \equiv T \ge 2$), each presenting $K$ profiles $a \in \{1, \dots, K\}$ (giving $J_i = K T_i$ stacked profile rows per respondent and $n_S = K n_T$ total rows). Treatments $D_{i,t,a} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ are assigned independently across respondents, tasks, and profiles within tasks. Because outcomes satisfy the zero-sum constraint $\sum_{a=1}^K Y_{i,t,a} = 1$ (either binary forced choice $Y_{i,t,a} \in \{0, 1\}$ with one chosen profile per task, or continuous constant-sum allocation), potential outcomes depend jointly on all $K$ profile treatments in task $t$, i.e., $Y_{i,t,a}(\mathbf{D}_i) = Y_{i,t,a}(D_{i,t,1}, \dots, D_{i,t,K})$, violating Assumption~\ref{ass:sutva}(c) \emph{within} each task $t$ while maintaining \emph{no carryover across tasks} ($t \neq t'$).
+
+Define respondent $i$'s task-$t$ profile-$a$ marginal effect $\tau_{i,t,a} = \E_{\mathbf{D}_{i,t,-a}}[Y_{i,t,a}(1, \mathbf{D}_{i,t,-a}) - Y_{i,t,a}(0, \mathbf{D}_{i,t,-a})]$ and task-average effect $\bar{\tau}_{i,t} = \frac{1}{K}\sum_{a=1}^K \tau_{i,t,a}$ (which equals every $\tau_{i,t,a}$ under profile-order symmetry), with population AMCE $\tau_{\mathrm{PATE}} = \frac{1}{n_{T, M}}\sum_{i=1}^M\sum_{t=1}^{T_i} \bar{\tau}_{i,t}$ ($n_{T, M} = \sum_{i=1}^M T_i$, $P_{T, M} = \sum_{i=1}^M T_i(T_i - 1)$) and cross-task effect covariance
+\[
+  \sigma_{\tau, \mathrm{task}}^2 = \frac{1}{P_{T, M}}\sum_{i=1}^M \sum_{t=1}^{T_i} \sum_{\substack{t'=1 \\ t' \neq t}}^{T_i} (\bar{\tau}_{i,t} - \tau_{\mathrm{PATE}})(\bar{\tau}_{i,t'} - \tau_{\mathrm{PATE}}).
+\]
+Stack all $n_S = K n_T$ profile rows and compute OLS scores $u_{i,t,a} = (D_{i,t,a} - \bar{D})\hat{e}_{i,t,a}$ and $S_{DD} = \sum_{i,t,a} (D_{i,t,a} - \bar{D})^2$. Define the task-level score sum, task-clustered base variance, cross-task gap, and respondent-scaled sharpening term:
+\begin{equation}\label{eq:fc_defs}
+  U_{i,t} = \sum_{a=1}^K u_{i,t,a},
+  \qquad
+  \hat{V}_{\mathrm{CR0, task}} = \frac{\sum_{i \in \mathcal{S}}\sum_{t=1}^{T_i} U_{i,t}^2}{S_{DD}^2},
+  \qquad
+  \hat{V}_{\mathrm{task}} = \frac{n_T}{n_T - 1}\,\hat{V}_{\mathrm{CR0, task}},
+\end{equation}
+\begin{equation}\label{eq:fc_Ccross}
+  c_i^{\mathrm{cross}} = \Big(\sum_{t=1}^{T_i} U_{i,t}\Big)^2 - \sum_{t=1}^{T_i} U_{i,t}^2 = \sum_{t=1}^{T_i}\sum_{t' \neq t} U_{i,t} U_{i,t'},
+  \qquad
+  C_{\mathrm{cross}} = \frac{\sum_{i \in \mathcal{S}} c_i^{\mathrm{cross}}}{S_{DD}^2},
+  \qquad
+  C_{\mathrm{cross, sharp}} = \frac{1}{S_{DD}^2}\sum_{i \in \mathcal{S}:\, T_i \ge 2} \frac{c_i^{\mathrm{cross}}}{T_i - 1}.
+\end{equation}
+(In multi-attribute forced-choice conjoints, replace $(U_{i,t}, S_{DD}^{-1})$ by $(\mathbf{U}_{i,t} = \sum_{a=1}^K \mathbf{u}_{i,t,a},\, \mathbf{H})$ exactly as in Extension~\ref{subsec:ext_multi}.)
+
+\begin{proposition}[Forced-Choice $K$-Profile Tasks ($K \ge 2$) --- Failure of Naive $C$ and Identification via $C_{\mathrm{cross}}$]\label{prop:fc}
+Under independent profile-level $\mathrm{Bernoulli}(p)$ assignment across $K \ge 2$ profiles per task, zero-sum outcomes $\sum_{a=1}^K Y_{i,t,a} = 1$, no cross-task carryover, and Assumption~\ref{ass:asymptotics}:
+\begin{enumerate}
+  \item[(a)] \emph{Asymptotic bias of naive profile-level $C_{\mathrm{naive}}$ and distortion of profile-level $\hat{V}_{\mathrm{HC2}}$ even under constant effects ($\sigma_{\tau,\mathrm{task}}^2 = 0$, balanced $T_i \equiv T$).} Under symmetric within-task conditional expectation $\E[Y_{i,t,a} \mid \mathbf{D}_{i,t}] = \frac{1}{K} + \tau(D_{i,t,a} - p) - \frac{\tau}{K - 1}\sum_{b \neq a}(D_{i,t,b} - p)$ with constant AMCE $\tau \neq 0$, naive profile-level $C_{\mathrm{naive}}$ fails in \emph{both} canonical forced-choice data types, with opposite signs determined by outcome heteroskedasticity:
+  \begin{itemize}
+    \item \emph{Genuine binary forced choice ($Y_{i,t,a} \in \{0, 1\}$, $\sum_{a=1}^K Y_{i,t,a} = 1$, so $Y_{i,t,a}Y_{i,t,b} \equiv 0$ for $a \neq b$; exact for all symmetric binary $K = 2$ choice models and all additive-probability $K \ge 2$ models):}
+    $\E[u_{i,t,a}^* u_{i,t,b}^*] = -p^2(1 - p)^2 \tau^2 < 0$ for every $a \neq b$, so
+    \begin{equation}\label{eq:fc_naive_bias_bin}
+      K N T\,C_{\mathrm{naive}} \xrightarrow{p} -(K - 1)\tau^2 < 0,
+    \end{equation}
+    biasing naive $\hat{\sigma}_\tau^2$ downward by $-\frac{K - 1}{KT - 1}\tau^2$ and making profile-level $\hat{V}_{\mathrm{HC2}}$ over-conservative by $+\frac{K - 1}{KNT}\tau^2$.
+    \item \emph{Continuous homoskedastic zero-sum allocation ($Y_{i,t,a} = \E[Y_{i,t,a} \mid \mathbf{D}_{i,t}] + \eta_{i,t,a}$ with $\sum_{a=1}^K \eta_{i,t,a} = 0$ and $\boldsymbol{\eta}_{i,t} \perp \mathbf{D}_{i,t}$):}
+    $\E[u_{i,t,a}^* u_{i,t,b}^*] = +\frac{p^2(1 - p)^2\tau^2}{(K - 1)^2} > 0$ for every $a \neq b$, so
+    \begin{equation}\label{eq:fc_naive_bias_cont}
+      K N T\,C_{\mathrm{naive}} \xrightarrow{p} +\frac{\tau^2}{K - 1} > 0,
+    \end{equation}
+    causing naive $\hat{\sigma}_\tau^2$ to falsely detect heterogeneity ($+\frac{\tau^2}{(K - 1)(KT - 1)}$) and making profile-level $\hat{V}_{\mathrm{HC2}}$ anti-conservative by $-\frac{\tau^2}{K(K - 1)NT}$.
+  \end{itemize}
+
+  \item[(b)] \emph{Identification and variance estimation via cross-task products (all $K \ge 2$, arbitrary binary or continuous zero-sum choice models, equal or unequal $T_i \ge 1$).} Using $C_{\mathrm{cross}}$, $C_{\mathrm{cross, sharp}}$, and $\hat{V}_{\mathrm{task}}$ in \eqref{eq:fc_defs}--\eqref{eq:fc_Ccross}:
+  \begin{equation}\label{eq:fc_Ccross_lim}
+    \E[C_{\mathrm{cross}} \mid \mathcal{S}, \mathcal{E}_1] = \frac{P_T}{n_T^2}\,\sigma_{\tau,\mathrm{task},\mathcal{S}}^2 + O(n_T^{-2}),
+    \qquad
+    \hat{\sigma}_{\tau, \mathrm{task}}^2 := \frac{n_T^2}{P_T}\,C_{\mathrm{cross}} \xrightarrow{p} \sigma_{\tau, \mathrm{task}}^2,
+  \end{equation}
+  where $\frac{P_T}{n_T^2} = \frac{T - 1}{NT}$ for balanced $T_i \equiv T$. Furthermore, the task-based variance estimators
+  \begin{equation}\label{eq:fc_Vq}
+    \hat{V}_{\mathrm{FC}}(q) = \hat{V}_{\mathrm{task}} + (1 - q)\,C_{\mathrm{cross}},
+    \qquad
+    \hat{V}_{\mathrm{FC, sharp}}(q) = \hat{V}_{\mathrm{FC}}(q) - q\,\max(C_{\mathrm{cross, sharp}}, 0)
+  \end{equation}
+  are deterministically non-negative ($\hat{V}_{\mathrm{FC, sharp}}(q) \ge \hat{V}_{\mathrm{task}} - \hat{V}_{\mathrm{CR0, task}} \ge 0$ without flooring for arbitrary $T_i \ge 1$ and $q \in [0, 1]$) and asymptotically conservative for $\Var(\hat{\tau})$ at every $q_\infty \in [0, 1]$. For balanced $T_i \equiv T$, $N T\big(\hat{V}_{\mathrm{FC, sharp}}(q) - \Var(\hat{\tau})\big) \xrightarrow{p} q_\infty \bar{s}_{\tau,\mathrm{task}}^2 \ge 0$ when $\sigma_{\tau,\mathrm{task}}^2 \ge 0$ (i.e., bias $\frac{q_\infty}{NT}\bar{s}_{\tau,\mathrm{task}}^2$ on the variance scale, and $\frac{q_\infty}{NT} V_{\mathrm{total, task}}$ for $\hat{V}_{\mathrm{FC}}(q)$); for unequal $T_i$, $N\bar{T}\big(\hat{V}_{\mathrm{FC, sharp}}(q) - \Var(\hat{\tau})\big) \xrightarrow{p} \frac{q_\infty}{\bar{T}}\lim M_m^{-1}[\sum_{T_i \ge 2} T_i s_{\tau, \mathrm{task}, i}^2 + \sum_{T_i = 1}(\bar{\tau}_{i1} - \tau_{\mathrm{PATE}})^2] \ge 0$ whenever $\sum_{T_i \ge 2} T_i \sigma_{\tau,\mathrm{task}, i}^2 \ge 0$. Notice that the sharpening denominator is $T_i - 1$ (tasks minus one), never $K T_i - 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(a), let $m_a = \frac{1}{K} + \tau(D_{i,t,a} - p)$ denote the marginal conditional mean of $Y_{i,t,a}$ given $D_{i,t,a}$, so $\tilde{e}_{i,t,a} = Y_{i,t,a} - m_a$ and $u_{i,t,a}^* = (D_{i,t,a} - p)\tilde{e}_{i,t,a}$. In the binary forced-choice case, $Y_{i,t,a} Y_{i,t,b} \equiv 0$ for $a \neq b$, so $\tilde{e}_{i,t,a}\tilde{e}_{i,t,b} = -m_b Y_{i,t,a} - m_a Y_{i,t,b} + m_a m_b$. Conditioning on $(D_{i,t,a}, D_{i,t,b})$ gives $\E[Y_{i,t,a} \mid D_{i,t,a}, D_{i,t,b}] = m_a - \frac{\tau}{K - 1}(D_{i,t,b} - p)$ and analogously for $Y_{i,t,b}$. Substituting into $(D_{i,t,a} - p)(D_{i,t,b} - p)\tilde{e}_{i,t,a}\tilde{e}_{i,t,b}$ and taking expectation over independent $D_{i,t,a}, D_{i,t,b} \sim \mathrm{Bernoulli}(p)$ (using $\E[(D - p)m] = \tau p(1 - p)$ and $\E[(D - p)] = 0$) yields $\E[u_{i,t,a}^* u_{i,t,b}^*] = (+1 - 1 - 1)\tau^2 p^2(1 - p)^2 = -p^2(1 - p)^2 \tau^2$. Summing over all $N T K(K - 1)$ ordered within-task pairs and dividing by $S_{DD}^2 = (K N T p(1 - p))^2(1 + o_p(1))$ gives \eqref{eq:fc_naive_bias_bin}. In the continuous homoskedastic zero-sum case, $\tilde{e}_{i,t,a} = -\frac{\tau}{K - 1}\sum_{c \neq a}(D_{i,t,c} - p) + \eta_{i,t,a}$ with $\boldsymbol{\eta}_{i,t} \perp \mathbf{D}_{i,t}$; multiplying $(D_{i,t,a} - p)\tilde{e}_{i,t,a}$ by $(D_{i,t,b} - p)\tilde{e}_{i,t,b}$ leaves only the cross-term $\frac{\tau^2}{(K - 1)^2}\E[(D_{i,t,a} - p)^2]\E[(D_{i,t,b} - p)^2] = +\frac{p^2(1 - p)^2\tau^2}{(K - 1)^2}$, and summing over $N T K(K - 1)$ pairs divided by $(K N T p(1 - p))^2$ gives \eqref{eq:fc_naive_bias_cont}.
+
+For part~(b), because $D_{i,t,a}$ is independent of $\mathbf{D}_{i,t,-a}$, $\E_{\mathbf{D}}[u_{i,t,a}^*] = p(1 - p)(\tau_{i,t,a} - \tau_{\mathrm{PATE}})$ for every $a \in \{1, \dots, K\}$, so $\E_{\mathbf{D}}[U_{i,t}^*] = K p(1 - p)(\bar{\tau}_{i,t} - \tau_{\mathrm{PATE}})$. Because tasks $t \neq t'$ are randomized independently without cross-task carryover, $\E_{\mathbf{D}}[U_{i,t}^* U_{i,t'}^*] = K^2 p^2(1 - p)^2 (\bar{\tau}_{i,t} - \tau_{\mathrm{PATE}})(\bar{\tau}_{i,t'} - \tau_{\mathrm{PATE}})$. Summing over $P_T$ ordered cross-task pairs and dividing by $S_{DD}^2 = (K n_T p(1 - p))^2(1 + o_p(1))$ cancels $K^2$ identically for every $K \ge 2$, yielding \eqref{eq:fc_Ccross_lim}. Treating each task $t$ as a single randomized cluster with score $U_{i,t}$ and effect $\bar{\tau}_{i,t}$ reduces the variance decomposition, deterministic non-negativity, and unequal-$T_i$ conservativeness verbatim to Propositions~\ref{prop:C2}--\ref{prop:C3}(a),(d) with $J_i$ replaced by $T_i$ and $\hat{V}_{\mathrm{HC2}}$ replaced by $\hat{V}_{\mathrm{task}}$, proving \eqref{eq:fc_Vq}.
+\end{proof}
+
+\subsection{Extension 6c: Round and Order Effects}\label{subsec:ext_round}
+
+Potential outcomes in repeated-measures survey experiments frequently exhibit round or order effects (e.g., survey fatigue or learning). Distinguish two structures:
+\begin{enumerate}
+  \item \emph{Additive baseline round effects:} $Y_{ij}(d) = Y_{ij}^{\circ}(d) + \lambda_j$, where $\lambda_j$ shifts both potential outcomes identically in round $j$ ($\sum_j \lambda_j = 0$).
+  \item \emph{Round-varying treatment effects:} $\tau_{ij} = \bar{\tau}_i + \delta_j + \eta_{ij}$, where $\delta_j = \tau_{\cdot j} - \tau_{\mathrm{PATE}}$ is the common round-$j$ shift in the average treatment effect ($\tau_{\cdot j} = \frac{1}{M}\sum_{i=1}^M \tau_{ij}$, $\sum_j \delta_j = 0$) and $\eta_{ij}$ is idiosyncratic within-respondent effect variation ($\sum_j \eta_{ij} = 0$, $\sum_i \eta_{ij} = 0$).
+\end{enumerate}
+
+\begin{proposition}[Round Fixed Effects and Round-by-Treatment Interactions]\label{prop:round}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics}.
+\begin{enumerate}
+  \item[(a)] \emph{Baseline round effects.} Additive baseline round shifts $\lambda_j$ leave $\tau_{ij}$ and $\sigma_\tau^2$ strictly unchanged, so Propositions~\ref{prop:C1}--\ref{prop:C4} hold verbatim for pooled OLS. Including round fixed effects in OLS (yielding residuals $\hat{e}_{ij}^{\mathrm{RFE}}$ and Frisch--Waugh-centered scores $u_{ij}^{\mathrm{RFE}} = (D_{ij} - \bar{D}_j)\hat{e}_{ij}^{\mathrm{RFE}}$, where $\bar{D}_j = N^{-1}\sum_{i \in \mathcal{S}} D_{ij}$) preserves $\hat{\sigma}_{\tau,\mathrm{RFE}}^2 \xrightarrow{p} \sigma_\tau^2$ while strictly reducing both $\Var(\hat{\tau})$ and the asymptotic variance of $\hat{\sigma}_\tau^2$ whenever $\lambda_j \not\equiv 0$.
+  \item[(b)] \emph{Round-varying treatment effects.} Under $\tau_{ij} = \bar{\tau}_i + \delta_j + \eta_{ij}$, the pooled cross-round covariance satisfies
+  \begin{equation}\label{eq:round_tau_bias}
+    \sigma_\tau^2 = V_{\bar{\tau}} - \frac{1}{J(J - 1)}\sum_{j=1}^J \delta_j^2 - \frac{1}{MJ(J - 1)}\sum_{i=1}^M\sum_{j=1}^J \eta_{ij}^2.
+  \end{equation}
+  While $\hat{V}(q)$ and $\hat{V}_{\mathrm{sharp}}(q)$ remain asymptotically conservative (Propositions~\ref{prop:C2}--\ref{prop:C3}), common round-varying effects $\delta_j$ pull $\sigma_\tau^2$ downward by $-\frac{1}{J(J - 1)}\sum_j \delta_j^2 \le 0$. Replacing pooled arm means by round-specific arm means $\bar{Y}_{1j}, \bar{Y}_{0j}$ (equivalently, estimating round-by-treatment interactions and pooling $\hat{\tau}_{\mathrm{RT}} = \frac{1}{J}\sum_{j=1}^J (\bar{Y}_{1j} - \bar{Y}_{0j})$ with residuals $\hat{e}_{ij}^{\mathrm{RT}} = Y_{ij} - (D_{ij}\bar{Y}_{1j} + (1 - D_{ij})\bar{Y}_{0j})$ and scores $u_{ij}^{\mathrm{RT}} = (D_{ij} - \bar{D}_j)\hat{e}_{ij}^{\mathrm{RT}}$) yields a gap $C^{\mathrm{RT}}$ that removes $\delta_j$ completely:
+  \begin{equation}\label{eq:round_RT}
+    \frac{NJ}{J - 1}\,C^{\mathrm{RT}} \xrightarrow{p} \sigma_{\tau,\mathrm{dem}}^2 := V_{\bar{\tau}} - \frac{1}{MJ(J - 1)}\sum_{i=1}^M\sum_{j=1}^J \eta_{ij}^2.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In part~(a), subtracting round means $\bar{Y}_{\cdot j}$ removes $\lambda_j$ identically from $Y_{ij}(1)$ and $Y_{ij}(0)$ without altering $\tau_{ij}$; since $\bar{D}_j \xrightarrow{p} p$ for each fixed $j$, $\E_{\mathbf{D}}[u_{ij}^{\mathrm{RFE},*}] = p(1 - p)(\tau_{ij} - \tau_{\mathrm{PATE}})$ holds unchanged while residual variance shrinks by $J^{-1}\sum_j \lambda_j^2$. In part~(b), because $\sum_i \eta_{ij} = 0$ and $\sum_j \delta_j = 0$, the cross-term $\sum_{i, j}\delta_j \eta_{ij} = 0$, so $\bar{s}_\tau^2 = \frac{1}{J - 1}\sum_j \delta_j^2 + \frac{1}{M(J - 1)}\sum_{i,j}\eta_{ij}^2$; substituting into $\sigma_\tau^2 = V_{\bar{\tau}} - J^{-1}\bar{s}_\tau^2$ gives \eqref{eq:round_tau_bias}. Using round-specific arm means centers each round at $\tau_{\cdot j} = \tau_{\mathrm{PATE}} + \delta_j$, so $\E_{\mathbf{D}}[u_{ij}^{\mathrm{RT},*}] = p(1 - p)(\tau_{ij} - \tau_{\cdot j}) = p(1 - p)(\bar{\tau}_i - \tau_{\mathrm{PATE}} + \eta_{ij})$, yielding \eqref{eq:round_RT}.
+\end{proof}
+
+\subsection{Extension 6d: Respondent Fixed Effects and Covariates (Including Small-$J$ Boundary Dropout)}\label{subsec:ext_fe}
+
+We analyze pre-treatment covariates and respondent fixed effects separately, paying explicit attention to the small-$J$ / unbalanced-$p$ boundary regime in which fixed-effects regressions differ sharply from the large-cluster asymptotics of Abadie et al.\ (2022, Section~V, p.~23).
+
+\paragraph{Pre-treatment covariates.} Suppose pre-treatment covariates $\mathbf{Z}_{ij} \in \mathbb{R}^r$ (invariant to $\mathbf{D}$) are included either additively ($Y_{ij} \sim 1 + D_{ij} + \mathbf{Z}_{ij}$) or interacted with centered covariates as in Lin (2013) ($Y_{ij} \sim 1 + D_{ij} + \tilde{\mathbf{Z}}_{ij} + D_{ij}\tilde{\mathbf{Z}}_{ij}$). Under additive adjustment, $\mathbf{Z}_{ij}$ is orthogonal to $D_{ij} - p$, so the residualized potential outcomes $\tilde{Y}_{ij}^{\perp Z}(d)$ preserve $\tau_{ij}$ identically; $C$ still identifies $\frac{J - 1}{NJ}\sigma_\tau^2$ with lower variance. Under Lin-interacted respondent-level covariates $\tilde{\mathbf{Z}}_i$, the interaction term absorbs the explained treatment-effect heterogeneity $\tilde{\mathbf{Z}}_i^\top \boldsymbol{\theta}$, so $C$ identifies the \emph{residual (unexplained)} cross-round effect covariance $\sigma_{\tau \mid Z}^2 = \frac{1}{MJ(J - 1)}\sum_i \sum_{j \neq k} (\tau_{ij} - \tau_{\mathrm{PATE}} - \tilde{\mathbf{Z}}_i^\top\boldsymbol{\theta})(\tau_{ik} - \tau_{\mathrm{PATE}} - \tilde{\mathbf{Z}}_i^\top\boldsymbol{\theta})$.
+
+\paragraph{Respondent fixed effects (within estimator) with fixed $J \ge 2$.} Let $\bar{D}_i = J^{-1}\sum_{j=1}^J D_{ij}$, $\bar{Y}_i = J^{-1}\sum_{j=1}^J Y_{ij}$, $K_i = \sum_{j=1}^J D_{ij} \sim \mathrm{Binomial}(J, p)$, and $A_i = \sum_{j=1}^J (D_{ij} - \bar{D}_i)^2 = K_i(J - K_i)/J$. The respondent fixed-effects estimator is
+\[
+  \hat{\tau}_{\mathrm{FE}} = \frac{\sum_{i \in \mathcal{S}}\sum_{j=1}^J (D_{ij} - \bar{D}_i)(Y_{ij} - \bar{Y}_i)}{\sum_{i \in \mathcal{S}} A_i},
+\]
+defined on $\mathcal{E}_{\mathrm{FE}} = \{\sum_{i \in \mathcal{S}} A_i > 0\}$, with within residuals $\hat{e}_{ij}^{\mathrm{FE}} = (Y_{ij} - \bar{Y}_i) - \hat{\tau}_{\mathrm{FE}}(D_{ij} - \bar{D}_i)$ and scores $u_{ij}^{\mathrm{FE}} = (D_{ij} - \bar{D}_i)\hat{e}_{ij}^{\mathrm{FE}}$. Let $\hat{V}_{\mathrm{HC0}}^{\mathrm{FE}} = (\sum_i A_i)^{-2}\sum_{i,j} (u_{ij}^{\mathrm{FE}})^2$, $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} = (\sum_i A_i)^{-2}\sum_i (\sum_j u_{ij}^{\mathrm{FE}})^2$, and $C_{\mathrm{FE}} = \hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} - \hat{V}_{\mathrm{HC0}}^{\mathrm{FE}}$. Write $v_p = p(1 - p)$.
+
+\begin{proposition}[Respondent Fixed Effects under Small $J$ and Unbalanced $p$]\label{prop:fe}
+Maintain Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics} with fixed $J \ge 2$ and $N \to \infty$. Suppose within-respondent potential outcomes satisfy constant within-respondent effects $\tau_{ij} = \bar{\tau}_i$ and mean-zero within-respondent baseline deviations $\varepsilon_{ij} = Y_{ij}(0) - \bar{Y}_i(0)$ with average within-respondent variance $\bar{s}_e^2 = \lim_{m \to \infty}\frac{1}{M_m(J - 1)}\sum_{i=1}^{M_m}\sum_{j=1}^J \varepsilon_{ij}^2$ (allowing arbitrary respondent fixed effects $\bar{Y}_i(0)$).
+\begin{enumerate}
+  \item[(a)] \emph{Boundary dropout probability and consistency of $\hat{\tau}_{\mathrm{FE}}$.} Each respondent draws an all-treated ($K_i = J$) or all-control ($K_i = 0$) sequence and drops out of within-respondent variation ($A_i = 0$, $u_{ij}^{\mathrm{FE}} \equiv 0$) with exact probability
+  \begin{equation}\label{eq:fe_dropout}
+    \pi_0(J, p) = \Pr(A_i = 0) = p^J + (1 - p)^J > 0.
+  \end{equation}
+  For example, $\pi_0(2, 0.5) = 0.50$, $\pi_0(2, 0.2) = 0.68$, and $\pi_0(5, 0.2) = 0.328$. Under balanced $J$, $\E[A_i] = (J - 1)v_p$ is identical across respondents and independent of $\bar{\tau}_i$, so $\hat{\tau}_{\mathrm{FE}} \xrightarrow{p} \tau_{\mathrm{PATE}}$. (Under unequal $J_i$, $\E[A_i] = (J_i - 1)v_p$, so $\hat{\tau}_{\mathrm{FE}}$ converges to the $(J_i - 1)$-weighted average $\frac{\sum_i (J_i - 1)\bar{\tau}_i}{\sum_i (J_i - 1)}$, dropping $J_i = 1$ respondents and diverging from $\tau_{\mathrm{PATE}}$ whenever $J_i$ correlates with $\bar{\tau}_i$.)
+
+  \item[(b)] \emph{Inconsistency of unadjusted $C_{\mathrm{FE}}$ at fixed $J$.} Because within-respondent demeaning attenuates $\hat{V}_{\mathrm{HC0}}^{\mathrm{FE}}$ by the factor $(J - 1)/J$ while leaving $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}}$ unattenuated, unadjusted $C_{\mathrm{FE}}$ carries a strictly positive $O(N^{-1})$ incidental-parameter bias even when treatment effects are constant ($V_{\bar{\tau}} = 0$):
+  \begin{equation}\label{eq:fe_unadj_bias}
+    N\,C_{\mathrm{FE}} \xrightarrow{p} \frac{1}{J(J - 1)v_p}\,\bar{s}_e^2 + \frac{\E\big[A_i^2 - \sum_{j=1}^J (D_{ij} - \bar{D}_i)^4\big]}{(J - 1)^2 v_p^2}\,V_{\bar{\tau}}.
+  \end{equation}
+  In particular, at $J = 2$, $u_{i1}^{\mathrm{FE}} = u_{i2}^{\mathrm{FE}}$ identically for every retained respondent ($K_i = 1$), so $C_{\mathrm{FE}} \equiv \hat{V}_{\mathrm{HC0}}^{\mathrm{FE}} > 0$ deterministically even when $V_{\bar{\tau}} = 0$, causing the naive FE heterogeneity test to reject with probability approaching $1$.
+
+  \item[(c)] \emph{Degrees-of-freedom-adjusted FE gap and non-identification at $J = 2$.} Define the degrees-of-freedom-adjusted FE gap
+  \[
+    C_{\mathrm{FE}}^{\mathrm{adj}} = \hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} - \frac{J}{J - 1}\,\hat{V}_{\mathrm{HC0}}^{\mathrm{FE}}.
+  \]
+  Then the $\bar{s}_e^2$ incidental-parameter bias cancels identically for every $J \ge 2$ and $p \in (0, 1)$, and
+  \begin{equation}\label{eq:fe_adj_limit}
+    N\,C_{\mathrm{FE}}^{\mathrm{adj}} \xrightarrow{p} \phi_{\mathrm{FE}}(J, p)\,V_{\bar{\tau}},
+    \qquad
+    \phi_{\mathrm{FE}}(J, p) = \frac{(J - 2)\big(1 + (J - 3)(J + 2)v_p\big)}{J(J - 1)^2 v_p}.
+  \end{equation}
+  Hence: (i) at $J = 2$, $\phi_{\mathrm{FE}}(2, p) = 0$ identically, reflecting fundamental non-identification of $V_{\bar{\tau}}$ from within-respondent contrasts alone (only one contrast per retained respondent); and (ii) for every $J \ge 3$ and $p \in (0, 1)$, $\phi_{\mathrm{FE}}(J, p) > 0$, so $\hat{\sigma}_{\tau,\mathrm{FE}}^2 = \frac{N}{\phi_{\mathrm{FE}}(J, p)} C_{\mathrm{FE}}^{\mathrm{adj}} \xrightarrow{p} V_{\bar{\tau}}$.
+
+  \item[(d)] \emph{Variance of $\hat{\tau}_{\mathrm{FE}}$ at sampled share $q$.} Even at SATE ($q = 1$), randomness of $A_i$ across respondents (including boundary dropout $A_i = 0$) contributes an assignment-variance term proportional to $V_{\bar{\tau}}$:
+  \begin{equation}\label{eq:fe_var}
+    N\,\Var(\hat{\tau}_{\mathrm{FE}} \mid \mathcal{E}_{\mathrm{FE}}) \longrightarrow
+    \frac{\bar{s}_e^2}{(J - 1)v_p} + \left[(1 - q_\infty) + \frac{\Var(A_i)}{\E[A_i]^2}\right] V_{\bar{\tau}},
+  \end{equation}
+  where
+  \[
+    \frac{\Var(A_i)}{\E[A_i]^2} = \frac{(J - 1) - 2(2J - 3)v_p}{J(J - 1)v_p} \ge 0.
+  \]
+  Unlike pooled OLS, $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}}$ converges to $\frac{\bar{s}_e^2}{(J-1)v_p} + \big(1 + \frac{\Var(A_i)}{\E[A_i]^2}\big)V_{\bar{\tau}}$ (which equals \eqref{eq:fe_var} at $q_\infty = 0$ and exceeds \eqref{eq:fe_var} by $q_\infty V_{\bar{\tau}}$ for $q_\infty > 0$). Thus for $J \ge 3$,
+  \[
+    \hat{V}_{\mathrm{FE, sharp}}(q) = \max\!\left(\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} - \frac{q}{\phi_{\mathrm{FE}}(J, p)}\max(C_{\mathrm{FE}}^{\mathrm{adj}}, 0),\ 0\right)
+  \]
+  is deterministically non-negative and consistent for the FE variance \eqref{eq:fe_var} across all $q_\infty \in [0, 1]$. (The explicit outer $\max(\cdot, 0)$ floor is required in finite samples because at small $J$—for example $J = 4, p = 0.5$, where $\phi_{\mathrm{FE}}(4, 0.5) = 2/3 < 1$—extreme draws with $C_{\mathrm{FE}}^{\mathrm{adj}} \approx \hat{V}_{\mathrm{CR0}}^{\mathrm{FE}}$ would otherwise yield $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} - \frac{q}{\phi_{\mathrm{FE}}} C_{\mathrm{FE}}^{\mathrm{adj}} < 0$.)
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is immediate because $K_i \sim \mathrm{Binomial}(J, p)$ has $\Pr(K_i \in \{0, J\}) = p^J + (1 - p)^J$, $\E[A_i] = \E[K_i(J - K_i)/J] = (J - 1)p(1 - p)$, and conditional on $K_i = k \in \{1, \dots, J - 1\}$, $\sum_j (D_{ij} - \bar{D}_i)Y_{ij} = A_i(\bar{Y}_{i,1} - \bar{Y}_{i,0})$ has expectation $A_i \bar{\tau}_i$.
+
+For parts~(b)--(c), let $\mathbf{M}_1 = \mathbf{I}_J - J^{-1}\mathbf{1}_J\mathbf{1}_J^\top$, $\mathbf{d}_i = \mathbf{M}_1\mathbf{D}_i$, and $\tilde{\tau}_i = \bar{\tau}_i - \tau_{\mathrm{PATE}}$. At $\tau_{\mathrm{FE}} = \tau_{\mathrm{PATE}}$, the population within-residual vector is $\mathbf{e}_i^{\mathrm{FE},*} = \mathbf{M}_1\boldsymbol{\varepsilon}_i + \tilde{\tau}_i \mathbf{d}_i$, so $\sum_j u_{ij}^{\mathrm{FE},*} = \mathbf{d}_i^\top \boldsymbol{\varepsilon}_i + \tilde{\tau}_i A_i$ and $u_{ij}^{\mathrm{FE},*} = d_{ij}(\mathbf{M}_1\boldsymbol{\varepsilon}_i)_j + \tilde{\tau}_i d_{ij}^2$. Conditional on $K_i = k \in \{1, \dots, J - 1\}$, randomizing $\mathbf{D}_i$ over all $\binom{J}{k}$ permutations symmetrizes $\boldsymbol{\varepsilon}_i$ across positions, giving $\E[(\mathbf{d}_i^\top \boldsymbol{\varepsilon}_i)^2 \mid K_i = k] = A_i s_{e,i}^2$ and $\E[(\mathbf{M}_1\boldsymbol{\varepsilon}_i)_j^2 \mid K_i = k] = \frac{J - 1}{J} s_{e,i}^2$, where $s_{e,i}^2 = (J - 1)^{-1}\sum_j \varepsilon_{ij}^2$, while cross-terms between $\boldsymbol{\varepsilon}_i$ and $\tilde{\tau}_i$ vanish because $\sum_j \varepsilon_{ij} = 0$. Therefore:
+\[
+  \E_{\mathbf{D}}\!\left[\Big(\sum_{j=1}^J u_{ij}^{\mathrm{FE},*}\Big)^2\right] = \E[A_i]\,s_{e,i}^2 + \E[A_i^2]\,\tilde{\tau}_i^2,
+  \qquad
+  \E_{\mathbf{D}}\!\left[\sum_{j=1}^J (u_{ij}^{\mathrm{FE},*})^2\right] = \frac{J - 1}{J}\E[A_i]\,s_{e,i}^2 + \E\!\left[\sum_{j=1}^J d_{ij}^4\right]\tilde{\tau}_i^2.
+\]
+Subtracting the second display from the first and dividing by $(N \E[A_i])^2 = N^2(J - 1)^2 v_p^2$ yields \eqref{eq:fe_unadj_bias}, since $\E[A_i] - \frac{J-1}{J}\E[A_i] = \frac{1}{J}\E[A_i] = \frac{J-1}{J}v_p$. Multiplying the second display by $\frac{J}{J - 1}$ before subtracting cancels the $s_{e,i}^2$ term identically and leaves $\E[A_i^2 - \frac{J}{J-1}\sum_j d_{ij}^4]\tilde{\tau}_i^2$. Expressing $A_i^2 = K_i^2(J - K_i)^2/J^2$ and $\sum_j d_{ij}^4 = K_i(J - K_i)(K_i^3 + (J - K_i)^3)/J^4$ in falling factorials of $K_i \sim \mathrm{Binomial}(J, p)$ yields
+\begin{align*}
+  \E[A_i^2] &= \frac{(J - 1)v_p}{J}\Big((J - 1) + (J^2 - 5J + 6)v_p\Big), \\
+  \E\!\left[A_i^2 - \frac{J}{J - 1}\sum_{j=1}^J d_{ij}^4\right] &= \frac{(J - 2)v_p}{J}\Big(1 + (J - 3)(J + 2)v_p\Big).
+\end{align*}
+Dividing by $\E[A_i]^2 = (J - 1)^2 v_p^2$ establishes \eqref{eq:fe_adj_limit} and $\Var(A_i) = \E[A_i^2] - \E[A_i]^2 = \frac{(J - 1)v_p}{J}((J - 1) - 2(2J - 3)v_p)$. Finally, for part~(d), $\hat{\tau}_{\mathrm{FE}} - \tau_{\mathrm{PATE}} = \frac{1}{N\E[A_i]}\sum_{i \in \mathcal{S}}(\mathbf{d}_i^\top\boldsymbol{\varepsilon}_i + A_i\tilde{\tau}_i) + o_p(N^{-1/2})$; applying the law of total variance over $\mathbf{R}$ and $\mathbf{D}$ gives \eqref{eq:fe_var}, while $N\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}} \xrightarrow{p} \frac{\bar{s}_e^2}{(J-1)v_p} + \frac{\E[A_i^2]}{\E[A_i]^2}V_{\bar{\tau}} = \frac{\bar{s}_e^2}{(J-1)v_p} + \big(1 + \frac{\Var(A_i)}{\E[A_i]^2}\big)V_{\bar{\tau}}$, and the outer $\max(\cdot, 0)$ floor is asymptotically inactive because the limiting value \eqref{eq:fe_var} is non-negative.
+\end{proof}
+
+\begin{remark}[Sensitivity of Respondent Fixed Effects to Within-Respondent Effect Heterogeneity $\bar{s}_\tau^2 > 0$]\label{rem:fe_stau}
+Proposition~\ref{prop:fe} assumes constant within-respondent treatment effects ($\tau_{ij} = \bar{\tau}_i$, i.e., $\bar{s}_\tau^2 = 0$). Unlike pooled OLS---where within-respondent effect variation $\bar{s}_\tau^2 > 0$ enters $C$ strictly negatively via $\sigma_\tau^2 = V_{\bar{\tau}} - J^{-1}\bar{s}_\tau^2$, keeping both $T$ conservative and $\hat{V}_{\mathrm{sharp}}(q)$ asymptotically conservative---under respondent fixed effects, $\bar{s}_\tau^2 > 0$ enters $C_{\mathrm{FE}}^{\mathrm{adj}}$ with a $p$-dependent sign that turns \emph{strictly positive} at small $p$. Specifically, evaluating exact expectations over $\mathbf{D}_i \sim \mathrm{Bernoulli}(p)^J$ when $\bar{\tau}_i \equiv \tau_{\mathrm{PATE}}$ and $\varepsilon_{ij} \equiv 0$ yields $\E_{\mathbf{D}}[(\sum_j u_{ij}^{\mathrm{FE},*})^2 - \frac{J}{J - 1}\sum_j (u_{ij}^{\mathrm{FE},*})^2] / s_{\tau, i}^2 = \frac{2}{9}p(p - 1)(3p - 1)$ at $J = 3$ (strictly positive for $p < 1/3$, negative for $p > 1/3$) and $-\frac{1}{8}p(p - 1)(6p^2 - 14p + 3)$ at $J = 4$ (strictly positive for $p < \frac{7 - \sqrt{31}}{6} \approx 0.239$, negative for $p > 0.239$). Because $\E_{\mathbf{D}}[\sum_j u_{ij}^{\mathrm{FE},*}] = 0$ in that regime, $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}}$ already equals the exact SATE variance $\Var_{\mathbf{D}}(\hat{\tau}_{\mathrm{FE}} \mid \mathcal{S})$ when $V_{\bar{\tau}} = 0$ and $\bar{s}_\tau^2 > 0$; consequently, subtracting $\frac{q}{\phi_{\mathrm{FE}}(J, p)}\max(C_{\mathrm{FE}}^{\mathrm{adj}}, 0)$ when $\bar{s}_\tau^2 > 0$ and $p$ is small biases $\hat{\sigma}_{\tau,\mathrm{FE}}^2$ upward and can make $\hat{V}_{\mathrm{FE, sharp}}(q)$ anti-conservative. When within-respondent effect heterogeneity is plausible under unbalanced $p$, practitioners should rely on pooled OLS (or additive pre-treatment covariates / round fixed effects) for sharpening and heterogeneity testing, or use unsharpened $\hat{V}_{\mathrm{CR0}}^{\mathrm{FE}}$ for FE inference.
+\end{remark}
+
+\subsection{Extension 6e: Small-Sample Degrees-of-Freedom and CR2 Corrections}\label{subsec:ext_cr2}
+
+When $N$ is small (e.g., $N \in [50, 100]$) or baseline error correlation $\rho_\varepsilon$ is high, Proposition~\ref{prop:C1}(c) shows that unadjusted $C = \hat{V}_{\mathrm{CR0}} - \hat{V}_{\mathrm{HC0}}$ exhibits a negative $O(N^{-2})$ leverage bias $-\frac{J-1}{N^2 J^2 p(1-p)}(1 + \rho_\varepsilon)\sigma_Y^2$. We construct the bias-reduced linearization (CR2; Bell and McCaffrey 2002) counterpart of $C$ and show that it admits an exact scalar closed form in two-arm pooled OLS.
+
+For respondent $i \in \mathcal{S}$, let $\mathbf{W}_i \in \mathbb{R}^{J_i \times 2}$ be the design submatrix with rows $(1, D_{ij})$, $\mathbf{H}_{ii} = \mathbf{W}_i (\mathbf{W}^\top \mathbf{W})^{-1} \mathbf{W}_i^\top$, and $K_i = \sum_{j=1}^{J_i} D_{ij}$. On the event $\mathcal{E}_{\mathrm{CR2}} = \{K_i < N_1 \text{ and } J_i - K_i < N_0 \text{ for all } i \in \mathcal{S}\}$ (ensuring $\mathbf{I}_{J_i} - \mathbf{H}_{ii}$ is positive definite for every respondent), define the CR2 cluster variance estimator and CR2-based gap:
+\[
+  \hat{V}_{\mathrm{CR2}} = \frac{1}{S_{DD}^2}\sum_{i \in \mathcal{S}} \Big(\tilde{\mathbf{d}}_i^\top (\mathbf{I}_{J_i} - \mathbf{H}_{ii})^{-1/2}\hat{\mathbf{e}}_i\Big)^2,
+  \qquad
+  C_{\mathrm{CR2}} = \hat{V}_{\mathrm{CR2}} - \hat{V}_{\mathrm{HC2}},
+\]
+where $\tilde{\mathbf{d}}_i = (D_{i1} - \bar{D}, \dots, D_{i,J_i} - \bar{D})^\top$.
+
+\begin{proposition}[Exact Scalar CR2 Representation and Small-Sample Adjustment]\label{prop:cr2}
+On the event $\mathcal{E}_{\mathrm{CR2}}$, for general unequal $J_i \ge 1$, the CR2 cluster variance estimator reduces without matrix decompositions to the exact scalar form
+\begin{equation}\label{eq:cr2_scalar}
+  \hat{V}_{\mathrm{CR2}} = \sum_{i \in \mathcal{S}} \left(
+    \frac{1}{\sqrt{1 - K_i / N_1}}\sum_{j: D_{ij} = 1} w_{ij}
+    + \frac{1}{\sqrt{1 - (J_i - K_i) / N_0}}\sum_{j: D_{ij} = 0} w_{ij}
+  \right)^2,
+\end{equation}
+where $w_{ij} = u_{ij}/S_{DD}$ is given by \eqref{eq:wij} (taking empty sums as $0$). Defining respondent-level CR2 cross-product contributions $c_i^{\mathrm{CR2}} = (\tilde{W}_i^{\mathrm{CR2}})^2 - \sum_{j=1}^{J_i} (1 - h_{ij})^{-1}w_{ij}^2$ (so $C_{\mathrm{CR2}} = \sum_{i \in \mathcal{S}} c_i^{\mathrm{CR2}}$) and respondent-scaled sharpening $C_{\mathrm{CR2, sharp}} = \sum_{i \in \mathcal{S}:\, J_i \ge 2} \frac{c_i^{\mathrm{CR2}}}{J_i - 1}$ (reducing to $C_{\mathrm{CR2}}/(J - 1)$ when $J_i \equiv J$), under Assumptions~\ref{ass:sutva}--\ref{ass:asymptotics} we have $C_{\mathrm{CR2}} = C + O_p(N^{-2})$ and $C_{\mathrm{CR2, sharp}} = C_{\mathrm{sharp}} + O_p(N^{-2})$. Hence replacing $(C, C_{\mathrm{sharp}})$ with $(C_{\mathrm{CR2}}, C_{\mathrm{CR2, sharp}})$ in $\hat{V}_{\mathrm{CR2}}(q) = \hat{V}_{\mathrm{HC2}} + (1 - q)C_{\mathrm{CR2}}$, $\hat{V}_{\mathrm{sharp, CR2}}(q) = \max(\hat{V}_{\mathrm{CR2}}(q) - q\max(C_{\mathrm{CR2, sharp}}, 0),\, 0)$, and $\hat{\sigma}_{\tau,\mathrm{CR2}}^2 = \frac{n_S^2}{P_S}C_{\mathrm{CR2}}$ preserves all asymptotic properties in Propositions~\ref{prop:C1}--\ref{prop:C4} (for both balanced and unequal $J_i$) while eliminating the leading $O(N^{-2})$ leverage attenuation of $\hat{V}_{\mathrm{CR0}}$ under constant effects with equicorrelated respondent errors. For small-$N$ confidence intervals on $\hat{\tau}$, replacing $z_{1 - \alpha/2}$ by $t_{N - 1, 1 - \alpha/2}$ (or the Bell--McCaffrey Satterthwaite degrees of freedom $\nu_{\mathrm{BM}}$) and using $t_{N - 1, 1 - \alpha}$ for $T$ protects finite-sample coverage and size.
+\end{proposition}
+
+\begin{proof}
+In two-arm pooled OLS, $(H_{ii})_{jk} = \frac{D_{ij} D_{ik}}{N_1} + \frac{(1 - D_{ij})(1 - D_{ik})}{N_0}$. Reordering respondent $i$'s rounds into the $K_i$ treated rounds followed by the $J_i - K_i$ control rounds makes $\mathbf{I}_{J_i} - \mathbf{H}_{ii}$ block-diagonal with blocks $\mathbf{B}_{i1} = \mathbf{I}_{K_i} - N_1^{-1}\mathbf{1}_{K_i}\mathbf{1}_{K_i}^\top$ and $\mathbf{B}_{i0} = \mathbf{I}_{J_i - K_i} - N_0^{-1}\mathbf{1}_{J_i - K_i}\mathbf{1}_{J_i - K_i}^\top$. For any block of size $k$ and scalar $\lambda = k/N_d \in (0, 1)$, $\mathbf{1}_k$ is an eigenvector of $\mathbf{I}_k - N_d^{-1}\mathbf{1}_k\mathbf{1}_k^\top$ with eigenvalue $1 - \lambda$, and the orthogonal complement has eigenvalue $1$; hence $\mathbf{B}_{id}^{-1/2}\mathbf{1}_k = (1 - \lambda)^{-1/2}\mathbf{1}_k$. Because $(D_{ij} - \bar{D})/S_{DD}$ is constant on the treated block ($= 1/N_1$) and constant on the control block ($= -1/N_0$), $\tilde{\mathbf{d}}_i^\top (\mathbf{I}_{J_i} - \mathbf{H}_{ii})^{-1/2}\hat{\mathbf{e}}_i / S_{DD}$ reduces identically to the inner parenthesized expression in \eqref{eq:cr2_scalar}. Since $(1 - K_i/N_1)^{-1/2} = 1 + \frac{K_i}{2N_1} + O(N^{-2})$ and $\hat{V}_{\mathrm{HC2}} - \hat{V}_{\mathrm{HC0}} = O_p(N^{-2})$, $C_{\mathrm{CR2}} = C + O_p(N^{-2})$ and $C_{\mathrm{CR2, sharp}} = C_{\mathrm{sharp}} + O_p(N^{-2})$; under homoskedastic constant effects with equicorrelated errors, $\E[\hat{V}_{\mathrm{CR2}}] = \Var(\hat{\tau}) + o(N^{-2}) = \E[\hat{V}_{\mathrm{HC2}}] + o(N^{-2})$, cancelling the leading $O(N^{-2})$ leverage bias in $C_{\mathrm{CR2}}$.
+\end{proof}
+
+\subsection{Extension 6f: Survey Weights}\label{subsec:ext_weights}
+
+Suppose respondents in $\mathcal{U}$ are sampled independently by Poisson sampling with known unequal inclusion probabilities $\pi_i = \Pr(R_i = 1) \in [\underline{\pi}, 1]$ ($\underline{\pi} > 0$) and Horvitz--Thompson weights $w_i = 1/\pi_i$ (or, in the PATE limit $\max_i \pi_i \to 0$, known strictly positive design weights $w_i > 0$ proportional to $1/\pi_i$). Let $W_1 = \sum_{i \in \mathcal{S}}\sum_{j=1}^J w_i D_{ij}$, $W_0 = \sum_{i \in \mathcal{S}}\sum_{j=1}^J w_i (1 - D_{ij})$, $W_{\mathrm{tot}} = W_1 + W_0 = J\sum_{i \in \mathcal{S}} w_i$, and $\bar{D}_w = W_1 / W_{\mathrm{tot}}$. The weighted (Hájek / WLS) difference-in-means estimator of $\tau_{\mathrm{PATE}}$ is
+\[
+  \hat{\tau}_w = \frac{1}{W_1}\sum_{i \in \mathcal{S}}\sum_{j=1}^J w_i D_{ij} Y_{ij} - \frac{1}{W_0}\sum_{i \in \mathcal{S}}\sum_{j=1}^J w_i (1 - D_{ij}) Y_{ij},
+\]
+with residuals $\hat{e}_{ij}^w = Y_{ij} - (D_{ij}\bar{Y}_{1,w} + (1 - D_{ij})\bar{Y}_{0,w})$, unweighted and weighted score products
+\[
+  u_{ij}^{\mathrm{raw}} = (D_{ij} - \bar{D}_w)\hat{e}_{ij}^w,
+  \qquad
+  u_{ij}^w = w_i\,u_{ij}^{\mathrm{raw}},
+  \qquad
+  c_i^{\mathrm{raw}} = \Big(\sum_{j=1}^J u_{ij}^{\mathrm{raw}}\Big)^2 - \sum_{j=1}^J (u_{ij}^{\mathrm{raw}})^2,
+  \qquad
+  c_i^w = w_i^2\,c_i^{\mathrm{raw}},
+\]
+denominator $S_{DD}^w = \sum_{i \in \mathcal{S}}\sum_{j=1}^J w_i (D_{ij} - \bar{D}_w)^2 = W_1 W_0 / W_{\mathrm{tot}}$, WLS leverages $h_{ij}^w = w_i D_{ij}/W_1 + w_i(1 - D_{ij})/W_0$, and weighted HC2 variance $\hat{V}_{\mathrm{HC2}, w} = (S_{DD}^w)^{-2}\sum_{i \in \mathcal{S}}\sum_{j=1}^J (1 - h_{ij}^w)^{-1}(u_{ij}^w)^2$.
+
+\begin{proposition}[Survey-Weighted Heterogeneity and Variance Estimation]\label{prop:weights}
+Under Poisson respondent sampling with known inclusion probabilities $\pi_i \in [\underline{\pi}, 1]$, $w_i = 1/\pi_i$, Assumptions~\ref{ass:sutva}, \ref{ass:assignment}, \ref{ass:balanced}, and bounded weights/moments:
+\begin{enumerate}
+  \item[(a)] \emph{Bias of naive $w_i^2$-weighted heterogeneity estimation and Horvitz--Thompson fix.} The naive WLS clustered-minus-robust gap $C_w = (S_{DD}^w)^{-2}\sum_{i \in \mathcal{S}} c_i^w$ weights each respondent's effect covariance $\sigma_{\tau, i}^2$ by $w_i^2$, so $\frac{\sum_{i \in \mathcal{S}} c_i^w}{\big(\sum_{i \in \mathcal{S}} w_i^2\big)\,J(J - 1)\bar{D}_w^2(1 - \bar{D}_w)^2} = \frac{W_{\mathrm{tot}}^2}{\big(\sum_{i \in \mathcal{S}} w_i^2\big)\,J(J - 1)}\,C_w$ converges to the $w_i$-reweighted quantity $\frac{\sum_{i=1}^M w_i \sigma_{\tau,i}^2}{\sum_{i=1}^M w_i}$ rather than $\sigma_\tau^2$ whenever $w_i$ correlates with $\sigma_{\tau,i}^2$. Instead, the linear-weighted Hájek estimator
+  \begin{equation}\label{eq:sig_ht}
+    \hat{\sigma}_{\tau, w}^2 = \frac{\sum_{i \in \mathcal{S}} w_i\,c_i^{\mathrm{raw}}}{\big(\sum_{i \in \mathcal{S}} w_i\big)\,J(J - 1)\bar{D}_w^2(1 - \bar{D}_w)^2}
+    \xrightarrow{p} \sigma_\tau^2
+  \end{equation}
+  is consistent for the unweighted target-population $\sigma_\tau^2$ (and invariant to rescaling all $w_i$ by any positive constant).
+  \item[(b)] \emph{Weighted variance estimators with respondent-specific sampling shares $\pi_i$.} Define
+  \begin{equation}\label{eq:V_weighted}
+    \hat{V}_w(\boldsymbol{\pi}) = \hat{V}_{\mathrm{HC2}, w} + \frac{\sum_{i \in \mathcal{S}} (1 - \pi_i)\,c_i^w}{(S_{DD}^w)^2},
+    \qquad
+    \hat{V}_{\mathrm{sharp}, w}(\boldsymbol{\pi}) = \hat{V}_w(\boldsymbol{\pi}) - \frac{1}{J - 1}\max\!\left(\frac{\sum_{i \in \mathcal{S}} \pi_i\,c_i^w}{(S_{DD}^w)^2},\ 0\right).
+  \end{equation}
+  Then $\hat{V}_w(\boldsymbol{\pi})$ and $\hat{V}_{\mathrm{sharp}, w}(\boldsymbol{\pi})$ are asymptotically conservative for $\Var(\hat{\tau}_w)$, reducing identically to $\hat{V}(q)$ and $\hat{V}_{\mathrm{sharp}}(q)$ when $\pi_i \equiv q$, and to $\hat{V}_{\mathrm{HC2}, w} + C_w$ in the PATE limit $\max_i \pi_i \to 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\hat{\tau}_w \xrightarrow{p} \tau_{\mathrm{PATE}}$ and $\bar{D}_w \xrightarrow{p} p$, we have $\E_{\mathbf{D}}[c_i^{\mathrm{raw},*}] = J(J - 1)p^2(1 - p)^2 \sigma_{\tau, i}^2$. Under Poisson sampling with $\Pr(R_i = 1) = \pi_i = w_i^{-1}$, $\E_{\mathbf{R}}[\sum_{i \in \mathcal{S}} w_i \sigma_{\tau, i}^2] = \sum_{i=1}^M \pi_i w_i \sigma_{\tau, i}^2 = M \sigma_\tau^2$ and $\E_{\mathbf{R}}[\sum_{i \in \mathcal{S}} w_i] = M$, yielding \eqref{eq:sig_ht}; by contrast, $\E_{\mathbf{R}}[\sum_{i \in \mathcal{S}} c_i^w] \propto \sum_{i=1}^M \pi_i w_i^2 \sigma_{\tau, i}^2 = \sum_{i=1}^M w_i \sigma_{\tau, i}^2$, proving the $w_i^2$ reweighting bias. For part~(b), linearizing $\hat{\tau}_w - \tau_{\mathrm{PATE}} = \frac{1}{M J p(1 - p)}\sum_{i \in \mathcal{S}} w_i \sum_{j=1}^J u_{ij}^{\mathrm{raw},*} + \frac{1}{M}\sum_{i=1}^M (R_i w_i - 1)(\bar{\tau}_i - \tau_{\mathrm{PATE}}) + o_p(M^{-1/2})$ and applying the law of total variance gives leading variance
+\[
+  \Var(\hat{\tau}_w) \approx \frac{1}{M^2 J}\sum_{i=1}^M w_i\!\left(\frac{\tilde{Y}_i^2(1)}{p} + \frac{\tilde{Y}_i^2(0)}{1 - p} - V_{\mathrm{total}, i}\right) + \frac{1}{M^2}\sum_{i=1}^M \frac{1 - \pi_i}{\pi_i}\,(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2,
+\]
+where $\tilde{Y}_i^2(d) = J^{-1}\sum_j (Y_{ij}(d) - \mu_d)^2$ and $V_{\mathrm{total},i} = J^{-1}\sum_j (\tau_{ij} - \tau_{\mathrm{PATE}})^2 = \sigma_{\tau, i}^2 + s_{\tau, i}^2$. Meanwhile, $\hat{V}_{\mathrm{HC2}, w}$ estimates the first term without $-V_{\mathrm{total}, i}$, $(S_{DD}^w)^{-2}\sum_{i \in \mathcal{S}} (1 - \pi_i)c_i^w$ has expectation $\frac{J - 1}{M^2 J}\sum_{i=1}^M \frac{1 - \pi_i}{\pi_i}\sigma_{\tau, i}^2$, and $(S_{DD}^w)^{-2}\sum_{i \in \mathcal{S}} \pi_i c_i^w$ has expectation $\frac{J - 1}{M^2 J}\sum_{i=1}^M \sigma_{\tau, i}^2$ (since $\pi_i \cdot \pi_i w_i^2 = 1$). Substituting $(\bar{\tau}_i - \tau_{\mathrm{PATE}})^2 = \sigma_{\tau, i}^2 + J^{-1}s_{\tau, i}^2$ yields asymptotic bias $\frac{1}{M^2 J}\sum_{i=1}^M V_{\mathrm{total}, i} \ge 0$ for $\hat{V}_w(\boldsymbol{\pi})$ and $\frac{1}{M^2 J}\sum_{i=1}^M s_{\tau, i}^2 \ge 0$ (when $\sum_i \sigma_{\tau, i}^2 \ge 0$) for $\hat{V}_{\mathrm{sharp}, w}(\boldsymbol{\pi})$.
+\end{proof}
+
+% ===========================================================================
+% SECTION 4: Carryover Breakdown (Task 7)
+% ===========================================================================
+\section{Breakdown Under Carryover (Task 7)}\label{sec:carryover}
+
+We now relax Assumption~\ref{ass:sutva}(c) (no carryover) under an explicit first-order carryover model to characterize precisely which forms of carryover bias $C$ and which do not. Suppose that for each respondent $i \in \mathcal{U}$ and round $j \in \{1, \dots, J\}$ ($J \ge 2$), with boundary condition $D_{i, 0} \equiv 0$ (no prior treatment before round~1),
+\begin{equation}\label{eq:carryover_model}
+  Y_{ij}(\mathbf{D}_i) = \alpha_i + \varepsilon_{ij} + \tau_i D_{ij} + \gamma_i D_{i, j - 1} + \delta_i D_{ij} D_{i, j - 1},
+\end{equation}
+where $(\alpha_i, \tau_i, \gamma_i, \delta_i)$ are fixed respondent-level parameters (baseline level, direct effect, additive first-order carryover, and interactive first-order carryover capturing habituation $\delta_i < 0$ or sensitization $\delta_i > 0$), and $\varepsilon_{ij}$ are mean-zero round-level baseline deviations orthogonal to $(\alpha_i, \tau_i, \gamma_i, \delta_i)$ across respondents. Let $\bar{\alpha}, \bar{\tau}, \bar{\gamma}, \bar{\delta}$ denote their target-population means, and write centered deviations $a_i = \alpha_i - \bar{\alpha}$, $t_i = \tau_i - \bar{\tau}$, $g_i = \gamma_i - \bar{\gamma}$, $d_i = \delta_i - \bar{\delta}$.
+
+\begin{proposition}[Bias of $C$ and $\hat{\sigma}_\tau^2$ Under First-Order Carryover]\label{prop:carryover}
+Maintain Assumptions~\ref{ass:sampling}--\ref{ass:asymptotics} with outcome model \eqref{eq:carryover_model}. Let $c = \frac{J - 1}{J}p$, $\alpha_i^{\mathrm{eff}} = \alpha_i + c\gamma_i$, $\tau_i^{\mathrm{eff}} = \tau_i + c\delta_i$, and let $\E_M[Z_i] = M^{-1}\sum_{i=1}^M Z_i$, $\Var(Z_i)$, and $\Cov(Z_i, W_i)$ denote target-population averages, variances, and covariances across $i \in \mathcal{U}$ (implicitly passing to their Assumption~\ref{ass:asymptotics} limits as $M, N \to \infty$).
+\begin{enumerate}
+  \item[(a)] \emph{Invariance to pure additive lagged carryover ($\delta_i \equiv 0$).} If $\delta_i = 0$ for all $i \in \mathcal{U}$ (allowing arbitrary homogeneous or respondent-heterogeneous additive carryover $\gamma_i$), then $\hat{\tau} \xrightarrow{p} \bar{\tau}$ and
+  \begin{equation}\label{eq:carry_add}
+    \hat{\sigma}_\tau^2 = \frac{NJ}{J - 1}\,C \xrightarrow{p} V_{\bar{\tau}}.
+  \end{equation}
+  That is, pure additive lagged carryover introduces \emph{zero asymptotic bias} in $C$ or $\hat{\sigma}_\tau^2$ under independent round-level assignment (though it inflates residual variance by $\frac{J - 1}{J}p(1 - p)\E_M[\gamma_i^2]$, which $\hat{V}_{\mathrm{HC2}}$ already captures).
+
+  \item[(b)] \emph{Bias under interactive first-order carryover ($\delta_i \not\equiv 0$).} Under \eqref{eq:carryover_model} with $\delta_i \not\equiv 0$, the pooled OLS estimator converges to $\bar{\tau}^{\mathrm{eff}} = \bar{\tau} + c\bar{\delta}$, and:
+  \begin{enumerate}
+    \item[(i)] \emph{General heterogeneous parameters under $D_{i, 0} \equiv 0$ (exact for all $J \ge 2$):}
+    \begin{equation}\label{eq:carry_het_zero}
+      \begin{split}
+      \hat{\sigma}_\tau^2 \xrightarrow{p}\;
+      &\Var(\tau_i^{\mathrm{eff}})
+      + \frac{2}{J}\Big[\Cov(\alpha_i^{\mathrm{eff}}, \delta_i) + (1 - p)\,\Cov(\tau_i^{\mathrm{eff}}, \delta_i)\Big] \\
+      &- \frac{p}{J^2(J - 1)}\,\E_M\!\Big[\delta_i\big((J - 3)\delta_i p + 2\delta_i + 2\gamma_i\big)\Big].
+      \end{split}
+    \end{equation}
+    \item[(ii)] \emph{Homogeneous parameters under $D_{i, 0} \equiv 0$ ($a_i = t_i = g_i = d_i \equiv 0$, $\gamma_i \equiv \gamma$, $\delta_i \equiv \delta$, $V_{\bar{\tau}} = 0$):} The first two terms in \eqref{eq:carry_het_zero} vanish identically, leaving a non-zero $O(J^{-2})$ round-1 boundary bias for every $J \ge 2$ and $p \in (0, 1)$:
+    \begin{equation}\label{eq:carry_hom}
+      \hat{\sigma}_\tau^2 \xrightarrow{p} -\frac{\delta p\,\big((J - 3)\delta p + 2\delta + 2\gamma\big)}{J^2(J - 1)}.
+    \end{equation}
+    \item[(iii)] \emph{Stationary initialization ($D_{i, 0} \sim \mathrm{Bernoulli}(p)$ independent of $(D_{i1}, \dots, D_{iJ})$):} Replacing $c$ by $p$ ($\tau_i^{\mathrm{eff}} = \tau_i + p\delta_i$), the round-1 boundary term vanishes identically and the exact limit for every $J \ge 2$ is
+    \begin{equation}\label{eq:carry_het_exact}
+      \hat{\sigma}_\tau^2 \xrightarrow{p}
+      \Var(\tau_i + p\delta_i)
+      + \frac{2}{J}\Big[\Cov(\alpha_i, \delta_i) + p\,\Cov(\gamma_i, \delta_i) + (1 - p)\,\Cov(\tau_i, \delta_i) + p(1 - p)\,\Var(\delta_i)\Big].
+    \end{equation}
+    In particular, under stationary initialization with homogeneous $\delta_i \equiv \delta$ and arbitrary $(\alpha_i, \tau_i, \gamma_i)$, $\hat{\sigma}_\tau^2 \xrightarrow{p} V_{\bar{\tau}}$ has zero asymptotic bias; when $\delta_i$ varies across respondents, \eqref{eq:carry_het_exact} carries an $O(J^{-1})$ bias that can be strictly positive or negative even when direct effects are constant ($\tau_i \equiv \bar{\tau}$), and carries a strictly positive bias $+\frac{2p(1 - p)}{J}\Var(\delta_i)$ even when $\delta_i$ is uncorrelated with $(\alpha_i, \tau_i, \gamma_i)$.
+  \end{enumerate}
+
+  \item[(c)] \emph{Diagnostic via lag-stratified cross-products.} Under first-order carryover \eqref{eq:carryover_model} restricted to rounds $j, k \ge 2$ (or all rounds under stationary $D_{i,0}$), non-adjacent pairs with $|j - k| \ge 2$ satisfy $(D_{ij}, D_{i,j-1}) \perp (D_{ik}, D_{i,k-1})$, so $\E_{\mathbf{D}}[u_{ij}^* u_{ik}^*] = p^2(1 - p)^2 (\tau_i + p\delta_i - \bar{\tau} - p\bar{\delta})^2$ (on $j, k \ge 2$ centered at post-round-1 means) with zero adjacent covariance bias, whereas adjacent pairs $|j - k| = 1$ absorb the entire $O(J^{-1})$ covariance bias in \eqref{eq:carry_het_exact}. Comparing the scaled adjacent-pair gap $C_{|j - k| = 1}$ against the scaled non-adjacent-pair gap $C_{|j - k| \ge 2}$ (requiring $J \ge 3$ under stationary initialization or $J \ge 4$ when dropping round~1) therefore provides a direct diagnostic for first-order interactive carryover.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $v = p(1 - p)$. For part~(a), set $\delta_i \equiv 0$. Because $D_{ij}$ is independent of $D_{i, j - 1}$, $\Cov(D_{ij}, D_{i, j - 1}) = 0$, so $\hat{\tau} \xrightarrow{p} \bar{\tau}$ and the population intercept absorbs $c\bar{\gamma}$. For any pair $(j, k)$ with $j > k$, the population score is $u_{ij}^* = (D_{ij} - p)\big(a_i + \varepsilon_{ij} + t_i(D_{ij} - p) + \gamma_i D_{i, j - 1} - c\bar{\gamma}\big)$. Crucially, $D_{ij}$ is independent of $(D_{i, j - 1}, D_{ik}, D_{i, k - 1})$ whenever $j > k$. Conditioning on $(D_{i, j - 1}, D_{ik}, D_{i, k - 1})$ gives
+\[
+  \E_{\mathbf{D}}[u_{ij}^* \mid D_{i, j - 1}, D_{ik}, D_{i, k - 1}] = \E[(D_{ij} - p)^2]\,t_i = v\,t_i,
+\]
+because $\E[D_{ij} - p] = 0$ annihilates every term in $\tilde{e}_{ij}^*$ not multiplying $D_{ij}$ (including $\gamma_i D_{i, j - 1}$). Hence $\E_{\mathbf{D}}[u_{ij}^* u_{ik}^*] = v\,t_i\,\E_{\mathbf{D}}[u_{ik}^*] = v^2 t_i^2$ for every $j \neq k$, proving \eqref{eq:carry_add}. (The same filtration argument shows that higher-order purely additive lagged carryover $\sum_{h \ge 1}\gamma_{i,h} D_{i, j - h}$ likewise leaves $\E[u_{ij}^* u_{ik}^*]$ unbiased; by contrast, simultaneous cross-profile spillover $\gamma_+ D_{i, j + 1}$, as in paired forced choice in Proposition~\ref{prop:fc}, breaks the filtration independence because $D_{ij}$ enters $\tilde{e}_{i, j - 1}$ and biases $C$ even when purely additive.)
+
+For part~(b)(i), under $D_{i, 0} \equiv 0$, write $\tilde{a}_i^{(0)} = \alpha_i^{\mathrm{eff}} - \bar{\alpha}^{\mathrm{eff}}$ and $\tilde{t}_i^{(0)} = \tau_i^{\mathrm{eff}} - \bar{\tau}^{\mathrm{eff}}$ (so $\E_M[\tilde{a}_i^{(0)}] = \E_M[\tilde{t}_i^{(0)}] = 0$). Using $\alpha_i = \bar{\alpha}^{\mathrm{eff}} - c\gamma_i + \tilde{a}_i^{(0)}$ and $\tau_i = \bar{\tau}^{\mathrm{eff}} - c\delta_i + \tilde{t}_i^{(0)}$, direct evaluation over independent $\mathrm{Bernoulli}(p)$ assignments yields the per-round conditional score expectations:
+\[
+  \frac{\E_{\mathbf{D}}[u_{i1}^*]}{v} = \tilde{t}_i^{(0)} - c\delta_i,
+  \qquad
+  \frac{\E_{\mathbf{D}}[u_{ij}^*]}{v} = \tilde{t}_i^{(0)} + \frac{p}{J}\delta_i \quad (j \ge 2).
+\]
+For non-adjacent pairs ($|j - k| \ge 2$), $(D_{ij}, D_{i,j-1}) \perp (D_{ik}, D_{i,k-1})$, so $\E_{\mathbf{D}}[u_{ij}^* u_{ik}^*] = \E_{\mathbf{D}}[u_{ij}^*]\E_{\mathbf{D}}[u_{ik}^*]$. Averaging the marginal-product term $\E_{\mathbf{D}}[u_{ij}^*]\E_{\mathbf{D}}[u_{ik}^*]/v^2$ across all $J(J - 1)$ ordered pairs ($2(J - 1)$ involving round~1 and $(J - 1)(J - 2)$ among rounds $2, \dots, J$) gives
+\[
+  \frac{2(J - 1)\big(\tilde{t}_i^{(0)} - c\delta_i\big)\big(\tilde{t}_i^{(0)} + \frac{p}{J}\delta_i\big) + (J - 1)(J - 2)\big(\tilde{t}_i^{(0)} + \frac{p}{J}\delta_i\big)^2}{J(J - 1)}
+  = \big(\tilde{t}_i^{(0)}\big)^2 - \frac{p^2}{J^2}\delta_i^2.
+\]
+For adjacent pairs, computing the excess covariance $\Cov_{\mathbf{D}}(u_{i,j-1}^*, u_{ij}^*)/v^2$ over $(D_{i,j-2}, D_{i,j-1}, D_{ij})$ yields:
+\begin{align*}
+  \frac{\Cov_{\mathbf{D}}(u_{i1}^*, u_{i2}^*)}{v^2}
+  &= \delta_i\!\left(\tilde{a}_i^{(0)} + (1 - p)\tilde{t}_i^{(0)} - c\gamma_i - c(1 - p)\delta_i\right), \\
+  \frac{\Cov_{\mathbf{D}}(u_{i,j-1}^*, u_{ij}^*)}{v^2}
+  &= \delta_i\!\left(\tilde{a}_i^{(0)} + (1 - p)\tilde{t}_i^{(0)} + \frac{p}{J}\gamma_i + \frac{p(1 - p)}{J}\delta_i\right) \qquad (j = 3, \dots, J).
+\end{align*}
+Since there are $2$ ordered pairs for $(1, 2)$ and $2(J - 2)$ ordered pairs for $(j - 1, j)$ ($j \ge 3$), their contribution to the $J(J - 1)$-pair average is
+\[
+  \frac{2\Cov_{\mathbf{D}}(u_{i1}^*, u_{i2}^*) + 2(J - 2)\Cov_{\mathbf{D}}(u_{i,j-1}^*, u_{ij}^*)}{J(J - 1)v^2}
+  = \frac{2}{J}\delta_i\big(\tilde{a}_i^{(0)} + (1 - p)\tilde{t}_i^{(0)}\big)
+  - \frac{2p}{J^2(J - 1)}\delta_i\big(\gamma_i + (1 - p)\delta_i\big).
+\]
+Adding the marginal-product average $(\tilde{t}_i^{(0)})^2 - \frac{p^2}{J^2}\delta_i^2$ and combining $-\frac{p^2}{J^2}\delta_i^2 - \frac{2p(1 - p)}{J^2(J - 1)}\delta_i^2 = -\frac{p((J - 3)p + 2)}{J^2(J - 1)}\delta_i^2$ yields
+\[
+  \frac{1}{J(J - 1)v^2}\sum_{j \neq k}\E_{\mathbf{D}}[u_{ij}^* u_{ik}^*]
+  = \big(\tilde{t}_i^{(0)}\big)^2
+  + \frac{2}{J}\delta_i\big(\tilde{a}_i^{(0)} + (1 - p)\tilde{t}_i^{(0)}\big)
+  - \frac{p\,\delta_i\big((J - 3)\delta_i p + 2\delta_i + 2\gamma_i\big)}{J^2(J - 1)}.
+\]
+Averaging over $i = 1, \dots, M$ and noting that $\E_M[\tilde{a}_i^{(0)}\delta_i] = \Cov(\alpha_i^{\mathrm{eff}}, \delta_i)$ and $\E_M[\tilde{t}_i^{(0)}\delta_i] = \Cov(\tau_i^{\mathrm{eff}}, \delta_i)$ establishes \eqref{eq:carry_het_zero}. Part~(b)(ii) follows immediately by setting $\tilde{a}_i^{(0)} = \tilde{t}_i^{(0)} = 0$, $\gamma_i \equiv \gamma$, and $\delta_i \equiv \delta$.
+
+For part~(b)(iii), under stationary initialization $D_{i, 0} \sim \mathrm{Bernoulli}(p)$, $\bar{\tau}^{\mathrm{eff}} = \bar{\tau} + p\bar{\delta}$, $\tilde{a}_i = a_i + p g_i$, and $\tilde{t}_i = t_i + p d_i$. Every round $j \in \{1, \dots, J\}$ has identical expectation $\E_{\mathbf{D}}[u_{ij}^*]/v = \tilde{t}_i$, every non-adjacent pair has $\E_{\mathbf{D}}[u_{ij}^* u_{ik}^*]/v^2 = \tilde{t}_i^2$, and every adjacent pair $(j - 1, j)$ satisfies $\E_{\mathbf{D}}[u_{ij}^* \mid D_{i,j-1}] = v(\tilde{t}_i + \delta_i(D_{i,j-1} - p))$ and $\E[\tilde{e}_{i,j-1}^* \mid D_{i,j-1}] = \tilde{a}_i + \tilde{t}_i D_{i,j-1}$, whence
+\[
+  \frac{\Cov_{\mathbf{D}}(u_{i,j-1}^*, u_{ij}^*)}{v^2}
+  = \frac{\delta_i}{v}\,\E\!\big[(D_{i,j-1} - p)^2(\tilde{a}_i + \tilde{t}_i D_{i,j-1})\big]
+  = \delta_i\big(\tilde{a}_i + (1 - p)\tilde{t}_i\big),
+\]
+using $\E[(D - p)^2 D] = p(1 - p)^2 = v(1 - p)$. Weighting the $2(J - 1)$ adjacent pairs by $\frac{2(J - 1)}{J(J - 1)} = \frac{2}{J}$, averaging over $i = 1, \dots, M$, and substituting $\tilde{a}_i = a_i + p g_i$ and $\tilde{t}_i = t_i + p d_i$ gives \eqref{eq:carry_het_exact}. Part~(c) follows immediately because the adjacent excess covariance enters only $|j - k| = 1$ pairs.
+\end{proof}
+
+% ===========================================================================
+% REFERENCES
+% ===========================================================================
+\begin{thebibliography}{11}
+
+\bibitem{AAIW2022}
+Abadie, A., Athey, S., Imbens, G.~W., and Wooldridge, J.~M. (2022).
+When should you adjust standard errors for clustering?
+\emph{The Quarterly Journal of Economics}, 138(1):1--35.
+DOI: \href{https://doi.org/10.1093/qje/qjac038}{10.1093/qje/qjac038}.
+
+\bibitem{BellMcCaffrey2002}
+Bell, R.~M. and McCaffrey, D.~F. (2002).
+Bias reduction in standard errors for linear regression with multi-stage samples.
+\emph{Survey Methodology}, 28(2):169--181.
+
+\bibitem{DeebDeChaisemartin2022}
+Deeb, A. and de~Chaisemartin, C. (2022).
+Clustering and external validity in randomized controlled trials.
+Working paper, \texttt{arXiv:1912.01052v7}; SSRN DOI: \href{https://doi.org/10.2139/ssrn.3630707}{10.2139/ssrn.3630707}.
+
+\bibitem{HHY2014}
+Hainmueller, J., Hopkins, D.~J., and Yamamoto, T. (2014).
+Causal inference in conjoint analysis: Understanding multidimensional choices via stated preference experiments.
+\emph{Political Analysis}, 22(1):1--30.
+DOI: \href{https://doi.org/10.1093/pan/mpt024}{10.1093/pan/mpt024}.
+
+\bibitem{Hajek1960}
+H\'ajek, J. (1960).
+Limiting distributions in simple random sampling from a finite population.
+\emph{Publications of the Mathematical Institute of the Hungarian Academy of Sciences}, 5:361--374.
+
+\bibitem{LiDing2017}
+Li, X. and Ding, P. (2017).
+General forms of finite population central limit theorems with applications to causal inference.
+\emph{Journal of the American Statistical Association}, 112(520):1759--1769.
+
+\bibitem{Lin2013}
+Lin, W. (2013).
+Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique.
+\emph{The Annals of Applied Statistics}, 7(1):295--318.
+
+\bibitem{MNW2023b}
+MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2023b).
+Testing for the appropriate level of clustering in linear regression models.
+\emph{Journal of Econometrics}, 235(2):2027--2056.
+DOI: \href{https://doi.org/10.1016/j.jeconom.2023.03.005}{10.1016/j.jeconom.2023.03.005}; \texttt{arXiv:2301.04522v2}.
+
+\bibitem{Neyman1923}
+Neyman, J. (1923/1990).
+On the application of probability theory to agricultural experiments. Essay on principles. Section 9.
+\emph{Statistical Science}, 5(4):465--472.
+
+\end{thebibliography}
+
+\end{document}

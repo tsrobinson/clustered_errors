@@ -1,0 +1,26 @@
+{
+  "study_id": "chu2025_jop",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "repeated_vignette",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Each respondent evaluates 2 policy vignettes (1 domestic, 1 foreign policy), with binary Executive Order vs Legislation treatment independently randomized in each round.",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_exec_order": {
+      "label": "Unilateral executive order vs legislative process",
+      "baseline": "Legislation",
+      "levels": [
+        "Executive Order"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Executive Order": 0.5019,
+        "Legislation": 0.4981
+      },
+      "restrictions": "none"
+    }
+  }
+}

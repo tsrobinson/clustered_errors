@@ -1,0 +1,28 @@
+{
+  "study_id": "conspiracy2023_jeps",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "multi_round_factorial",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "stratified",
+  "randomization_notes": "Within-respondent multi-item repeated-measures experiment (analytic N=804 respondents in non-pure-control arm evaluating up to 18 conspiracy items, N_obs=9,629 non-missing evaluations; each item independently randomized to Control [0], Low [1], or High [3] prior survey exposures; between-subject question-format arm ECcond stored in sample_stratum; item ID in task_order).",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_exposure": {
+      "label": "Prior survey exposure to conspiracy statement",
+      "baseline": "Control (0 statements)",
+      "levels": [
+        "Low exposure (1 statement)",
+        "High exposure (3 statements)"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Low exposure (1 statement)": 0.3335,
+        "High exposure (3 statements)": 0.3334,
+        "Control (0 statements)": 0.3332
+      },
+      "restrictions": "none"
+    }
+  }
+}

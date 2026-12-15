@@ -1,0 +1,31 @@
+{
+  "study_id": "animosity2020_ajps",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "repeated_vignette",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "stratified",
+  "randomization_notes": "Respondents in the PID-only and PID+Policy arms (sample_stratum; N=617) evaluate 3 independent single-person vignettes (J=3 exact for 100% of respondents) with independently randomized target partisanship (Co-partisan, Out-partisan, Political Independent, Not interested in politics). Headline FT1pid restricts to partisan targets (N_obs=1,255, N=596).",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_target_partisanship": {
+      "label": "Vignette target partisanship relative to respondent",
+      "baseline": "Out-partisan",
+      "levels": [
+        "Co-partisan",
+        "Political Independent",
+        "Not interested in politics"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "Out-partisan": 0.3447,
+        "Co-partisan": 0.3333,
+        "Political Independent": 0.168,
+        "Not interested in politics": 0.154
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Target partisanship distribution conditioned by study arm / respondent partisanship (in-party vs out-party vs non-partisan)."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "study_id": "hartmann2026_jop",
+  "design_family": "conjoint",
+  "design_subtype": "paired_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Paired forced-choice candidate conjoint in Malawi (6 contests x 2 candidates = 12 rounds per respondent across 805 rural respondents; 7 independently uniformly randomized attributes).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 4830,
+    "full_profile_ties": 30,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_ask": {
+      "label": "Requested central relief",
+      "baseline": "Not Ask Relief",
+      "levels": [
+        "Ask Relief"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Not Ask Relief": 0.5005,
+        "Ask Relief": 0.4995
+      },
+      "restrictions": "none"
+    },
+    "attr_eff_prev": {
+      "label": "Preparedness effectiveness",
+      "baseline": "Prevention Not Effective",
+      "levels": [
+        "Prevention Effective"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Prevention Not Effective": 0.5092,
+        "Prevention Effective": 0.4908
+      },
+      "restrictions": "none"
+    },
+    "attr_eff_relief": {
+      "label": "Relief effectiveness",
+      "baseline": "No Relief",
+      "levels": [
+        "Relief Effective"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Relief Effective": 0.5009,
+        "No Relief": 0.4991
+      },
+      "restrictions": "none"
+    },
+    "attr_effort_prev": {
+      "label": "Preparedness effort",
+      "baseline": "No Prevention Effort",
+      "levels": [
+        "Prevention Effort"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Prevention Effort": 0.5095,
+        "No Prevention Effort": 0.4905
+      },
+      "restrictions": "none"
+    },
+    "attr_effort_relief": {
+      "label": "Relief effort",
+      "baseline": "No Relief Effort",
+      "levels": [
+        "Relief Effort"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Relief Effort": 0.5023,
+        "No Relief Effort": 0.4977
+      },
+      "restrictions": "none"
+    },
+    "attr_eq": {
+      "label": "Post-disaster constituency visits",
+      "baseline": "No Visits",
+      "levels": [
+        "Visits"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Visits": 0.5048,
+        "No Visits": 0.4952
+      },
+      "restrictions": "none"
+    },
+    "attr_honesty": {
+      "label": "Candidate integrity",
+      "baseline": "No Corruption",
+      "levels": [
+        "Corruption",
+        "Vote Buying"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Vote Buying": 0.3344,
+        "No Corruption": 0.334,
+        "Corruption": 0.3317
+      },
+      "restrictions": "none"
+    }
+  }
+}

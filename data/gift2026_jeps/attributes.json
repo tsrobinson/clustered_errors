@@ -1,0 +1,167 @@
+{
+  "study_id": "gift2026_jeps",
+  "design_family": "non_conjoint_rm",
+  "design_subtype": "factorial_vignette_rm",
+  "profiles_per_task": 1,
+  "randomization_restrictions": "nested_control_and_collapsed_categories",
+  "randomization_notes": "Three-wave repeated-measures factorial vignette experiment (T=3 vignettes per respondent, K=1). Roughly 20% of vignettes are no-scandal controls (split==1) where scandal attributes are structurally fixed to 'Control'; conditional on a speech scandal (split==2), speech dimensions vary independently.",
+  "no_tie_diagnostic": {
+    "applicable": false
+  },
+  "attributes": {
+    "attr_cand_genderage": {
+      "label": "Candidate gender and age",
+      "baseline": "YoungFemale",
+      "levels": [
+        "YoungMale",
+        "OldFemale",
+        "OldMale"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "OldMale": 0.2605,
+        "OldFemale": 0.2506,
+        "YoungFemale": 0.2484,
+        "YoungMale": 0.2406
+      },
+      "restrictions": "none"
+    },
+    "attr_cand_party": {
+      "label": "Candidate party",
+      "baseline": "Democrat",
+      "levels": [
+        "Republican"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Republican": 0.5001,
+        "Democrat": 0.4999
+      },
+      "restrictions": "none"
+    },
+    "attr_cand_race": {
+      "label": "Candidate race",
+      "baseline": "White",
+      "levels": [
+        "Asian",
+        "Black",
+        "Hispanic"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Black": 0.2572,
+        "Asian": 0.2478,
+        "White": 0.2476,
+        "Hispanic": 0.2473
+      },
+      "restrictions": "none"
+    },
+    "attr_history": {
+      "label": "Prior scandal history",
+      "baseline": "Control",
+      "levels": [
+        "CommentsBefore",
+        "NeverComments"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "CommentsBefore": 0.4022,
+        "NeverComments": 0.3946,
+        "Control": 0.2032
+      },
+      "restrictions": "Nested control (~20%); 50/50 split conditional on scandal",
+      "assignment_probability_note": "Empirical marginal deviates by 13.0 pp from uniform (1/3=0.333); observed shares: CommentsBefore:0.402, NeverComments:0.395, Control:0.203."
+    },
+    "attr_planned": {
+      "label": "Prepared vs spontaneous remarks",
+      "baseline": "Control",
+      "levels": [
+        "Planned",
+        "Unplanned"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "Planned": 0.4011,
+        "Unplanned": 0.3956,
+        "Control": 0.2032
+      },
+      "restrictions": "Nested control (~20%); 50/50 split conditional on scandal",
+      "assignment_probability_note": "Empirical marginal deviates by 13.0 pp from uniform (1/3=0.333); observed shares: Planned:0.401, Unplanned:0.396, Control:0.203."
+    },
+    "attr_response": {
+      "label": "Politician response category",
+      "baseline": "Control",
+      "levels": [
+        "Apology",
+        "Excuse",
+        "Defense",
+        "NoComment"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Apology": 0.2407,
+        "Defense": 0.2401,
+        "Excuse": 0.2365,
+        "Control": 0.2032,
+        "NoComment": 0.0795
+      },
+      "restrictions": "Nested control (~20%); collapses 10 underlying responses into 4 categories (3 apology, 3 excuse, 3 defense, 1 no comment)",
+      "assignment_probability_note": "Empirical marginal deviates by 12.1 pp from uniform (1/5=0.200); observed shares: Apology:0.241, Defense:0.240, Excuse:0.236, Control:0.203."
+    },
+    "attr_severity": {
+      "label": "Speech scandal severity",
+      "baseline": "Control",
+      "levels": [
+        "Slur",
+        "Stereotype",
+        "Dehumanizing",
+        "Denial"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "Control": 0.2032,
+        "Stereotype": 0.2002,
+        "Denial": 0.1995,
+        "Slur": 0.199,
+        "Dehumanizing": 0.1981
+      },
+      "restrictions": "Nested control (split==1 ~20%); uniform across 4 severity types conditional on scandal (split==2)"
+    },
+    "attr_target": {
+      "label": "Targeted group category",
+      "baseline": "Control",
+      "levels": [
+        "Racial",
+        "Religious",
+        "Gays",
+        "Women"
+      ],
+      "assignment_probabilities": "non_uniform",
+      "empirical_shares": {
+        "Racial": 0.3367,
+        "Religious": 0.2312,
+        "Control": 0.2032,
+        "Women": 0.1149,
+        "Gays": 0.114
+      },
+      "restrictions": "Nested control (~20%); collapses 7 underlying target groups into 4 categories (3 racial, 2 religious, 1 gay, 1 women)",
+      "assignment_probability_note": "Empirical marginal deviates by 13.7 pp from uniform (1/5=0.200); observed shares: Racial:0.337, Religious:0.231, Control:0.203, Women:0.115."
+    },
+    "attr_time": {
+      "label": "Timing of remarks",
+      "baseline": "Control",
+      "levels": [
+        "Yesterday",
+        "FiveYearsAgo"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "Yesterday": 0.4019,
+        "FiveYearsAgo": 0.3949,
+        "Control": 0.2032
+      },
+      "restrictions": "Nested control (~20%); 50/50 split conditional on scandal",
+      "assignment_probability_note": "Empirical marginal deviates by 13.0 pp from uniform (1/3=0.333); observed shares: Yesterday:0.402, FiveYearsAgo:0.395, Control:0.203."
+    }
+  }
+}

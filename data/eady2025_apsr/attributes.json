@@ -1,0 +1,159 @@
+{
+  "study_id": "eady2025_apsr",
+  "design_family": "conjoint",
+  "design_subtype": "conjoint_forced_choice",
+  "profiles_per_task": 2,
+  "randomization_restrictions": "none",
+  "randomization_notes": "Uniform independent randomization across 6 attributes (3 full-profile ties in 9321 pairs; zero-tie attributes: []).",
+  "no_tie_diagnostic": {
+    "applicable": true,
+    "n_paired_tasks": 9321,
+    "full_profile_ties": 3,
+    "zero_tie_attributes": []
+  },
+  "attributes": {
+    "attr_gendered": {
+      "label": "Gendered toxicity text",
+      "baseline": "Non-gendered text",
+      "levels": [
+        "Gendered text"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Non-gendered text": 0.5024,
+        "Gendered text": 0.4976
+      },
+      "restrictions": "none"
+    },
+    "attr_party_pol_copartisan": {
+      "label": "Co-partisan politician",
+      "baseline": "Non co-partisan",
+      "levels": [
+        "Co-partisan"
+      ],
+      "assignment_probabilities": "conditional",
+      "empirical_shares": {
+        "Non co-partisan": 0.805,
+        "Co-partisan": 0.195
+      },
+      "restrictions": "none",
+      "assignment_probability_note": "Derived respondent-conditioned indicator (candidate party matched to respondent's own party); marginal share reflects respondent party composition rather than independent uniform randomization."
+    },
+    "attr_text_pol": {
+      "label": "Politician post text (20 valence posts)",
+      "baseline": "PolText01",
+      "levels": [
+        "PolText02",
+        "PolText03",
+        "PolText04",
+        "PolText05",
+        "PolText06",
+        "PolText07",
+        "PolText08",
+        "PolText09",
+        "PolText10",
+        "PolText11",
+        "PolText12",
+        "PolText13",
+        "PolText14",
+        "PolText15",
+        "PolText16",
+        "PolText17",
+        "PolText18",
+        "PolText19",
+        "PolText20"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "PolText06": 0.0531,
+        "PolText15": 0.0528,
+        "PolText12": 0.0518,
+        "PolText05": 0.0511,
+        "PolText02": 0.0509,
+        "PolText17": 0.0505,
+        "PolText16": 0.0503,
+        "PolText19": 0.0503,
+        "PolText01": 0.0502,
+        "PolText04": 0.0502,
+        "PolText08": 0.05,
+        "PolText07": 0.0498,
+        "PolText09": 0.0497,
+        "PolText03": 0.0494,
+        "PolText14": 0.0489,
+        "PolText10": 0.0486,
+        "PolText11": 0.0485,
+        "PolText18": 0.0483,
+        "PolText13": 0.048,
+        "PolText20": 0.0478
+      },
+      "restrictions": "none"
+    },
+    "attr_text_user": {
+      "label": "User reply text (16 templates)",
+      "baseline": "UserText01",
+      "levels": [
+        "UserText02",
+        "UserText03",
+        "UserText04",
+        "UserText05",
+        "UserText06",
+        "UserText07",
+        "UserText08",
+        "UserText09",
+        "UserText10",
+        "UserText11",
+        "UserText12",
+        "UserText13",
+        "UserText14",
+        "UserText15",
+        "UserText16"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "UserText02": 0.0656,
+        "UserText01": 0.0654,
+        "UserText13": 0.0645,
+        "UserText15": 0.0643,
+        "UserText11": 0.0641,
+        "UserText08": 0.0634,
+        "UserText10": 0.0633,
+        "UserText03": 0.0632,
+        "UserText16": 0.0625,
+        "UserText12": 0.0624,
+        "UserText14": 0.0616,
+        "UserText09": 0.0613,
+        "UserText04": 0.0604,
+        "UserText05": 0.0596,
+        "UserText06": 0.0593,
+        "UserText07": 0.0591
+      },
+      "restrictions": "none"
+    },
+    "attr_woman_pol": {
+      "label": "Gender of politician",
+      "baseline": "Man politician",
+      "levels": [
+        "Woman politician"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Woman politician": 0.504,
+        "Man politician": 0.496
+      },
+      "restrictions": "none"
+    },
+    "attr_woman_user": {
+      "label": "Gender of user",
+      "baseline": "Woman user",
+      "levels": [
+        "Man user"
+      ],
+      "assignment_probabilities": "uniform",
+      "empirical_shares": {
+        "Man user": 0.5015,
+        "Woman user": 0.4985
+      },
+      "restrictions": "none"
+    }
+  }
+}

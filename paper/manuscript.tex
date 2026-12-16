@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-  \noindent Researchers running repeated-measures survey experiments---conjoints, repeated vignettes, and multi-round factorials---routinely cluster standard errors by respondent to account for within-person correlation. Under independent round-level randomization and no carryover, however, respondent baseline correlation cancels in unclustered robust variance estimators. The clustered-minus-robust variance gap therefore isolates persistent cross-round treatment-effect covariance, bounding between-respondent effect variance from below and point-identifying it under stable individual effects. This small-round result yields two practical tools: (i)~feasible variance estimators interpolating between population and sample average treatment effects by sampled population share without splitting clusters, including a deterministically non-negative sharpened finite-population variance tightening Neyman's bound; and (ii)~a closed-form, moderator-free variance-gap estimator and calibrated one-sided heterogeneity test. Across Monte Carlo benchmarks and \pv[corp]{33}{included_studies} published political science experiments (\pv[corp]{61,475}{n_respondents_total} respondents, \pv[aud]{419}{n_contrasts_ok} contrasts), target-population standard-error shifts flip only \pv[aud]{2.9}{flip_c3_pct_1d}\% of significance calls (\pv[aud]{0}{flip_tier1_qdoc_n}/\pv[aud]{80}{n_contrasts_tier1} at documented elite shares), yet \pv[aud]{40.3}{c4_bh_pct_1d}\% of contrasts across \pv[aud]{26}{c4_bh_studies}/\pv[corp]{33}{included_studies} studies exhibit detectable heterogeneity (untruncated random-effects SD \pv[aud]{0.34}{dl_re_sqrt_sd_2d}\,$\mathrm{SD}(Y)$), which standard linear covariate interactions explain little of (\pv[aud]{4.9}{mod_r2_med_pct_1d}\% in-sample vs.\ \pv[aud]{0.0}{mod_cf_med_trunc_pct}\% cross-fitted median; \pv[aud]{8.5}{mod_pooled_all_r2_pct}\% pooled in-sample).
+  \noindent Researchers running repeated-measures survey experiments---conjoints, repeated vignettes, and multi-round factorials---routinely cluster standard errors by respondent. From a design-based perspective, however, whether to cluster depends on the target estimand rather than respondents' baseline idiosyncracies. Under independent round randomization and no carryover, baseline within-individual correlations cancel using unclustered robust standard errors. Clustering therefore captures sampling uncertainty when generalizing to a broader population (PATE) but is unnecessary for the experimental sample (SATE). I introduce small-round variance estimators interpolating between sample and population targets, including a sharpened estimator improving on Neyman's finite-population bound. Because any clustered-minus-robust gap reflects persistent cross-round differences in individual treatment effects, rescaling that same gap also yields a fast, covariate-free heterogeneity test and estimator. Across simulations and \pv[corp]{33}{included_studies} published political science experiments (\pv[corp]{61,475}{n_respondents_total} respondents, \pv[aud]{419}{n_contrasts_ok} contrasts), shifting between population and sample targets flips only \pv[aud]{2.9}{flip_c3_pct_1d}\% of significance calls (\pv[aud]{0}{flip_tier1_qdoc_n}/\pv[aud]{80}{n_contrasts_tier1} at documented elite sampling shares). Yet \pv[aud]{40.3}{c4_bh_pct_1d}\% of contrasts across \pv[aud]{26}{c4_bh_studies}/\pv[corp]{33}{included_studies} studies exhibit detectable heterogeneity (typical spread \pv[aud]{0.34}{dl_re_sqrt_sd_2d} outcome SDs), of which linear covariate interactions explain a median of just \pv[aud]{4.9}{mod_r2_med_pct_1d}\% in-sample.
 \end{abstract}
 
 \noindent\textbf{Keywords:} repeated-measures survey experiments; conjoint analysis; clustered standard errors; treatment-effect heterogeneity; finite-population inference.
@@ -69,7 +69,9 @@ This section presents the design-based setup, main theoretical results, and appl
 
 \subsection{Setup}\label{subsec:setup}
 
-Suppose we sample $N$ respondents without replacement from a finite population of $M$ individuals (with sampled share $q = N/M$), each completing $J \ge 2$ rounds ($j = 1, \dots, J$). Binary treatment $D_{ij} \in \{0, 1\}$ yields potential outcomes $Y_{ij}(1), Y_{ij}(0)$, unit-round effect $\tau_{ij} = Y_{ij}(1) - Y_{ij}(0)$, and respondent mean $\bar{\tau}_i = \frac{1}{J}\sum_{j=1}^J \tau_{ij}$. The target $\tau_{\mathrm{PATE}} = \frac{1}{MJ}\sum_{i=1}^M\sum_{j=1}^J \tau_{ij}$ equals $\tau_{\mathrm{SATE}}$ at $q = 1$; as $q \to 1$, sampling uncertainty vanishes smoothly \citep{AAIW2020,AAIW2023}.
+Suppose we sample $N$ respondents without replacement from a finite population of $M$ individuals (with sampled share $q = N/M$), each completing $J \ge 2$ rounds ($j = 1, \dots, J$). Binary treatment $D_{ij} \in \{0, 1\}$ yields potential outcomes $Y_{ij}(1), Y_{ij}(0)$, unit-round effect $\tau_{ij} = Y_{ij}(1) - Y_{ij}(0)$, and respondent mean $\bar{\tau}_i = \frac{1}{J}\sum_{j=1}^J \tau_{ij}$.
+
+The target population average treatment effect estimand $\tau_{\mathrm{PATE}} = \frac{1}{MJ}\sum_{i=1}^M\sum_{j=1}^J \tau_{ij}$ equals the sample average treatment effect $\tau_{\mathrm{SATE}}$ when $q = 1$. Substantively, the two targets differ in whether uncertainty reflects \emph{sampling} new respondents. For the PATE ($q \to 0$), heterogeneous individual effects mean that drawing a different sample of respondents shifts the average effect, for which respondent clustering captures that across-respondent sampling variance \citep{AAIW2020,AAIW2023}. For the SATE ($q = 1$)---which applies both to near-census elite frames and when researchers explicitly condition inference on a non-probability convenience sample---the respondent pool is fixed, so only round-level randomization uncertainty remains.
 
 I maintain four baseline assumptions: (A1)~\emph{no interference and no carryover}, $Y_{ij} = Y_{ij}(D_{ij})$ (relaxed in Section~\ref{subsec:design_table}); (A2)~\emph{simple random sampling without replacement} with share $q = N/M$; (A3)~\emph{independent round-level randomization} with constant probability $p$; and (A4)~\emph{standard regularity conditions} with both arms observed (Online Supplement Section~A). Assumption~(A3) allows distinct vignette scenarios across rounds when treatment is freshly randomized, but excludes \emph{within-respondent treatment balancing} (e.g., forcing exactly $J/2$ treated rounds), which induces negative treatment correlation and breaks baseline cancellation, biasing the variance gap downward.
 
@@ -121,11 +123,11 @@ Methodologically, Proposition~\ref{prop:core} extends \citet{AAIW2023}, \citet{D
 
 \subsection{Design Adjustments for Practitioners}\label{subsec:design_table}
 
-The main results above pertain to balanced two-arm designs. Where particular repeated-measure designs, like conjoints, add additional complexity, specific adjustments are needed to the variance estimation to preserve validity. Table~\ref{tab:practitioner} summarizes these adjustments across common repeated-measure contexts.
+The main results above pertain to balanced two-arm designs. Where particular repeated-measures designs, like conjoints, add additional complexity, specific adjustments are needed to the variance estimation to preserve validity. Table~\ref{tab:practitioner} summarizes these adjustments across common repeated-measures contexts.
 
 \begin{table}[!htbp]
   \centering
-  \caption{Practitioner's Guide to Design Adjustments for Variance Estimation and Heterogeneity Auditing}
+  \caption{Required Design Adjustments for Variance Estimation and Heterogeneity Testing}
   \label{tab:practitioner}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -177,7 +179,7 @@ Conjoint (\pv[sim]{170}{cg_total_cells} cells) and design-departure (\pv[sim]{12
 
 \begin{table}[!htbp]
   \centering
-  \caption{Monte Carlo Validation Across the Main Factorial Grid ($3{,}120$ Cells; $5{,}000$ Replications per Cell)}
+  \caption{Monte Carlo Validation Across $N, J, p, q, \rho_\epsilon$ and $\sigma_\tau$}
   \label{tab:sim_bench}
   \footnotesize
   \setlength{\tabcolsep}{4.5pt}
@@ -195,14 +197,14 @@ Conjoint (\pv[sim]{170}{cg_total_cells} cells) and design-departure (\pv[sim]{12
   \end{tabular*}
   \par\vspace{3pt}
   \begin{minipage}{\textwidth}
-    \scriptsize\emph{Notes:} Pass rates against $\ge \pv[sim]{0.9408}{tol_cov}$: \pv[sim]{99.74}{vg_c2_pass_pct}\% for $\hat{V}(q)$, \pv[sim]{99.39}{vg_c3_pass_pct}\% for $\hat{V}_{\mathrm{sharp}}(q)$, \pv[sim]{59.36}{vg_sig_if_pass_pct}\% for symmetric Wald CIs; 100\% of null cells meet $\le \pv[sim]{0.0592}{tol_size}$. Across \pv[sim]{20}{boot_cells} bootstrap cells, $\mathrm{SE}_{\mathrm{IF}}/\mathrm{SE}_{\mathrm{boot}} \in [\pv[sim]{1.0039}{boot_se_ratio_min}, \pv[sim]{1.0128}{boot_se_ratio_max}]$.
+    \scriptsize\emph{Notes:} $5{,}000$ replications were run per cell. Pass rates against $\ge \pv[sim]{0.9408}{tol_cov}$: \pv[sim]{99.74}{vg_c2_pass_pct}\% for $\hat{V}(q)$, \pv[sim]{99.39}{vg_c3_pass_pct}\% for $\hat{V}_{\mathrm{sharp}}(q)$, \pv[sim]{59.36}{vg_sig_if_pass_pct}\% for symmetric Wald CIs; 100\% of null cells meet $\le \pv[sim]{0.0592}{tol_size}$. Across \pv[sim]{20}{boot_cells} bootstrap cells, $\mathrm{SE}_{\mathrm{IF}}/\mathrm{SE}_{\mathrm{boot}} \in [\pv[sim]{1.0039}{boot_se_ratio_min}, \pv[sim]{1.0128}{boot_se_ratio_max}]$.
   \end{minipage}
 \end{table}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{paper/assets/fig1_power_map.png}
-  \caption{Power of the variance-gap test $T$ across $N$, effective repetitions ($J$ rounds or $T$ tasks), and standardized $\sigma_\tau \in \{0.15, 0.25, 0.50\}$ ($p = 0.5, \rho_\varepsilon = 0.5, \sigma_Y = 1$; $\approx 7.5, 12.5, 25$~pp on binary forced choice). Solid white curves mark 80\% power; the cyan dashed box and diamond show the IQR and median effective-task $(N, T)$ design of the Section~\ref{sec:audit} corpus.}
+  \caption{Power of the variance-gap test $T$ across $N$, effective repetitions ($J$ rounds or $T$ tasks), and standardized $\sigma_\tau \in \{0.15, 0.25, 0.50\}$ ($p = 0.5, \rho_\varepsilon = 0.5, \sigma_Y = 1$; $\approx 7.5, 12.5, 25$~pp on binary forced choice). Solid white curves mark 80\% power; the dashed box and diamond show the IQR and median effective-task $(N, T)$ design of the empirical studies audited in Section~\ref{sec:audit}.}
   \label{fig:power_map}
 \end{figure}
 
@@ -224,12 +226,12 @@ Having established the theoretical performance of the method, in Figure~\ref{fig
 I also compare $T$ against \texttt{lme4} random-slope models implemented in R (\citealt{BatesEtAl2015}; Panel~C), which highlight an efficiency--robustness trade-off. Under homoskedastic Gaussian errors, both hold false positives near 5\%, and \texttt{lme4} gains power and RMSE (at \pv[sim]{370.9}{lme4_speedup_min}$\times$--\pv[sim]{561.7}{lme4_speedup_max}$\times$ longer runtime). Under a heteroskedastic stress test adding transient treated-arm noise ($\sigma_\eta = 0.8$ vs.\ baseline residual SD $0.71$, $\sigma_\tau^2 = 0$), however, homoskedastic \texttt{lme4} falsely rejects in \pv[sim]{81.7}{lme4_het_lrt_min_pct}\%--\pv[sim]{98.0}{lme4_het_lrt_max_pct}\% of null runs, while $T$ stays calibrated at \pv[sim]{3.5}{lme4_het_c4_min_pct}\%--\pv[sim]{3.7}{lme4_het_c4_max_pct}\%. While one could use heteroskedastic mixed models (e.g. \texttt{nlme}, \texttt{glmmTMB}) to parameterize arm-specific variance, this comes at greater modeling cost where the closed-form variance-gap test requires none.
 
 % ===========================================================================
-\section{Empirical Audit of 33 Repeated-Measures Survey Experiments}\label{sec:audit}
+\section{Empirical Re-Analysis of 33 Repeated-Measures Survey Experiments}\label{sec:audit}
 % ===========================================================================
 
 \subsection{Study Selection and Overview}\label{subsec:corpus}
 
-To understand how these new estimators impact existing, repeated-measure survey experiments, I assembled \pv[corp]{33}{included_studies} published studies across five journals---\emph{APSR} (\pv[corp]{8}{journals_APSR}), \emph{AJPS} (\pv[corp]{7}{journals_AJPS}), \emph{JOP} (\pv[corp]{10}{journals_JOP}), \emph{JEPS} (\pv[corp]{7}{journals_JEPS}), and \emph{Political Analysis} (\pv[corp]{1}{journals_PA})---from 2018--2026. Sampling was stratified by conjoint, non-conjoint, and elite survey designs---the latter allowing us to look at cases where $q \rightarrow 1$.\footnote{Further details of the sampling strategy are described in Online Supplement Section~C. The screening was deterministic and outcome-blinded. Replication of results was completed using Google's Co-Scientist Workbench. \pv[corp]{11}{pii_purged} archives containing raw personally identifiable information were excluded and removed prior to harmonization.}
+To understand how these new estimators impact existing, repeated-measures survey experiments, I assembled \pv[corp]{33}{included_studies} published studies across five journals---\emph{APSR} (\pv[corp]{8}{journals_APSR}), \emph{AJPS} (\pv[corp]{7}{journals_AJPS}), \emph{JOP} (\pv[corp]{10}{journals_JOP}), \emph{JEPS} (\pv[corp]{7}{journals_JEPS}), and \emph{Political Analysis} (\pv[corp]{1}{journals_PA})---from 2018--2026. Sampling was stratified by conjoint, non-conjoint, and elite survey designs---the latter allowing us to look at cases where $q \rightarrow 1$.\footnote{Further details of the sampling strategy are described in Online Supplement Section~C. The screening was deterministic and outcome-blinded. Replication of results was completed using Google's Co-Scientist Workbench. \pv[corp]{11}{pii_purged} archives containing raw personally identifiable information were excluded and removed prior to harmonization.}
 
 In total, this corpus spans \pv[corp]{61,475}{n_respondents_total} respondents, \pv[corp]{608,517}{n_obs_total} observations, and \pv[aud]{419}{n_contrasts_ok} estimable contrasts (excluding \pv[aud]{7}{n_contrasts_task_constant} task-constant forced-choice contrasts in \citealt{jiang2026_apsr} and \citealt{driscoll2022_jop}), covering \pv[corp]{26}{n_conjoint} conjoints, \pv[corp]{7}{n_nonconjoint} non-conjoint designs, and \pv[corp]{5}{n_tier1} elite surveys with documented frame sizes ($q \in [\pv[corp]{0.0360}{tier1_worldbank2024_apsr_q}, \pv[corp]{0.8919}{tier1_toral2024_ajps_q}]$; \citealt{toral2024_ajps,eady2025_apsr,teele2018_apsr,blair2025_ajps,worldbank2024_apsr}). While every archive was verified against published estimates during harmonization, not all studies report pooled AMCE estimates. Hence, we split our results by those \pv[aud]{15}{pooled15_studies_n}/\pv[corp]{33}{included_studies} studies where the standardized pooled-AMCE audit matches exact published specifications (\pv[aud]{157}{pooled15_contrasts_n} contrasts within $\le 5 \times 10^{-5}$) and \pv[aud]{18}{nonpool18_studies_n}/\pv[corp]{33}{included_studies} studies (\pv[aud]{262}{nonpool18_contrasts_n} contrasts) that originally reported marginal means, subgroup splits, or interactions (Table~\ref{tab:audit_summary}; Online Supplement Section~D). Most of these studies sit squarely in the small-round regime: median $N = \pv[corp]{1,485}{N_median}$, $J = \pv[corp]{10}{J_median}$ nominal rounds, and $T = \pv[corp]{5}{T_median}$ independent tasks, with \pv[corp]{93.9}{T_le10_pct}\% (\pv[corp]{31}{T_le10_n}/\pv[corp]{33}{included_studies}) fielding $T \le 10$.
 
@@ -248,7 +250,7 @@ Moreover, moving from estimating the PATE ($q = 0$) to the SATE ($q = 1$) flips 
 
 \begin{table}[!htbp]
   \centering
-  \caption{Empirical Audit Summary Across Designs, Sampling-Frame Tiers, and Published Specifications (\pv[corp]{33}{included_studies} Studies, \pv[aud]{419}{n_contrasts_ok} Contrasts)}
+  \caption{Summary Across Designs, Sampling-Frame Tiers, and Published Specifications (\pv[corp]{33}{included_studies} Studies, \pv[aud]{419}{n_contrasts_ok} Contrasts)}
   \label{tab:audit_summary}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -296,7 +298,10 @@ Because larger studies have more statistical power and test more contrasts, the 
   \label{fig:audit_c4}
 \end{figure}
 
-Relative to average effects, this dispersion is large: across the \pv[aud]{250}{n_sig0} contrasts with statistically significant average effects, the median effect SD is \pv[aud]{1.52}{med_sig_abs_tau_sig0}$\times$ the average effect, and \pv[aud]{70.0}{share_sig_ge_tau_sig0_pct}\% have $\hat{\sigma}_\tau \ge |\hat{\tau}|$ (Figure~\ref{fig:audit_c4}, Panel~B). Crucially, this variation is not simply an artifact of respondent inattention or random clicking. If heterogeneity were driven by some respondents answering attentively and others guessing randomly across all attributes, people who react strongly to one attribute would react strongly to every other attribute in the same survey---yet cross-attribute effect correlations are essentially zero (median \pv[aud]{-0.004}{svt_med_aligned_corr}; Online Supplement Section~D).
+Relative to average effects, this dispersion is large: across the \pv[aud]{250}{n_sig0} contrasts with statistically significant average effects, the median effect SD is \pv[aud]{1.52}{med_sig_abs_tau_sig0}$\times$ the average effect, and \pv[aud]{70.0}{share_sig_ge_tau_sig0_pct}\% have $\hat{\sigma}_\tau \ge |\hat{\tau}|$ (Figure~\ref{fig:audit_c4}, Panel~B). Crucially, this variation is also not simply an artifact of respondent inattention or random clicking. If heterogeneity were driven by some respondents answering attentively and others guessing randomly across all attributes, people who react strongly to one attribute would react strongly to every other attribute in the same survey---yet cross-attribute effect correlations are essentially zero (median \pv[aud]{-0.004}{svt_med_aligned_corr}; Online Supplement Section~D).
+
+It is also worth noting that large substantive heterogeneity can exist even when the variance-gap itself is not very large. In the SE ratio, $\sigma_\tau^2$ is scaled against total outcome variance and square-rooted---at $p = 0.5$ and five independent rounds, even $\sigma_\tau = 0.25\,\mathrm{SD}(Y)$ inflates standard errors by roughly 3\%---whereas substantively that same dispersion is judged against the much smaller average effect $|\hat{\tau}|$. Small clustering adjustments therefore do not imply homogeneous effects.
+
 
 \subsection{Mixed-Effects Models and Published Moderators}\label{subsec:audit_lme4_mod}
 
@@ -327,7 +332,7 @@ Under independent round randomization, respondent clustering is not a nuisance f
 
 Practitioners can implement this workflow in four steps via the open-source Python package \texttt{clustered\_\allowbreak errors} (Online Supplement Section~D; R companion planned):
 \begin{enumerate}
-  \item \emph{Match SEs to $q = N/M$.} General-population surveys ($q < 0.10$) can retain clustered PATE SEs (task-aggregated in paired forced choice); near-census elite or SATE analyses should report $\hat{V}_{\mathrm{sharp}}(q)$ (or $\hat{V}_{\mathrm{lin}}(q)$ at $J \le 3$ for exact constant-effect calibration).
+  \item \emph{Match SEs to the target estimand ($q = N/M$).} General-population PATE surveys ($q < 0.10$) can retain clustered SEs (task-aggregated in paired forced choice). Near-census elite frames or analyses explicitly targeting the in-sample SATE ($q = 1$, including convenience samples) should report $\hat{V}_{\mathrm{sharp}}(q)$ (or $\hat{V}_{\mathrm{lin}}(q)$ at $J \le 3$ for exact constant-effect calibration).
   \item \emph{Report the variance-gap audit beside $\hat{\tau}$.} Pair $\hat{\tau}$ with $\hat{\sigma}_\tau^2$, $\hat{\sigma}_\tau = \sqrt{\max(\hat{\sigma}_\tau^2, 0)}$, its ratio to $\mathrm{SD}(Y)$ or $|\hat{\tau}|$, and one-sided $T_{\mathrm{IF}}$ (CR2 for $N \le 100$; within-study FDR). Avoid symmetric CIs on $\hat{\sigma}_\tau^2$, and do not read short-panel nulls as ruling out moderate dispersion.
   \item \emph{Quantify covariate-explained dispersion.} Under plausible stability, re-run with \citet{Lin2013}-interacted covariates alongside cross-fitting as complementary $\widehat{R}^2_{\mathrm{het}}$ sensitivity checks, turning to nonlinear models \citep{RobinsonDuch2024} or new theory when residual dispersion remains large.
   \item \emph{Check lag persistence and fatigue.} For $J, T \ge 4$, report $T_{\mathrm{carry}}$ and round-by-treatment checks; if flagged, report non-consecutive pair estimates ($|j-k| \ge 2$) and sensitivity bounds \citep{LiuZhang2026} (noting a 40\% pair loss at $T = 5$).

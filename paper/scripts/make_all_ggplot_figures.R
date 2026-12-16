@@ -43,16 +43,16 @@ theme_pa <- function(base_size = 10) {
       panel.grid.minor  = element_blank(),
       axis.line         = element_line(color = "#475569", linewidth = 0.55),
       axis.ticks        = element_line(color = "#475569", linewidth = 0.45),
-      axis.text         = element_text(color = "#334155", size = base_size * 0.88),
+      axis.text         = element_text(color = "#334155", size = base_size),
       axis.title        = element_text(color = COL_DARK, size = base_size * 0.96, face = "plain"),
       plot.title        = element_text(color = COL_DARK, size = base_size * 1.04, face = "bold", hjust = 0, margin = margin(b = 6)),
       plot.subtitle     = element_text(color = COL_MUTED, size = base_size * 0.88, hjust = 0, margin = margin(b = 6)),
-      strip.text        = element_text(color = COL_DARK, size = base_size * 0.94, face = "bold"),
+      strip.text        = element_text(color = COL_DARK, size = base_size, face = "bold"),
       strip.background  = element_rect(fill = "#f8fafc", color = "#cbd5e1", linewidth = 0.45),
       legend.background = element_rect(fill = "white", color = NA),
       legend.key        = element_rect(fill = "white", color = NA),
       legend.title      = element_blank(),
-      legend.text       = element_text(color = "#334155", size = base_size * 0.84),
+      legend.text       = element_text(color = "#334155", size = base_size * 0.95),
       plot.margin       = margin(6, 10, 6, 8)
     )
 }
@@ -138,28 +138,28 @@ p_fig1 <- ggplot(pm, aes(x = j_idx, y = n_idx)) +
   facet_wrap(~ panel, nrow = 1) +
   scale_fill_viridis_c(
     option = "viridis", limits = c(0, 1),
-    name = "Power (α = 0.05)",
+    name = "Power",
     breaks = seq(0, 1, 0.2),
     guide = guide_colorbar(barwidth = 0.8, barheight = 10, title.position = "top")
   ) +
   scale_x_continuous(breaks = seq_along(J_vals), labels = J_vals, expand = c(0, 0)) +
   scale_y_continuous(breaks = seq_along(N_vals), labels = comma(N_vals), expand = c(0, 0)) +
   labs(
-    x = "Effective repetitions per respondent (J rounds or T independent tasks)",
+    x = "Effective repetitions per respondent (J or T)",
     y = "Respondents (N)"
   ) +
-  theme_pa(base_size = 9.8) +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid = element_blank(),
     axis.line  = element_blank(),
     legend.position = "right",
-    legend.title = element_text(size = 8.6, face = "bold", color = COL_DARK),
+    legend.title = element_text(size = 9.6, face = "bold", color = COL_DARK),
     panel.spacing = unit(0.9, "lines")
   )
 
 save_grid_pair(function() {
   print(p_fig1)
-}, "fig1_power_map", width = 12.6, height = 4.35)
+}, "fig1_power_map", width = 12.5, height = 4.6)
 
 # =============================================================================
 # FIGURE 2: Head-to-Head Monte Carlo Benchmarks (3-panel ggplot2)
@@ -217,13 +217,13 @@ p2a <- ggplot(p2a_long, aes(x = j_idx, y = val, color = method, shape = method))
   geom_line(linewidth = 0.95) +
   geom_point(size = 2.6) +
   geom_text(data = p2a_lbl, aes(x = j_idx + nx, y = val + ny, label = lbl, color = NULL, shape = NULL),
-            color = p2a_lbl$col, size = 2.75, fontface = "bold", show.legend = FALSE) +
+            color = p2a_lbl$col, size = 3.5, fontface = "bold", show.legend = FALSE) +
   scale_color_manual(values = c(COL_AMBER, COL_RED, COL_BLUE)) +
   scale_shape_manual(values = c(15, 16, 17)) +
   scale_x_continuous(breaks = ccv_j$j_idx, labels = ccv_j$j_lbl, limits = c(0.62, 4.58)) +
   scale_y_continuous(limits = c(-5, 115), breaks = seq(0, 100, 20), labels = function(x) paste0(x, "%")) +
-  labs(title = "A. Small-J Split-Cluster Degeneracy", x = "Rounds per respondent (J)", y = "Undefined runs / fallback rate (%)") +
-  theme_pa(base_size = 9.5) +
+  labs(title = "A. Small-J Test Failures", x = "Rounds per respondent (J)", y = "Undefined runs / fallback rate (%)") +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid.major.x = element_blank(),
     legend.position = "bottom",
@@ -252,17 +252,17 @@ p2b <- ggplot(p2b_long, aes(x = j_idx, y = val, color = method, shape = method))
              inherit.aes = FALSE, size = 2.6, fontface = "bold", color = COL_DARK,
              fill = "white", linewidth = 0.25, label.padding = unit(0.14, "lines")) +
   geom_text(data = ccv_j, aes(x = j_idx, y = cov_ccv + 0.0045, label = sprintf("%.3f", cov_ccv)),
-            inherit.aes = FALSE, size = 2.65, fontface = "bold", color = COL_RED) +
+            inherit.aes = FALSE, size = 3.5, fontface = "bold", color = COL_RED) +
   geom_text(data = ccv_j, aes(x = j_idx, y = cov_c3 - 0.0052, label = sprintf("%.3f", cov_c3)),
-            inherit.aes = FALSE, size = 2.65, fontface = "bold", color = COL_BLUE) +
+            inherit.aes = FALSE, size = 3.5, fontface = "bold", color = COL_BLUE) +
   annotate("text", x = 2.5, y = 0.9355, label = "Boxed: sharpened CI width reduction vs. CCV",
-           size = 2.55, fontface = "italic", color = COL_MUTED) +
+           size = 3.5, fontface = "italic", color = COL_MUTED) +
   scale_color_manual(values = c(COL_RED, COL_BLUE)) +
   scale_shape_manual(values = c(16, 17)) +
   scale_x_continuous(breaks = ccv_j$j_idx, labels = ccv_j$j_lbl, limits = c(0.58, 4.42)) +
   scale_y_continuous(limits = c(0.933, 1.008), breaks = seq(0.94, 1.00, 0.01)) +
-  labs(title = "B. SATE Coverage & CI Reduction", x = "Rounds per respondent (J)", y = "Empirical 95% CI coverage") +
-  theme_pa(base_size = 9.5) +
+  labs(title = "B. SATE Coverage", x = "Rounds per respondent (J)", y = "Empirical 95% CI coverage") +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid.major.x = element_blank(),
     legend.position = "bottom",
@@ -290,13 +290,13 @@ p2c <- ggplot(lme_null, aes(x = j_fac, y = rate_pct, fill = method)) +
   geom_hline(yintercept = 5.0, linetype = "dashed", color = "#475569", linewidth = 0.6) +
   geom_col(position = position_dodge(width = 0.74), width = 0.62) +
   geom_text(aes(y = y_lbl, label = sprintf("%.1f%%", rate_pct), color = method),
-            position = position_dodge(width = 0.84), size = 2.32, fontface = "bold", show.legend = FALSE) +
+            position = position_dodge(width = 0.84), size = 3.5, fontface = "bold", show.legend = FALSE) +
   facet_wrap(~ regime, nrow = 1) +
   scale_fill_manual(values = c(COL_BLUE, COL_RED)) +
   scale_color_manual(values = c(COL_BLUE, COL_RED)) +
   scale_y_continuous(limits = c(0, 112), breaks = seq(0, 100, 20), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
-  labs(title = "C. False-Positive Rate (Variance-Gap vs. lme4)", x = "Constant-effect null regime (σ = 0)", y = "False-positive rate (%)") +
-  theme_pa(base_size = 9.5) +
+  labs(title = "C. False-Positive Rate", x = "Constant-effect null regime (σ = 0)", y = "False-positive rate (%)") +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid.major.x = element_blank(),
     legend.position = "bottom",
@@ -380,7 +380,7 @@ p3a <- ggplot(ok_p3a, aes(x = x_plot, y = y_lbl, color = bucket)) +
            hjust = 0, vjust = 1, size = 2.9, fontface = "bold", color = COL_RED) +
   annotate("text", x = CAP_X - 0.01, y = 0.58,
            label = sprintf("▲ %d contrasts > 1.65 (max %.2f)", n_capped, max_ratio),
-           hjust = 1, vjust = 0, size = 2.65, fontface = "italic", color = COL_MUTED) +
+           hjust = 1, vjust = 0, size = 3.5, fontface = "italic", color = COL_MUTED) +
   scale_color_manual(values = c(
     "Forced-choice conjoint" = COL_BLUE,
     "Rating conjoint"        = COL_AMBER,
@@ -389,16 +389,16 @@ p3a <- ggplot(ok_p3a, aes(x = x_plot, y = y_lbl, color = bucket)) +
   )) +
   scale_x_continuous(
     limits = c(0.89, 1.68),
-    breaks = c(0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.65),
-    labels = c("0.9", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.65+")
+    breaks = c(0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5,  1.65),
+    labels = c("0.9", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.65+")
   ) +
   coord_cartesian(ylim = c(0.5, 4.52)) +
   labs(
-    title = "A. PATE-to-SATE SE Ratio by Design Family",
+    title = "A. PATE-to-SATE SE Ratio by Design",
     x = expression("PATE-to-SATE SE ratio  " * SE(q == 0) / SE[sharp](q == 1)),
     y = NULL
   ) +
-  theme_pa(base_size = 9.8) +
+  theme_pa(base_size = 14) +
   theme(panel.grid.major.y = element_blank())
 
 # Panel B: Minimalist 5-curve finite-population SE trajectories with direct right-edge labels
@@ -444,23 +444,23 @@ p3b <- ggplot(curves_df, aes(x = q, y = y, color = label)) +
   geom_point(data = doc_df, aes(x = q, y = y, fill = label),
              shape = 21, size = 3.0, color = "white", stroke = 0.7, show.legend = FALSE) +
   geom_text(data = end_df, aes(x = 1.02, y = y, label = label, color = label),
-            hjust = 0, vjust = 0.5, size = 2.75, fontface = "bold", show.legend = FALSE) +
+            hjust = 0, vjust = 0.5, size = 3.2, fontface = "bold", show.legend = FALSE) +
   annotate("text", x = 0.90, y = 0.938,
            label = sprintf("Documented q = %.2f\n(−%.1f%% median SE)", toral_pt$q, toral_red),
            hjust = 0.5, vjust = 1, size = 2.7, fontface = "bold", color = COL_RED) +
   annotate("text", x = 0.03, y = 0.880,
-           label = "Dots mark each study's documented sampling share q.\nOther four elite surveys have q ≤ 0.09 (SE reduction < 0.3%).",
-           hjust = 0, vjust = 0, size = 2.6, fontface = "italic", color = COL_MUTED) +
+           label = "Dots mark each study's documented sampling \nshare q.Other four elite surveys \nhave q ≤ 0.09 (SE reduction < 0.3%).",
+           hjust = 0, vjust = 0, size = 3.5, fontface = "italic", color = COL_MUTED) +
   scale_color_manual(values = col_vec) +
   scale_fill_manual(values = col_vec) +
   scale_x_continuous(limits = c(0, 1.44), breaks = seq(0, 1, 0.2), expand = c(0.02, 0)) +
   scale_y_continuous(limits = c(0.870, 1.008), breaks = seq(0.875, 1.00, 0.025)) +
   labs(
-    title = "B. Finite-Population SE Curves in Exact-Frame Elite Studies",
+    title = "B. Finite-Population SE Curves in Elite Studies",
     x = "Sampling share q = N / M  (PATE 0 → SATE 1)",
     y = expression("Median " * SE[sharp](q) / SE[CR0])
   ) +
-  theme_pa(base_size = 9.8)
+  theme_pa(base_size = 14)
 
 save_grid_pair(function() {
   grid.newpage()
@@ -504,11 +504,11 @@ st <- st %>%
 p4a <- ggplot(st, aes(x = pct, y = citation_short, fill = bucket)) +
   geom_vline(xintercept = corpus_rate, linetype = "dashed", color = COL_RED, linewidth = 0.75) +
   geom_col(width = 0.74, alpha = 0.90) +
-  geom_text(aes(x = lbl_x, label = frac, hjust = lbl_hj), color = st$lbl_col, size = 2.45, fontface = "bold") +
-  annotate("text", x = corpus_rate + 2.0, y = 3.2,
+  geom_text(aes(x = lbl_x, label = frac, hjust = lbl_hj), color = st$lbl_col, size = 4.5, fontface = "bold") +
+  annotate("text", x = corpus_rate + 2.0, y = 3.5,
            label = sprintf("Corpus rate: %.1f%%\n(%d/%d contrasts; %d/33 studies ≥ 1)",
                            corpus_rate, n_c4_sig, nrow(ok), n_st_sig),
-           hjust = 0, vjust = 0, size = 2.75, fontface = "bold", color = COL_RED) +
+           hjust = 0, vjust = 0, size = 3.5, fontface = "bold", color = COL_RED) +
   scale_fill_manual(values = c(
     "Forced-choice conjoint" = COL_BLUE,
     "Rating conjoint"        = COL_AMBER,
@@ -521,14 +521,13 @@ p4a <- ggplot(st, aes(x = pct, y = citation_short, fill = bucket)) +
     x = "Contrasts with significant heterogeneity (%)",
     y = NULL
   ) +
-  theme_pa(base_size = 9.4) +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid.major.y = element_blank(),
-    axis.text.y = element_text(size = 7.4),
-    legend.position = "bottom",
+    axis.text.y = element_text(),
+    legend.position = c(0.85, 0.05),
     legend.box.margin = margin(t = -2)
-  ) +
-  guides(fill = guide_legend(nrow = 2))
+  )
 
 # Panel B1: sigma_tau / SD(Y)
 ok_b1 <- ok %>%
@@ -551,7 +550,7 @@ p4b1 <- ggplot(ok_b1, aes(x = ratio_sigma_outcome_sd, fill = grp)) +
   geom_vline(xintercept = med_sd_all, linetype = "dashed", color = COL_RED, linewidth = 0.75) +
   annotate("text", x = med_sd_all + 0.03, y = 64,
            label = sprintf("Overall median = %.2f SD(Y)", med_sd_all),
-           hjust = 0, vjust = 1, size = 2.8, fontface = "bold", color = COL_RED) +
+           hjust = 0, vjust = 2, size = 3.5, fontface = "bold", color = COL_RED) +
   scale_fill_manual(values = c("#cbd5e1", COL_BLUE)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
   labs(
@@ -559,7 +558,7 @@ p4b1 <- ggplot(ok_b1, aes(x = ratio_sigma_outcome_sd, fill = grp)) +
     x = expression("Standardized heterogeneity  " * hat(sigma)[tau] / SD(Y)),
     y = "Contrasts"
   ) +
-  theme_pa(base_size = 9.4) +
+  theme_pa(base_size = 14) +
   theme(
     panel.grid.major.x = element_blank(),
     legend.position = c(0.98, 0.96),
@@ -579,12 +578,9 @@ p4b2 <- ggplot(sig_q0_pos, aes(x = ratio_sigma_abs_tau)) +
   geom_histogram(bins = 24, fill = COL_TEAL, alpha = 0.84, color = "white", linewidth = 0.25) +
   geom_vline(xintercept = 1.0, linetype = "dotted", color = COL_DARK, linewidth = 0.7) +
   geom_vline(xintercept = med_rel_sig, linetype = "dashed", color = COL_RED, linewidth = 0.8) +
-  annotate("text", x = 15.0, y = 34.5,
+  annotate("text", x = 5.0, y = 34.5,
            label = sprintf("bold('Median = %.2f ' %%*%% ' |' * hat(tau) * '|')", med_rel_sig),
-           parse = TRUE, hjust = 1, vjust = 1, size = 2.8, color = COL_RED) +
-  annotate("text", x = 15.0, y = 30.0,
-           label = sprintf("bold('%.0f%% have ' * hat(sigma)[tau] >= '|' * hat(tau) * '|')", share_gt1),
-           parse = TRUE, hjust = 1, vjust = 1, size = 2.8, color = COL_RED) +
+           parse = TRUE, hjust = 1, vjust = 1, size = 3.5, color = COL_RED) +
   scale_x_log10(
     breaks = c(0.25, 0.5, 1, 2, 5, 10, 15),
     labels = c("0.25", "0.5", "1", "2", "5", "10", "15")
@@ -596,16 +592,16 @@ p4b2 <- ggplot(sig_q0_pos, aes(x = ratio_sigma_abs_tau)) +
     x = expression("Ratio  " * hat(sigma)[tau] / "|" * hat(tau) * "|" * "  (significant average effects, n = 250)"),
     y = "Contrasts"
   ) +
-  theme_pa(base_size = 9.4) +
+  theme_pa(base_size = 14) +
   theme(panel.grid.major.x = element_blank())
 
 save_grid_pair(function() {
   grid.newpage()
-  pushViewport(viewport(layout = grid.layout(2, 2, widths = unit(c(1.32, 1.0), "null"), heights = unit(c(1, 1), "null"))))
-  print(p4a,  vp = viewport(layout.pos.row = 1:2, layout.pos.col = 1))
-  print(p4b1, vp = viewport(layout.pos.row = 1, layout.pos.col = 2))
+  pushViewport(viewport(layout = grid.layout(2, 2, widths = unit(c(1, 1), "null"), heights = unit(c(2.3, 1), "null"))))
+  print(p4a,  vp = viewport(layout.pos.row = 1, layout.pos.col = 1:2))
+  print(p4b1, vp = viewport(layout.pos.row = 2, layout.pos.col = 1))
   print(p4b2, vp = viewport(layout.pos.row = 2, layout.pos.col = 2))
-}, "fig4_heterogeneity", width = 13.0, height = 6.7)
+}, "fig4_heterogeneity", width = 13.0, height = 18)
 
 # =============================================================================
 # FIGURE 5: Variance-Gap vs. R lme4 & Unmodeled Heterogeneity After Moderators (ggplot2)
@@ -641,7 +637,7 @@ p5a <- ggplot(d5, aes(x = lme4_norm, y = c4_norm, color = agree_grp, shape = agr
     x = expression("Mixed-effects estimate  " * hat(sigma)[tau * ", lme4"] / SD(Y)),
     y = expression("Variance-gap estimate  " * hat(sigma)[tau] / SD(Y))
   ) +
-  theme_pa(base_size = 9.5) +
+  theme_pa(base_size = 14) +
   theme(
     legend.position = "bottom",
     legend.box.margin = margin(t = -2)
@@ -660,7 +656,7 @@ p5b1 <- ggplot(c4_mod, aes(x = r2_pct)) +
   geom_vline(xintercept = med_r2, linetype = "dashed", color = COL_RED, linewidth = 0.75) +
   annotate("text", x = med_r2 + 3.0, y = 76,
            label = sprintf("Median explained = %.1f%%\n%.1f%% remain significant after conditioning", med_r2, pct_resid),
-           hjust = 0, vjust = 1, size = 2.8, fontface = "bold", color = COL_RED) +
+           hjust = 0, vjust = 1, size = 3.5, fontface = "bold", color = COL_RED) +
   scale_x_continuous(limits = c(0, 70), breaks = seq(0, 70, 10), expand = c(0.01, 0)) +
   scale_y_continuous(limits = c(0, 88), expand = c(0, 0)) +
   labs(
@@ -668,7 +664,7 @@ p5b1 <- ggplot(c4_mod, aes(x = r2_pct)) +
     x = expression("Share of " * hat(sigma)[tau]^2 * " explained (" * widehat(R)[het]^2 * ", %)"),
     y = "Contrasts"
   ) +
-  theme_pa(base_size = 9.4) +
+  theme_pa(base_size = 14) +
   theme(panel.grid.major.x = element_blank())
 
 # Panel B2: C4 detection rate by author moderator status (plain-English labels)
@@ -693,15 +689,15 @@ spec_b2 <- tibble(
 p5b2 <- ggplot(spec_b2, aes(x = rate_pct, y = clean, fill = clean)) +
   geom_col(width = 0.62, alpha = 0.88, show.legend = FALSE) +
   geom_hline(yintercept = 2.5, linetype = "dotted", color = "#cbd5e1", linewidth = 0.65) +
-  geom_text(aes(x = rate_pct + 1.3, label = lbl), hjust = 0, size = 2.75, color = COL_DARK, fontface = "bold") +
+  geom_text(aes(x = rate_pct + 1.3, label = lbl), hjust = 0, size = 3.7, color = COL_DARK, fontface = "bold") +
   scale_fill_manual(values = rev(spec_b2$col)) +
   scale_x_continuous(limits = c(0, 72), breaks = seq(0, 60, 15), expand = c(0, 0)) +
   labs(
-    title = "B2. Heterogeneity Detection by Subgroup Results",
+    title = "B2. Detection by Subgroup Results",
     x = "Contrasts with significant heterogeneity (%)",
     y = NULL
   ) +
-  theme_pa(base_size = 9.4) +
+  theme_pa(base_size = 14) +
   theme(panel.grid.major.y = element_blank())
 
 save_grid_pair(function() {
@@ -710,6 +706,6 @@ save_grid_pair(function() {
   print(p5a,  vp = viewport(layout.pos.row = 1:2, layout.pos.col = 1))
   print(p5b1, vp = viewport(layout.pos.row = 1, layout.pos.col = 2))
   print(p5b2, vp = viewport(layout.pos.row = 2, layout.pos.col = 2))
-}, "fig5_lme4_moderators", width = 12.8, height = 5.4)
+}, "fig5_lme4_moderators", width = 13, height = 5.4)
 
 cat("All 5 ggplot2 figures generated successfully.\n")

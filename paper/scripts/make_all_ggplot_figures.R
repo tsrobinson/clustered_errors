@@ -184,12 +184,12 @@ ccv_j <- ccv_raw %>%
 # Panel A data (explicitly distinguishing TSCB run-level non-computability vs CCV respondent-level half-split fallback)
 p2a_long <- bind_rows(
   ccv_j %>% transmute(j_idx, j_lbl, method = "Abadie et al. TSCB: undefined runs (%)", val = tscb_undef),
-  ccv_j %>% transmute(j_idx, j_lbl, method = "Abadie et al. CCV: respondent fallback (%)", val = ccv_fallback),
+  ccv_j %>% transmute(j_idx, j_lbl, method = "Abadie et al. CCV: fallback rate (%)", val = ccv_fallback),
   ccv_j %>% transmute(j_idx, j_lbl, method = "Sharpened variance: no splitting (0%)", val = 0)
 ) %>%
   mutate(method = factor(method, levels = c(
     "Abadie et al. TSCB: undefined runs (%)",
-    "Abadie et al. CCV: respondent fallback (%)",
+    "Abadie et al. CCV: fallback rate (%)",
     "Sharpened variance: no splitting (0%)"
   )))
 
@@ -308,7 +308,7 @@ p2c <- ggplot(lme_null, aes(x = j_fac, y = rate_pct, fill = method)) +
 
 save_grid_pair(function() {
   grid.newpage()
-  pushViewport(viewport(layout = grid.layout(1, 3, widths = unit(c(1.03, 1.0, 1.24), "null"))))
+  pushViewport(viewport(layout = grid.layout(1, 3, widths = unit(c(1.06, 1.0, 1.22), "null"))))
   print(p2a, vp = viewport(layout.pos.row = 1, layout.pos.col = 1))
   print(p2b, vp = viewport(layout.pos.row = 1, layout.pos.col = 2))
   print(p2c, vp = viewport(layout.pos.row = 1, layout.pos.col = 3))
@@ -689,7 +689,7 @@ spec_b2 <- tibble(
 p5b2 <- ggplot(spec_b2, aes(x = rate_pct, y = clean, fill = clean)) +
   geom_col(width = 0.62, alpha = 0.88, show.legend = FALSE) +
   geom_hline(yintercept = 2.5, linetype = "dotted", color = "#cbd5e1", linewidth = 0.65) +
-  geom_text(aes(x = rate_pct + 1.3, label = lbl), hjust = 0, size = 3.7, color = COL_DARK, fontface = "bold") +
+  geom_text(aes(x = rate_pct + 1.3, label = lbl), hjust = 0, size = 3.5, color = COL_DARK, fontface = "bold") +
   scale_fill_manual(values = rev(spec_b2$col)) +
   scale_x_continuous(limits = c(0, 72), breaks = seq(0, 60, 15), expand = c(0, 0)) +
   labs(

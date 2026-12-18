@@ -26,7 +26,7 @@
 
 \doublespacing
 
-\title{\textbf{When Should We Cluster Standard Errors in Repeated-Measures Survey Experiments? Finite-Population Inference and Moderator-Free Treatment-Effect Heterogeneity}\thanks{I thank Andy Eggers for helpful discussions and Google DeepMind for early access to Co-Scientist Workbench. An earlier version formed part of my doctoral thesis. I used general AI tools (Claude) and Google's Co-Scientist Workbench to update the analysis, run simulations, conduct formal verification, and assist with drafting; details appear in the Online Supplement. Replication code, package, proofs, and verification archive will be deposited in the \emph{Political Analysis} Dataverse upon acceptance.}}
+\title{\textbf{When Should We Cluster Standard Errors in Repeated-Measures Survey Experiments? Finite-Population Inference and Moderator-Free Treatment-Effect Heterogeneity}\thanks{I thank Andy Eggers for helpful discussions and Google DeepMind for early access to Co-Scientist Workbench. An earlier version formed part of my doctoral thesis. I used general AI tools (Claude), Google's Co-Scientist Workbench, and Astra to update the analysis, run simulations, conduct formal verification, and assist with drafting and technical review; details appear in the Online Supplement. Replication code, software packages, proofs, and verification archive will be deposited in the \emph{Political Analysis} Dataverse upon acceptance.}}
 
 \author{Thomas S. Robinson\\
 \small Department of Methodology, London School of Economics\\
@@ -331,7 +331,7 @@ Across \pv[aud]{24}{carry_elig_studies_n} ordered studies with $J, T \ge 4$ (\pv
 
 Under independent round randomization, respondent clustering is not a nuisance fix. Instead, the clustered-minus-robust variance gap isolates persistent treatment-effect heterogeneity. Across \pv[corp]{33}{included_studies} published experiments, target-population SE shifts rarely change significance outside near-census elite frames, but substantial persistent heterogeneity appears in 40\% of analyzed effects and nearly four of five studies---and overwhelmingly, this heterogeneity is missed by linear subgroup interactions.
 
-Practitioners can implement this workflow in four steps via the open-source Python package \texttt{clustered\_\allowbreak errors} (Online Supplement Section~D; R companion planned):
+Practitioners can implement this workflow in four steps via the open-source Python (\texttt{clustered\_\allowbreak errors}) and R (\texttt{clusterederrors}) packages (Online Supplement Section~D):
 \begin{enumerate}
   \item \emph{Match SEs to the target estimand ($q = N/M$).} General-population PATE surveys ($q < 0.10$) can retain clustered SEs (task-aggregated in paired forced choice). Near-census elite frames or analyses explicitly targeting the in-sample SATE ($q = 1$, including convenience samples) should report $\hat{V}_{\mathrm{sharp}}(q)$ (or $\hat{V}_{\mathrm{lin}}(q)$ at $J \le 3$ for exact constant-effect calibration).
   \item \emph{Report the variance-gap audit beside $\hat{\tau}$.} Pair $\hat{\tau}$ with $\hat{\sigma}_\tau^2$, $\hat{\sigma}_\tau = \sqrt{\max(\hat{\sigma}_\tau^2, 0)}$, its ratio to $\mathrm{SD}(Y)$ or $|\hat{\tau}|$, and one-sided $T_{\mathrm{IF}}$ (CR2 for $N \le 100$; within-study FDR). Avoid symmetric CIs on $\hat{\sigma}_\tau^2$, and do not read short-panel nulls as ruling out moderate dispersion.
@@ -348,9 +348,9 @@ More generally, separating the \emph{extent} of persistent heterogeneity from th
 % ===========================================================================
 \section*{Declarations}
 \addcontentsline{toc}{section}{Declarations}
-\noindent\textbf{Data Availability:} Replication scripts, registries, \texttt{clustered\_\allowbreak errors}, simulation code, and the Lean~4 archive will be deposited in the \emph{Political Analysis} Dataverse upon acceptance. CC0~1.0 datasets (\pv[corp]{22}{n_cc0}/\pv[corp]{33}{included_studies}) are included directly; restricted datasets (\pv[corp]{11}{n_restricted_lic}/\pv[corp]{33}{included_studies}) reproduce from original DOIs. Zero PII is stored or redistributed.\\
+\noindent\textbf{Data Availability:} Replication scripts, registries, the Python (\texttt{clustered\_\allowbreak errors}) and R (\texttt{clusterederrors}) packages, simulation code, and the Lean~4 archive will be deposited in the \emph{Political Analysis} Dataverse (Harvard Dataverse) upon acceptance. The working, public repository for this project is available at \url{https://github.com/tsrobinson/clustered_errors}. CC0~1.0 datasets (\pv[corp]{22}{n_cc0}/\pv[corp]{33}{included_studies}) are included directly; restricted datasets (\pv[corp]{11}{n_restricted_lic}/\pv[corp]{33}{included_studies}) reproduce from original DOIs. Zero PII is stored or redistributed.\\
 \noindent\textbf{Funding \& Competing Interests:} The author received non-financial early research access to Google DeepMind's Co-Scientist Workbench and no financial compensation from Google DeepMind or Anthropic. The original paper was conceived during my DPhil studies when I was a recipient of an ESRC PhD Studentship.\\
-\noindent\textbf{AI-Assistance Disclosure:} General AI tools (Claude) and Google DeepMind's Co-Scientist Workbench were used to assist with code development, formal verification, empirical harmonization, simulation, and manuscript drafting/editing. No AI tool generated figures directly or is listed as an author. Full details appear in Online Supplement Section~E.
+\noindent\textbf{AI-Assistance Disclosure:} General AI tools (Claude), Google DeepMind's Co-Scientist Workbench, and Astra (independent technical and proof review) were used to assist with code development, formal verification, empirical harmonization, simulation, and manuscript drafting, review, and editing. No AI tool generated figures directly or is listed as an author. Full details appear in Online Supplement Section~E.
 
 
 \bibliographystyle{plainnat}

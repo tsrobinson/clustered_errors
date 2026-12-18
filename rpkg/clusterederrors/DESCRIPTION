@@ -1,0 +1,25 @@
+Package: clusterederrors
+Title: Finite-Population Variance Interpolation and Moderator-Free Heterogeneity Estimation for Repeated-Measures Survey Experiments
+Version: 0.1.0
+Authors@R: person(
+    given = "Thomas S.",
+    family = "Robinson",
+    email = "t.robinson7@lse.ac.uk",
+    role = c("aut", "cre")
+  )
+Description: Implements design-based finite-population variance interpolation,
+    sharpened SATE/PATE standard errors, and moderator-free treatment-effect
+    heterogeneity estimators and diagnostics for repeated-measures survey
+    experiments (two-arm vignettes, multi-attribute factorials, and
+    forced-choice conjoints), including small-sample scalar CR2 corrections,
+    Horvitz-Thompson survey weighting, Lin-interacted covariate conditioning,
+    restricted-conjoint adjustments, and lag-stratified carryover diagnostics.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.0.0)
+Imports:
+    stats
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

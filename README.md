@@ -13,32 +13,32 @@ This repository contains the manuscript, online supplement, Lean 4 formal proofs
 
 ```text
 .
-├── paper/                      # Manuscript, online supplement, BibTeX, figures, and provenance ledger
+├── paper/                      # Manuscript, online supplement, BibTeX, figures, and provenance numbers
 │   ├── manuscript.tex          # Main manuscript LaTeX source
 │   ├── manuscript.pdf          # Compiled main manuscript
 │   ├── supplement.tex          # Online Supplement LaTeX source
 │   ├── supplement.pdf          # Compiled Online Supplement
-│   ├── assets/                 # Publication ggplot2 figures (fig1–fig5, PNG + SVG)
+│   ├── assets/                 # Publication ggplot2 figures
 │   ├── scripts/                # Manuscript figure & post-audit diagnostic scripts
 │   │   ├── make_all_ggplot_figures.R
 │   │   ├── run_block1_diagnostics.py
 │   │   └── block1_diagnostics.json
-│   ├── references.bib          # Bibliography (64 entries)
+│   ├── references.bib          # Bibliography
 │   ├── provenance.sty          # Provenance-binding LaTeX macro package
 │   ├── provenance_metrics.json # Verified scalar metrics bound into manuscript & supplement
 │   └── claims_ledger.csv       # Claim-level traceability ledger
 ├── pkg/                        # Standalone Python package (`clustered_errors`)
 │   ├── clustered_errors/       # Core estimators, factorial/forced-choice extensions, validation
-│   ├── tests/                  # Pytest suite (50 unit and parity tests)
-│   ├── examples/               # Worked empirical examples (incl. Heinzel et al. 2025)
+│   ├── tests/                  # Pytest suite 
+│   ├── examples/               # Worked empirical examples
 │   └── pyproject.toml
 ├── theory/                     # Mathematical derivations and Lean 4 formal verification
 │   ├── assumptions.tex         # Formal assumption definitions
 │   ├── results.tex / .pdf      # Complete propositions and proofs
-│   └── lean/                   # Lean 4 proof modules (120 theorems, 0 sorry) + verify.py
+│   └── lean/                   # Lean 4 proof modules + verify.py
 ├── sim/                        # Monte Carlo simulation scripts, CSV grids, and diagnostic figures
-├── audit/                      # Pre-registered 33-study empirical audit scripts, tables, and figures
-├── data/                       # Corpus screening logs, registry, verification script, and CC0 data
+├── audit/                      # Re-analysis scripts, tables, and figures
+├── data/                       # Study screening logs, registry, verification script, and CC0 data
 ├── status/environment.lock     # Frozen Python/R environment specification
 └── Makefile                    # Reproducible build targets
 ```
@@ -47,7 +47,7 @@ This repository contains the manuscript, online supplement, Lean 4 formal proofs
 
 ## Data Licensing & Reproducibility Note
 
-The empirical audit spans **33 published repeated-measures survey experiments** across *APSR*, *AJPS*, *JOP*, *PA*, and *JEPS* (2018–2026; 61,475 respondents, 608,517 observations, 419 estimable contrasts). All studies passed zero-tolerance PII screening.
+The empirical audit spans **33 published repeated-measures survey experiments** across *APSR*, *AJPS*, *JOP*, *PA*, and *JEPS* (2018–2026; 61,475 respondents, 608,517 observations, 419 estimable contrasts).
 
 - **22 CC0 1.0 studies (`redistribution_permitted = true`):** Harmonized `harmonized.parquet` files are included directly under `data/<study_id>/`.
 - **11 restricted-license studies (`redistribution_permitted = false`):** Harmonized microdata files (`harmonized.parquet`, `harmonized_preview.csv`) are excluded from version control via `.gitignore` to respect original repository terms of use (`animosity2020_ajps`, `barnett2025_jop`, `blair2025_ajps`, `bush2024_apsr`, `cordell2026_ajps`, `costa2021_ajps`, `debruin2025_apsr`, `gaudette2025_ajps`, `teele2018_apsr`, `thomas2024_ajps`, `toral2024_ajps`). Their metadata (`attributes.json`, `repro_check.md`) and original upstream DOIs (`data/registry.csv`) are included.
